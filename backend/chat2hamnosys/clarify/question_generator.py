@@ -108,7 +108,7 @@ _FIELD_KEYWORDS: dict[str, tuple[str, ...]] = {
         "signer's gaze",
     ),
     "non_manual.head_movement": ("head moving", "head movement"),
-    "non_manual.eyebrows": ("eyebrows doing", "eyebrow", "brow —", "brow?"),
+    "non_manual.eyebrows": ("eyebrows doing", "eyebrow", "brow:", "brow —", "brow?"),
     "non_manual.facial_expression": (
         "facial expression",
         "overall expression",

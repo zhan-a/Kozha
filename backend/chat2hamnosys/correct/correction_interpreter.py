@@ -360,7 +360,7 @@ def interpret_correction(
     raw = (correction.raw_text or "").strip()
     if not raw:
         return _vague_plan(
-            "Empty correction — nothing to interpret.",
+            "Empty correction. Nothing to interpret.",
             "What specifically would you like to change?",
         )
 
@@ -381,7 +381,7 @@ def interpret_correction(
     params = session.draft.parameters_partial
     if params is None:
         return _vague_plan(
-            "No parameters are populated yet; run parse → generate first.",
+            "No parameters are populated yet. Run parse, then generate, first.",
             "Could you re-describe the sign so I can start from scratch?",
         )
 
@@ -398,8 +398,8 @@ def interpret_correction(
             intent=CorrectionIntent.APPLY_DIFF,
             field_changes=[],
             explanation=(
-                "Re-running the generator on the current parameters — "
-                "the previous SiGML had a problem. Asking the model to "
+                "Re-running the generator on the current parameters. "
+                "The previous SiGML had a problem. Asking the model to "
                 "produce a fresh attempt with the slot-completeness "
                 "check enabled."
             ),
@@ -726,7 +726,7 @@ def _plan_from_llm(
         if not changes:
             return _vague_plan(
                 "Interpreter returned apply_diff but no field changes.",
-                "Which slot should I change — handshape, location, orientation, "
+                "Which slot should I change: handshape, location, orientation, "
                 "movement, or a non-manual feature?",
             )
         try:

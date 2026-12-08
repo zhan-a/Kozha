@@ -46,7 +46,7 @@ TEMPLATES: dict[str, Template] = {
             "palm, a spread five, or a bent-five (claw) shape?"
         ),
         deaf_native_text=(
-            "Which handshape — A (fist), B (flat), 5, bent-5, or another?"
+            "Which handshape: A (fist), B (flat), 5, bent-5, or another?"
         ),
         options=(
             Option(label="Closed fist (A / S)", value="fist"),
@@ -68,14 +68,14 @@ TEMPLATES: dict[str, Template] = {
             "handed sign?"
         ),
         deaf_native_text=(
-            "Non-dominant handshape — mirror dominant, flat base, or "
+            "Non-dominant handshape: mirror dominant, flat base, or "
             "one-handed?"
         ),
         options=(
             Option(label="Same as dominant hand", value="same"),
-            Option(label="Flat palm (B) — passive base", value="flat"),
+            Option(label="Flat palm (B), passive base", value="flat"),
             Option(label="Closed fist (A / S)", value="fist"),
-            Option(label="No second hand — one-handed sign", value="none"),
+            Option(label="No second hand, one-handed sign", value="none"),
         ),
         allow_freeform=True,
         rationale=(
@@ -89,7 +89,7 @@ TEMPLATES: dict[str, Template] = {
             "(away from you), or toward your body?"
         ),
         deaf_native_text=(
-            "Extended-finger direction — up, down, forward, toward "
+            "Extended-finger direction: up, down, forward, toward "
             "signer, or to the side?"
         ),
         options=(
@@ -110,7 +110,7 @@ TEMPLATES: dict[str, Template] = {
             "toward the ceiling, toward you, or away from you?"
         ),
         deaf_native_text=(
-            "Palm direction — down, up, toward signer, away, or to the "
+            "Palm direction: down, up, toward signer, away, or to the "
             "side?"
         ),
         options=(
@@ -142,7 +142,7 @@ TEMPLATES: dict[str, Template] = {
         ),
         allow_freeform=True,
         rationale=(
-            "Location vocabulary is large — show the most common anchors "
+            "Location vocabulary is large. Show the most common anchors "
             "and always allow freeform for unusual spots."
         ),
     ),
@@ -151,7 +151,7 @@ TEMPLATES: dict[str, Template] = {
             "Does the hand make contact with the body or the other hand? "
             "If so, is it a brief tap, a sustained touch, or a brush?"
         ),
-        deaf_native_text="Contact — tap, hold, brush, or none?",
+        deaf_native_text="Contact: tap, hold, brush, or none?",
         options=(
             Option(label="No contact", value="no contact"),
             Option(label="Brief touch / tap", value="tap"),
@@ -167,7 +167,7 @@ TEMPLATES: dict[str, Template] = {
             "full circle, with a tap, or not at all?"
         ),
         deaf_native_text=(
-            "Movement shape — straight, arc, circle, tap, wiggle, or "
+            "Movement shape: straight, arc, circle, tap, wiggle, or "
             "none?"
         ),
         options=(
@@ -180,7 +180,7 @@ TEMPLATES: dict[str, Template] = {
         allow_freeform=True,
         rationale=(
             "Movement path is a small discrete class. The 'none' option "
-            "matters — absence of movement is a valid answer."
+            "matters: absence of movement is a valid answer."
         ),
     ),
     "non_manual.mouth_picture": Template(
@@ -216,7 +216,7 @@ TEMPLATES: dict[str, Template] = {
         ),
         allow_freeform=True,
         rationale=(
-            "Gaze often anchors reference — give a spatial-referent option."
+            "Gaze often anchors reference. Give a spatial-referent option."
         ),
     ),
     "non_manual.head_movement": Template(
@@ -241,7 +241,7 @@ TEMPLATES: dict[str, Template] = {
             "What are the eyebrows doing? Raised (for yes/no questions), "
             "furrowed / drawn together (for wh-questions), or neutral?"
         ),
-        deaf_native_text="Brow — raised, furrowed, or neutral?",
+        deaf_native_text="Brow: raised, furrowed, or neutral?",
         options=(
             Option(label="Raised", value="raised"),
             Option(label="Furrowed", value="furrowed"),
@@ -249,7 +249,7 @@ TEMPLATES: dict[str, Template] = {
         ),
         allow_freeform=True,
         rationale=(
-            "Brow position is grammatical in BSL/ASL — raised ~ Y/N, "
+            "Brow position is grammatical in BSL/ASL: raised ~ Y/N, "
             "furrowed ~ wh-question."
         ),
     ),
@@ -266,38 +266,38 @@ TEMPLATES: dict[str, Template] = {
             Option(label="Puzzled / uncertain", value="puzzled"),
         ),
         allow_freeform=True,
-        rationale="Overall affect — freeform for anything unusual.",
+        rationale="Overall affect: freeform for anything unusual.",
     ),
     "two_handed_symmetry": Template(
         text=(
-            "Both hands are involved — are they doing the same thing "
+            "Both hands are involved. Are they doing the same thing "
             "(mirrored), or is one hand a still base while the other "
             "moves?"
         ),
         deaf_native_text=(
-            "Two-handed type — symmetric, asymmetric base, or "
+            "Two-handed type: symmetric, asymmetric base, or "
             "one-handed?"
         ),
         options=(
             Option(label="Both hands move the same way (symmetric)", value="symmetric"),
             Option(label="Non-dominant acts as a still base", value="base"),
             Option(label="Both hands move differently (asymmetric)", value="asymmetric"),
-            Option(label="Only the dominant hand — one-handed", value="one-handed"),
+            Option(label="Only the dominant hand, one-handed", value="one-handed"),
         ),
         allow_freeform=True,
         rationale=(
             "Used when handshape_nondominant is gapped AND the description "
-            "implies a two-handed sign — one question resolves both the "
+            "implies a two-handed sign, so one question resolves both the "
             "second handshape and the interaction type."
         ),
     ),
     "regional_variant": Template(
         text=(
             "The description mentions a regional variant. Which region "
-            "should we record — for example, Southern British, Northern "
+            "should we record? For example: Southern British, Northern "
             "British, Scottish, or a specific city variant?"
         ),
-        deaf_native_text="Regional variant — which region?",
+        deaf_native_text="Regional variant: which region?",
         options=(
             Option(label="Southern British (SE England)", value="southern british"),
             Option(label="Northern British (Manchester, Leeds)", value="northern british"),
@@ -329,7 +329,7 @@ def template_for(
     """
     t = TEMPLATES.get(field)
     if t is None:
-        leaf = field.replace("_", " ").replace(".", " — ")
+        leaf = field.replace("_", " ").replace(".", ", ")
         return Question(
             field=field,
             text=f"Could you describe the {leaf} in more detail?",

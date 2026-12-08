@@ -589,7 +589,7 @@ def post_language_proposal(
         proposal_id=proposal.id,
         status="pending",
         message=(
-            "Thanks — a maintainer will review your suggestion. "
+            "Thanks. A maintainer will review your suggestion. "
             "We do not auto-add languages because every corpus needs "
             "a license and a Deaf reviewer."
         ),
