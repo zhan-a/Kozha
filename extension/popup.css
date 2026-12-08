@@ -1,3 +1,10 @@
+/* Kozha extension popup.
+   The popup cannot load the site's tokens.css, so its colours are the
+   literal values of the extension table in docs/polish/02-design-system.md:
+   panel #0f1720, raised #18222d, hover #223040, border
+   rgba(255,255,255,0.14), text #e7ecf1, secondary #9aa7b4, accent #5cc9cd,
+   error #ff8a80, success #6fd39a. */
+
 * {
   margin: 0;
   padding: 0;
@@ -7,45 +14,48 @@
 body {
   width: 420px;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: #111;
-  color: #e0e0e0;
+  font-size: 14px;
+  line-height: 1.5;
+  background: #0f1720;
+  color: #e7ecf1;
+}
+
+:focus-visible {
+  outline: 2px solid #e7ecf1;
+  outline-offset: 2px;
 }
 
 #popup-header {
   padding: 10px 14px;
-  background: #1a1a1a;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: #18222d;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 #popup-title {
-  font-size: 15px;
-  font-weight: 700;
-  color: #e8843e;
-  letter-spacing: 0.5px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #e7ecf1;
 }
 
 #popup-intro {
-  font-size: 12px;
-  color: #999;
-  line-height: 1.4;
+  font-size: 13px;
+  color: #9aa7b4;
+  line-height: 1.5;
 }
 
 #popup-yt-link {
   display: block;
-  padding: 8px 12px;
-  font-size: 12px;
-  font-weight: 600;
-  color: #e8843e;
-  background: rgba(232, 132, 62, 0.08);
-  border: 1px solid rgba(232, 132, 62, 0.2);
-  border-radius: 6px;
-  text-decoration: none;
-  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: #5cc9cd;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 150ms ease;
 }
 
 #popup-yt-link:hover {
-  background: rgba(232, 132, 62, 0.15);
-  border-color: rgba(232, 132, 62, 0.4);
+  color: #e7ecf1;
 }
 
 #popup-history {
@@ -60,26 +70,27 @@ body {
 
 .history-chip {
   padding: 3px 8px;
-  font-size: 11px;
-  color: #ccc;
-  background: #1a1a1a;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #e7ecf1;
+  background: #18222d;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 3px;
   cursor: pointer;
   font-family: inherit;
+  transition: background 150ms ease, border-color 150ms ease;
 }
 
 .history-chip:hover {
-  color: #e8843e;
-  border-color: rgba(232, 132, 62, 0.3);
+  background: #223040;
+  border-color: #5cc9cd;
 }
 
 #popup-gloss-display {
-  font-size: 11px;
-  color: #888;
-  text-align: center;
+  font-size: 13px;
+  color: #9aa7b4;
   word-spacing: 3px;
-  line-height: 1.4;
+  line-height: 1.5;
 }
 
 #popup-gloss-display:empty {
@@ -96,18 +107,34 @@ body {
 #popup-input {
   width: 100%;
   padding: 8px 10px;
-  font-size: 13px;
+  font-size: 14px;
   font-family: inherit;
-  color: #e0e0e0;
-  background: #0f0f0f;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 6px;
+  line-height: 1.5;
+  color: #e7ecf1;
+  background: #18222d;
+  /* Edge of a form control: #9aa7b4 is 6.6:1 on #18222d (WCAG 1.4.11). */
+  border: 1px solid #9aa7b4;
+  border-radius: 4px;
   resize: vertical;
-  outline: none;
+  transition: border-color 150ms ease;
+}
+
+#popup-input::placeholder {
+  color: #9aa7b4;
+  opacity: 1;
+}
+
+#popup-input:hover {
+  border-color: #e7ecf1;
 }
 
 #popup-input:focus {
-  border-color: #e8843e;
+  border-color: #5cc9cd;
+}
+
+#popup-input:focus-visible {
+  outline: 2px solid #5cc9cd;
+  outline-offset: -2px;
 }
 
 #popup-selects {
@@ -119,56 +146,69 @@ body {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 }
 
 .select-group label {
-  font-size: 11px;
-  color: #999;
+  font-size: 12px;
+  font-weight: 500;
+  color: #9aa7b4;
 }
 
 .select-group select {
-  padding: 5px 6px;
-  font-size: 12px;
+  min-height: 36px;
+  padding: 6px 8px;
+  font-size: 14px;
   font-family: inherit;
-  background: #0f0f0f;
-  color: #e0e0e0;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #18222d;
+  color: #e7ecf1;
+  border: 1px solid #9aa7b4;
   border-radius: 4px;
   cursor: pointer;
-  outline: none;
+  transition: border-color 150ms ease;
 }
 
 .select-group select:hover {
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: #e7ecf1;
+}
+
+.select-group select:focus-visible {
+  outline: 2px solid #5cc9cd;
+  outline-offset: -2px;
 }
 
 #popup-sign-btn {
   width: 100%;
+  min-height: 40px;
   padding: 8px;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
   font-family: inherit;
-  color: #fff;
-  background: #c96a2e;
-  border: none;
-  border-radius: 6px;
+  color: #0f1720;
+  background: #5cc9cd;
+  border: 1px solid #5cc9cd;
+  border-radius: 4px;
   cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
 }
 
 #popup-sign-btn:hover {
-  background: #e8843e;
+  background: #e7ecf1;
+  border-color: #e7ecf1;
 }
 
 #popup-sign-btn:disabled {
-  opacity: 0.5;
+  color: #9aa7b4;
+  background: #223040;
+  border-color: #223040;
   cursor: not-allowed;
 }
 
 #popup-avatar-wrap {
   width: 100%;
   height: 280px;
-  background: #000;
+  background: #18222d;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 6px;
   overflow: hidden;
 }
@@ -193,73 +233,76 @@ body {
   height: 44px;
   min-width: 44px;
   min-height: 44px;
-  background: #1a1a1a;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 6px;
-  font-size: 14px;
-  color: #e0e0e0;
+  background: #18222d;
+  border: 1px solid #9aa7b4;
+  border-radius: 4px;
+  color: #e7ecf1;
   cursor: pointer;
   font-family: inherit;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: background 150ms ease, border-color 150ms ease;
 }
-.popup-play-btn:hover { background: #222; color: #e8843e; border-color: rgba(232, 132, 62, 0.4); }
-.popup-play-btn:focus-visible { outline: 2px solid #e8843e; outline-offset: 2px; }
-.popup-play-btn[aria-pressed="true"] { background: #2b1a0f; color: #e8843e; }
+.popup-play-btn svg { display: block; }
+.popup-play-btn:hover { background: #223040; border-color: #e7ecf1; }
+.popup-play-btn[aria-pressed="true"] { background: #223040; color: #5cc9cd; border-color: #5cc9cd; }
 
 #popup-speed {
   display: inline-flex;
   align-items: center;
-  gap: 0;
-  background: #0f0f0f;
-  border-radius: 6px;
+  gap: 2px;
+  background: #18222d;
+  border-radius: 4px;
   padding: 3px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 .popup-speed-btn {
-  min-width: 40px;
+  min-width: 44px;
   height: 36px;
   padding: 0 8px;
   background: transparent;
   border: none;
-  border-radius: 4px;
-  color: #999;
-  font-size: 12px;
-  font-weight: 600;
+  border-radius: 3px;
+  color: #9aa7b4;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   cursor: pointer;
   font-family: inherit;
+  transition: background 150ms ease, color 150ms ease;
 }
-.popup-speed-btn:hover { color: #e0e0e0; }
-.popup-speed-btn.is-active { background: #1a1a1a; color: #e8843e; }
-.popup-speed-btn:focus-visible { outline: 2px solid #e8843e; outline-offset: 1px; }
+.popup-speed-btn:hover { color: #e7ecf1; background: #223040; }
+.popup-speed-btn.is-active { background: #5cc9cd; color: #0f1720; }
 
 #popup-status {
-  font-size: 11px;
-  color: #666;
-  text-align: center;
+  font-size: 13px;
+  color: #9aa7b4;
   padding: 2px 0 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .popup-play-btn,
-  .popup-speed-btn { transition: none; }
+  .popup-speed-btn,
+  .history-chip,
+  #popup-sign-btn,
+  #popup-yt-link { transition: none; }
 }
 
 #popup-footer {
-  padding: 8px 14px 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  text-align: center;
+  padding: 10px 14px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 #popup-footer a {
-  font-size: 11px;
-  color: #a6a6a6;
-  text-decoration: none;
+  font-size: 13px;
+  color: #5cc9cd;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 150ms ease;
 }
 
-#popup-footer a:hover,
-#popup-footer a:focus {
-  color: #e8843e;
-  text-decoration: underline;
+#popup-footer a:hover {
+  color: #e7ecf1;
 }

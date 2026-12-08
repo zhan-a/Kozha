@@ -149,7 +149,7 @@ async function readPage() {
     highlightElement(segments[i].element);
 
     var displayText = segments[i].text;
-    if (displayText.length > 200) displayText = displayText.substring(0, 200) + "...";
+    if (displayText.length > 200) displayText = displayText.substring(0, 200) + "…";
     Kozha.setSubtitle(displayText);
     Kozha.setStatus("Signing " + (i + 1) + "/" + total);
 
@@ -184,7 +184,7 @@ function togglePageReaderPause() {
   _readerState.paused = !_readerState.paused;
   updatePauseButton();
   if (_readerState.paused) {
-    Kozha.setStatus("Paused — " + (_readerState.currentIndex + 1) + "/" + Math.min(_readerState.segments.length, 50));
+    Kozha.setStatus("Paused at " + (_readerState.currentIndex + 1) + "/" + Math.min(_readerState.segments.length, 50));
   } else {
     Kozha.setStatus("Signing " + (_readerState.currentIndex + 1) + "/" + Math.min(_readerState.segments.length, 50));
   }
@@ -231,7 +231,7 @@ function signText(text, sourceLang) {
   Kozha.injectPanel();
   Kozha.showPanel();
   Kozha.setSubtitle(text.length > 200 ? text.substring(0, 200) + "…" : text);
-  Kozha.setStatus("Translating...");
+  Kozha.setStatus("Translating…");
 
   chrome.runtime.sendMessage(
     { type: "translate", text: text, source_lang: lang },

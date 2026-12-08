@@ -17,6 +17,36 @@ if (!window.Kozha) {
       isl: "Indian SL", kurdish: "Kurdish SL", vsl: "Vietnamese SL",
     },
 
+    // Small line icon for a header button: 16px, 1.5px stroke, no fill,
+    // hidden from assistive technology (the button has an aria-label).
+    // Built with createElementNS so no HTML string is parsed on the host page.
+    ICON_PATHS: {
+      play: "M5 3.5l7 4.5-7 4.5z",
+      retry: "M12.5 8a4.5 4.5 0 1 1-1.3-3.2M12.5 2.5v2.8h-2.8",
+      settings: "M2.5 4.5h11M2.5 11.5h11M6 3v3M10 10v3",
+      minimize: "M3.5 8h9",
+      close: "M4 4l8 8M12 4l-8 8",
+    },
+
+    makeIcon: function(name) {
+      var ns = "http://www.w3.org/2000/svg";
+      var svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("width", "16");
+      svg.setAttribute("height", "16");
+      svg.setAttribute("viewBox", "0 0 16 16");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "1.5");
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+      svg.setAttribute("aria-hidden", "true");
+      svg.setAttribute("focusable", "false");
+      var path = document.createElementNS(ns, "path");
+      path.setAttribute("d", Kozha.ICON_PATHS[name]);
+      svg.appendChild(path);
+      return svg;
+    },
+
     setStatus: function(text) {
       var el = document.getElementById("kozha-status-text");
       if (el) el.textContent = text;
@@ -136,18 +166,20 @@ if (!window.Kozha) {
 
       var readBtn = document.createElement("button");
       readBtn.id = "kozha-read-btn";
-      readBtn.textContent = "\u25B6";
+      readBtn.appendChild(Kozha.makeIcon("play"));
       readBtn.title = "Read page";
+      readBtn.setAttribute("aria-label", "Read page");
 
       var retryBtn = document.createElement("button");
       retryBtn.id = "kozha-retry-btn";
       retryBtn.className = "kozha-ctrl-btn";
-      retryBtn.textContent = "\u21BB";
+      retryBtn.appendChild(Kozha.makeIcon("retry"));
       retryBtn.title = "Retry caption detection";
+      retryBtn.setAttribute("aria-label", "Retry caption detection");
       retryBtn.addEventListener("click", function(e) {
         e.stopPropagation();
         if (typeof window._kozhaManualRetry === "function") {
-          Kozha.setStatus("Retrying...");
+          Kozha.setStatus("Retrying…");
           window._kozhaManualRetry();
         }
       });
@@ -160,7 +192,9 @@ if (!window.Kozha) {
 
       var settingsBtn = document.createElement("button");
       settingsBtn.id = "kozha-settings-btn";
-      settingsBtn.innerHTML = "&#9881;";
+      settingsBtn.appendChild(Kozha.makeIcon("settings"));
+      settingsBtn.title = "Settings";
+      settingsBtn.setAttribute("aria-label", "Settings");
       settingsBtn.addEventListener("click", function(e) {
         e.stopPropagation();
         Kozha._settingsOpen = !Kozha._settingsOpen;
@@ -171,7 +205,9 @@ if (!window.Kozha) {
 
       var minBtn = document.createElement("button");
       minBtn.className = "kozha-ctrl-btn";
-      minBtn.textContent = "\u2013";
+      minBtn.appendChild(Kozha.makeIcon("minimize"));
+      minBtn.title = "Minimize";
+      minBtn.setAttribute("aria-label", "Minimize");
       minBtn.addEventListener("click", function(e) {
         e.stopPropagation();
         var body = document.getElementById("kozha-panel-body");
@@ -180,7 +216,9 @@ if (!window.Kozha) {
 
       var closeBtn = document.createElement("button");
       closeBtn.className = "kozha-ctrl-btn";
-      closeBtn.textContent = "\u00D7";
+      closeBtn.appendChild(Kozha.makeIcon("close"));
+      closeBtn.title = "Close";
+      closeBtn.setAttribute("aria-label", "Close");
       closeBtn.addEventListener("click", function(e) {
         e.stopPropagation();
         Kozha.stopAvatar();
@@ -207,7 +245,7 @@ if (!window.Kozha) {
       langRow.className = "kozha-setting-row";
       var langLabel = document.createElement("span");
       langLabel.className = "kozha-setting-label";
-      langLabel.textContent = "Sign lang";
+      langLabel.textContent = "Sign language";
       var langSelect = document.createElement("select");
       langSelect.id = "kozha-lang-select";
       Object.keys(Kozha.SIGN_LANG_LABELS).forEach(function(key) {
@@ -304,7 +342,7 @@ if (!window.Kozha) {
       var skipBtn = document.createElement("button");
       skipBtn.className = "kozha-reader-btn";
       skipBtn.id = "kozha-reader-skip";
-      skipBtn.textContent = "Skip \u25B6\u25B6";
+      skipBtn.textContent = "Skip";
       skipBtn.addEventListener("click", function() {
         if (typeof skipPageReaderSegment === "function") skipPageReaderSegment();
       });
@@ -331,7 +369,8 @@ if (!window.Kozha) {
 
       var toggle = document.createElement("button");
       toggle.id = "kozha-toggle";
-      toggle.textContent = "K";
+      toggle.textContent = "Kozha";
+      toggle.title = "Show the Kozha panel";
       toggle.style.display = "none";
       toggle.addEventListener("click", function() {
         panel.style.display = "block";

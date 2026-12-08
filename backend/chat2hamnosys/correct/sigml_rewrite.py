@@ -462,7 +462,7 @@ def apply_swap_to_session(
     new_sigml = apply_tag_swap_to_sigml(current_sigml, swap)
     new_hamnosys = apply_tag_swap_to_hamnosys(session.draft.hamnosys, swap)
 
-    summary = f"chip swap: <{swap.from_tag}/> → <{swap.to_tag}/>"
+    summary = f"chip swap: <{swap.from_tag}/> to <{swap.to_tag}/>"
     field_change = {
         "path": "sigml.tag_swap",
         "old_value": swap.from_tag,

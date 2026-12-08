@@ -83,7 +83,7 @@
 
   function statusGenerating() { return tr('contribute.preview.status_generating', 'Generating HamNoSys…'); }
   function statusRendering()  { return tr('contribute.preview.status_rendering', 'Rendering avatar…'); }
-  function statusReady()      { return tr('contribute.preview.status_ready', 'Ready.'); }
+  function statusReady()      { return tr('contribute.preview.status_ready', 'Ready'); }
   function statusCached()     { return tr('contribute.preview.status_cached', 'From cache'); }
 
   // ---------- DOM ----------
@@ -275,7 +275,7 @@
           markRenderFailed('cwasa_ready_rejected');
         });
       } else {
-        DEBUG.warn('preview: CWASA exposes no .ready promise — relying on avatarready hook');
+        DEBUG.warn('preview: CWASA exposes no .ready promise: relying on avatarready hook');
       }
     });
   }
@@ -380,20 +380,20 @@
           'WebGL is disabled or unavailable in this browser. Try Chrome or Firefox with hardware acceleration enabled.');
       case 'cwasa_missing':
         return tr('contribute.preview.fail_cwasa_missing',
-          'The signing-avatar bundle did not load (network blocked, ad-blocker, or strict CSP). Reload to retry, or check the browser console for /cwa/allcsa.js.');
+          'The signing avatar bundle did not load. A network block, an ad blocker or a strict content security policy can cause this. Reload to try again, or check the browser console for /cwa/allcsa.js.');
       case 'cwasa_init_threw':
       case 'cwasa_ready_rejected':
         return tr('contribute.preview.fail_cwasa_init',
-          'The signing-avatar engine could not start. Reload to retry — if this persists, your browser may not support the player.');
+          'The signing avatar engine could not start. Reload to try again. If this keeps happening, your browser may not support the player.');
       case 'play_threw':
         return tr('contribute.preview.fail_play',
           'The player rejected this SiGML. Reload and try again, or submit as-is so a reviewer can play it server-side.');
       case 'avatar_load_timeout':
         return tr('contribute.preview.fail_avatar_load',
-          'The avatar took too long to download. Reload to retry on a stable connection.');
+          'The avatar took too long to download. Reload to try again on a stable connection.');
       case 'sigml_invalid_object-literal-in-xml':
         return tr('contribute.preview.fail_sigml_obj',
-          'The generated SiGML contains a [object Object] string — the upstream pipeline emitted a JS object where text was expected. The pipeline will retry on the next correction, or click Retry preview after submitting another correction.');
+          'The generated SiGML contains the string [object Object]. The pipeline produced a JavaScript object where text was expected. It will try again on the next correction. You can also select Retry preview after you send another correction.');
       case 'sigml_invalid_empty-or-non-string':
         return tr('contribute.preview.fail_sigml_empty',
           'The generated SiGML is empty. Send a correction or reload to ask the model again.');
@@ -548,7 +548,7 @@
       return;
     }
     if (!state.cwasaReady) {
-      DEBUG.log('preview: doPlay deferred (cwasaReady=false) — pendingPlay=true');
+      DEBUG.log('preview: doPlay deferred (cwasaReady=false): pendingPlay=true');
       state.pendingPlay = true;
       return;
     }
@@ -878,7 +878,7 @@
         applyReadyState();
         applyStatus();
         CTX.correct(
-          'fix the sign — the previous SiGML failed to play in CWASA, please regenerate'
+          'fix the sign. The previous SiGML failed to play in CWASA, please regenerate'
         ).catch(function (err) {
           DEBUG.error('preview: regen correction failed', { status: err && err.status, body: err && err.body });
           // Surface the failure back into the preview pane so the

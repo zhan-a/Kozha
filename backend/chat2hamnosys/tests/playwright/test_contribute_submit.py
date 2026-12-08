@@ -276,7 +276,7 @@ def test_submission_flow_and_status_url(c2h_server: str) -> None:
                 "review queue for BSL"
             )
             expect(page.locator("#confirmationBody")).to_contain_text(
-                "typical review time is 3 days"
+                "Review usually takes 3 days"
             )
 
             # Permanent URL is populated with /contribute/status/<id>.

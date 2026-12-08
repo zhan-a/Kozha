@@ -241,7 +241,7 @@
     closeBtn.type = 'button';
     closeBtn.className = 'kz-debug-action';
     closeBtn.setAttribute('aria-label', 'Close debug panel');
-    closeBtn.textContent = '×';
+    closeBtn.textContent = 'Close';
     closeBtn.addEventListener('click', function () { setOpen(false); });
     head.appendChild(title);
     head.appendChild(clearBtn);

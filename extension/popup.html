@@ -12,13 +12,13 @@
 
   <div id="popup-body">
     <p id="popup-intro">Look up a word or phrase to see how it signs.</p>
-    <a id="popup-yt-link" href="https://www.youtube.com" target="_blank" rel="noopener">Open YouTube — captions sign automatically</a>
-    <textarea id="popup-input" rows="3" placeholder="Type or paste text to sign..."></textarea>
+    <a id="popup-yt-link" href="https://www.youtube.com" target="_blank" rel="noopener">Open YouTube. Captions on a video are signed automatically.</a>
+    <textarea id="popup-input" rows="3" placeholder="Type or paste text to sign"></textarea>
     <div id="popup-history"></div>
 
     <div id="popup-selects">
       <div class="select-group">
-        <label for="popup-input-lang">Input</label>
+        <label for="popup-input-lang">Input language</label>
         <select id="popup-input-lang">
           <option value="en" selected>English</option>
           <option value="fr">French</option>
@@ -40,7 +40,7 @@
         </select>
       </div>
       <div class="select-group">
-        <label for="popup-sign-lang">Sign</label>
+        <label for="popup-sign-lang">Sign language</label>
         <select id="popup-sign-lang">
           <option value="bsl" selected>BSL</option>
           <option value="asl">ASL</option>
@@ -69,9 +69,9 @@
     <div id="popup-playback">
       <div id="popup-playback-buttons">
         <button type="button" class="popup-play-btn" id="popup-pause-btn"
-                aria-label="Pause" aria-pressed="false" title="Pause / resume (space)">⏸</button>
+                aria-label="Pause" aria-pressed="false" title="Pause or resume"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg></button>
         <button type="button" class="popup-play-btn" id="popup-stop-btn"
-                aria-label="Stop" title="Stop">⏹</button>
+                aria-label="Stop" title="Stop"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="4" y="4" width="8" height="8"/></svg></button>
       </div>
       <div id="popup-speed" role="group" aria-label="Playback speed">
         <button type="button" class="popup-speed-btn" data-speed="0.5">0.5×</button>

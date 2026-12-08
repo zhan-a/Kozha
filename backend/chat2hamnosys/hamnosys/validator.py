@@ -167,7 +167,7 @@ def _lex_unknowns(s: str) -> list[ValidationError]:
             ValidationError(
                 position=i,
                 symbol=ch,
-                message=f"unknown codepoint; not part of HamNoSys 4.0 — {_describe_char(ch)}",
+                message=f"unknown codepoint; not part of HamNoSys 4.0: {_describe_char(ch)}",
                 code="unknown_symbol",
             )
         )
@@ -182,21 +182,21 @@ def _parse_to_error(exc: UnexpectedInput, s: str) -> ValidationError:
     pos = min(pos, max(len(s) - 1, 0))
     ch = s[pos] if 0 <= pos < len(s) else ""
     if isinstance(exc, UnexpectedEOF):
-        msg = "unexpected end of input — an opened bracket or group is not closed"
+        msg = "unexpected end of input: an opened bracket or group is not closed"
         code = "truncated"
     elif isinstance(exc, UnexpectedCharacters):
         # Lark reports UnexpectedCharacters for both truly unknown chars and
         # for valid tokens that are out of position (e.g. SEQ_END without a
         # matching SEQ_BEGIN). Disambiguate by consulting the symbol table.
         if 0 <= pos < len(s) and ord(s[pos]) in SYMBOLS:
-            msg = "symbol is not valid in this context — likely a mismatched bracket or out-of-order atom"
+            msg = "symbol is not valid in this context: likely a mismatched bracket or out-of-order atom"
             code = "bad_order"
         else:
             msg = "character is not a HamNoSys 4.0 symbol"
             code = "unknown_symbol"
     elif isinstance(exc, UnexpectedToken):
         expected = ", ".join(sorted(exc.expected)) if exc.expected else "?"
-        msg = f"unexpected symbol here — grammar expected one of: {expected}"
+        msg = f"unexpected symbol here. The grammar expected one of: {expected}"
         code = "bad_order"
     else:
         msg = f"parse error: {exc!s}"
@@ -247,7 +247,7 @@ def _semantic_checks(s: str, tree: Tree) -> tuple[list[ValidationError], list[Va
             ValidationError(
                 position=0,
                 symbol=s[0] if s else "",
-                message="sign has no handshape base (at least one of U+E000–U+E00B is required, "
+                message="sign has no handshape base (at least one of U+E000 to U+E00B is required, "
                 "either directly or inside a bracketed alternation/parallel group)",
                 code="missing_handshape",
             )
@@ -365,7 +365,7 @@ def _semantic_checks(s: str, tree: Tree) -> tuple[list[ValidationError], list[Va
                 ValidationError(
                     position=pos,
                     symbol=ch,
-                    message="two handshape bases in sequence without a combiner/joiner — "
+                    message="two handshape bases in sequence without a combiner/joiner: "
                     "one hand cannot hold two shapes simultaneously",
                     code="double_handshape",
                 )

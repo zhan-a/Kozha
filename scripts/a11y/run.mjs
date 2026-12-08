@@ -626,11 +626,9 @@ function renderBaseline(results, brokenScenarios) {
   lines.push(
     [
       '- **`WCAG2AA.Principle1.Guideline1_4.1_4_10.C32,C31,C33,C38,SCR34,G206`** on the site-wide `.kz-header` — the unified header uses `position: fixed` so the translator, contribute flow, progress dashboard, and status pages share the same nav across scroll. pa11y warns about 2D scrolling for any fixed element, but the header content wraps and the hamburger menu engages under 900px — there is no horizontal scroll at any viewport width on any page, including 400% zoom.',
-      '- **`WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Alpha`** on the `.kz-header` nav links — the header has `background: rgba(245,241,235,0.85)` + `backdrop-filter: blur(12px)`. pa11y cannot read the composited background so it warns on any transparency. Computed composite against paper (`#f5f1eb`) is `#eeeae3`; with link color `#3d3630` (ink-2) the ratio is 10.7:1 — AAA. axe correctly passes.',
       '- **`WCAG2AA.Principle1.Guideline1_3.1_3_1.H48`** on the landing hero-actions div — pa11y heuristically suggests any link cluster inside a section be a list. The hero actions are two primary CTA buttons, not navigation. Semantically they belong in a flex row; a `<ul>` would be artificial. No user impact — both buttons are reached by Tab.',
       '- **`WCAG2AA.Principle1.Guideline1_4.1_4_10.C32,C31,C33,C38,SCR34,G206`** on `#toast`, `#modalBackdrop`, `#hintStrip` — these use `position: fixed` by function (overlay toast, confirm modal, dismissable keyboard hint). `position: fixed` is inherent to the pattern; the content inside wraps on narrow viewports (see `@media (max-width: 640px)` override). No two-dimensional scrolling in practice.',
       '- **`WCAG2AA.Principle1.Guideline1_4.1_4_10.C32,...`** on the SiGML `<pre>` element — preformatted XML for a reviewer is legitimately not reflowable. `overflow-x: auto` and `max-height: 360px` bound the element; `tabindex="0"` lets keyboard users scroll within it. A hands-on reviewer at 400% zoom on a phone still sees a usable scroll container.',
-      '- **`WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Alpha`** on `#governanceReviewers > p`, `#governanceBoard > p`, `#governanceEmailPlain` — these elements have a ~3–4% ink-tint background (`rgba(21,19,15,0.03–0.04)`) for visual grouping. Foreground is solid `--ink` (#15130f); composite background on paper is #eeeae3 / #efebe4, giving >15:1 contrast. pa11y cannot compute composites and warns on any transparency; axe correctly passes these.',
       '- **`WCAG2AA.Principle1.Guideline1_3.1_3_1.H85.2`** on `#heroSignLang`, `#pickerSelect` — pa11y suggests any long `<select>` with ≥10 options group them with `<optgroup>`. `#heroSignLang` already uses optgroups; the warning fires on the common-vs-more split because pa11y counts options across both groups. `#pickerSelect` lists 12 sign languages total — a flat list is easier to scan than forced groups and matches the per-language progress dashboard. Keyboard users can still type-ahead.',
       '- **`WCAG2AA.Principle1.Guideline1_3.1_3_1.H39.3.NoCaption`** on `#progressTable` — pa11y suggests a `<caption>` on data tables. The table has a sibling `<h2 id="tableHeading">Per-language coverage</h2>` and the wrapper `role="region" aria-label="Per-language coverage table"`; the heading serves as the caption and is preferred because it participates in heading-order navigation.',
       '- **`WCAG2AA.Principle2.Guideline2_5.2_5_3.F96`** on progress-table help-wanted links — the link text is the target English word (e.g. "breakfast") which is the visible label. pa11y thinks the accessible name must include the column value; axe and WCAG 2.5.3 only require the visible label appear — which it does.',
@@ -694,16 +692,13 @@ async function main() {
       console.log(`[a11y] ${scn.id} — ${scn.label}`);
       const page = await browser.newPage();
       await page.setViewport({ width: 1280, height: 900, deviceScaleFactor: 1 });
-      // Force prefers-reduced-motion: reduce so any opacity/transform fade-in
-      // is disabled before navigation. The site's CSS already collapses
-      // `.fade-up` to `opacity: 1; animation: none` under that preference,
-      // so axe sees the settled DOM rather than mid-animation composited
-      // colors. Without this, headless Chromium on slower CI runners
-      // captured `.fade-up` parents at ~0.7–0.9 opacity, which composite
-      // text+bg through paper and produce false-positive color-contrast
-      // violations (e.g. white-on-#b3441b reading as 4.46:1 instead of
-      // the true 8:1). Real users see the post-animation state; tests
-      // should too.
+      // Force prefers-reduced-motion: reduce so every transition and
+      // animation is collapsed before navigation (components.css does
+      // this site-wide under that preference). axe then sees the settled
+      // DOM rather than a mid-transition frame, where a half-faded
+      // element composites text and background and produces false
+      // colour-contrast violations. Real users see the settled state;
+      // tests should too.
       await page.emulateMediaFeatures([
         { name: 'prefers-reduced-motion', value: 'reduce' },
       ]);

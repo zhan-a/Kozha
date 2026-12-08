@@ -680,7 +680,7 @@
         sum.hamChanged   = !!(env && env.hamnosys) && env.hamnosys !== beforeHam;
         DEBUG.log('ctx: /correct ok', sum);
         if (!sum.sigmlChanged && !sum.hamChanged) {
-          DEBUG.warn('ctx: /correct did NOT change sigml/hamnosys — server returned the same notation. The interpreter may have classified this correction as VAGUE / ELABORATE / CONTRADICTION (no regen). Check correction_outcome in server logs.', {
+          DEBUG.warn('ctx: /correct did NOT change sigml/hamnosys: server returned the same notation. The interpreter may have classified this correction as VAGUE / ELABORATE / CONTRADICTION (no regen). Check correction_outcome in server logs.', {
             beforeHam: (beforeHam || '').slice(0, 60),
             afterHam:  (env && env.hamnosys || '').slice(0, 60),
             state:     env && env.state,

@@ -1,3 +1,12 @@
+/* Kozha floating panel, injected into other sites (YouTube, any page).
+   It cannot load the site's tokens.css, so its colours are the literal
+   values of the extension table in docs/polish/02-design-system.md:
+   panel #0f1720, raised #18222d, hover #223040, border
+   rgba(255,255,255,0.14), text #e7ecf1, secondary #9aa7b4, accent #5cc9cd,
+   playing-now highlight #ffe27a with #101820 text.
+   Id selectors, the resets below and the !important flags protect the
+   panel from the host page's CSS. */
+
 #kozha-panel {
   position: fixed;
   bottom: 80px;
@@ -5,6 +14,7 @@
   z-index: 2147483647;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   color-scheme: dark;
+  color: #e7ecf1;
   line-height: normal;
   text-align: left;
   direction: ltr;
@@ -14,15 +24,31 @@
   text-transform: none;
   font-style: normal;
   font-weight: normal;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+#kozha-panel button,
+#kozha-panel select {
+  font-family: inherit;
+}
+
+#kozha-panel button:focus-visible,
+#kozha-panel select:focus-visible,
+#kozha-toggle:focus-visible {
+  outline: 2px solid #e7ecf1;
+  outline-offset: 2px;
 }
 
 #kozha-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 6px 10px;
-  background: #1a1a1a;
-  border-radius: 10px 10px 0 0;
+  gap: 8px;
+  padding: 4px 6px 4px 12px;
+  background: #18222d;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px 8px 0 0;
   cursor: grab;
   user-select: none;
 }
@@ -32,10 +58,9 @@
 }
 
 #kozha-title {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
-  color: #e8843e;
-  letter-spacing: 0.5px;
+  color: #e7ecf1;
 }
 
 #kozha-controls {
@@ -44,67 +69,61 @@
   align-items: center;
 }
 
-.kozha-ctrl-btn {
-  width: 22px;
-  height: 22px;
+.kozha-ctrl-btn,
+#kozha-settings-btn,
+#kozha-read-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
   border: none;
   border-radius: 4px;
   background: transparent;
-  color: #717171;
-  font-size: 15px;
+  color: #9aa7b4;
   line-height: 1;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: background 150ms ease, color 150ms ease;
 }
 
-.kozha-ctrl-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #e0e0e0;
+.kozha-ctrl-btn svg,
+#kozha-settings-btn svg,
+#kozha-read-btn svg {
+  display: block;
+  width: 16px;
+  height: 16px;
 }
 
-#kozha-settings-btn {
-  width: 22px;
-  height: 22px;
-  border: none;
-  border-radius: 4px;
-  background: transparent;
-  color: #717171;
-  font-size: 13px;
-  line-height: 1;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.kozha-ctrl-btn:hover,
+#kozha-settings-btn:hover,
+#kozha-read-btn:hover {
+  background: #223040;
+  color: #e7ecf1;
 }
 
-#kozha-settings-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #e0e0e0;
-}
-
-#kozha-settings-btn.active {
-  color: #e8843e;
+#kozha-settings-btn.active,
+#kozha-read-btn.active {
+  background: #223040;
+  color: #5cc9cd;
 }
 
 #kozha-panel-body {
   display: flex;
   flex-direction: column;
   width: 280px;
-  background: rgba(15, 15, 15, 0.95);
-  border-radius: 0 0 10px 10px;
+  background: #0f1720;
+  border-radius: 0 0 8px 8px;
   overflow: hidden;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-top: none;
 }
 
 #kozha-settings-drawer {
   display: none;
-  padding: 8px 10px;
-  background: #1a1a1a;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 8px 12px;
+  background: #18222d;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 #kozha-settings-drawer.open {
@@ -121,72 +140,73 @@
 }
 
 .kozha-setting-label {
-  font-size: 11px;
-  color: #999;
+  font-size: 12px;
+  font-weight: 500;
+  color: #9aa7b4;
   white-space: nowrap;
+}
+
+#kozha-lang-select,
+#kozha-speed-select {
+  min-height: 28px;
+  padding: 3px 6px;
+  font-size: 13px;
+  background: #0f1720;
+  color: #e7ecf1;
+  /* Edge of a form control: #9aa7b4 is 7.4:1 on #0f1720 (WCAG 1.4.11). */
+  border: 1px solid #9aa7b4;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color 150ms ease;
 }
 
 #kozha-lang-select {
   flex: 1;
   min-width: 0;
-  padding: 3px 4px;
-  font-size: 11px;
-  background: #0f0f0f;
-  color: #e0e0e0;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 4px;
-  cursor: pointer;
-  outline: none;
 }
 
-#kozha-lang-select:hover {
-  border-color: rgba(255, 255, 255, 0.2);
-}
-
-#kozha-speed-select {
-  padding: 3px 4px;
-  font-size: 11px;
-  background: #0f0f0f;
-  color: #e0e0e0;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 4px;
-  cursor: pointer;
-  outline: none;
-}
-
+#kozha-lang-select:hover,
 #kozha-speed-select:hover {
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: #e7ecf1;
+}
+
+#kozha-lang-select:focus-visible,
+#kozha-speed-select:focus-visible {
+  outline: 2px solid #5cc9cd;
+  outline-offset: -2px;
 }
 
 #kozha-avatar-frame {
   width: 100%;
   height: 220px;
   border: none;
-  background: #000;
+  background: #18222d;
 }
 
 #kozha-subtitle {
-  padding: 6px 10px;
-  font-size: 12px;
-  color: #e0e0e0;
-  background: rgba(26, 26, 26, 0.9);
+  padding: 6px 12px;
+  font-size: 13px;
+  color: #e7ecf1;
+  background: #0f1720;
   min-height: 32px;
-  line-height: 1.4;
+  line-height: 1.5;
 }
 
 #kozha-status {
-  padding: 4px 10px 5px;
-  font-size: 10px;
-  color: #666;
-  background: rgba(15, 15, 15, 0.95);
-  border-radius: 0 0 10px 10px;
+  gap: 8px;
+  padding: 4px 12px 6px;
+  font-size: 12px;
+  color: #9aa7b4;
+  background: #0f1720;
+  border-radius: 0 0 8px 8px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  font-variant-numeric: tabular-nums;
 }
 
 #kozha-status-lang {
-  color: #555;
+  color: #9aa7b4;
 }
 
 #kozha-toggle {
@@ -194,30 +214,36 @@
   bottom: 80px;
   right: 16px;
   z-index: 2147483646;
-  width: 36px;
+  min-width: 36px;
   height: 36px;
-  border-radius: 50%;
-  border: none;
-  background: #c96a2e;
-  color: #fff;
-  font-weight: 700;
+  padding: 0 12px;
+  border-radius: 4px;
+  border: 1px solid #5cc9cd;
+  background: #5cc9cd;
+  color: #0f1720;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 500;
   font-size: 14px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: background 150ms ease, border-color 150ms ease;
 }
 
 #kozha-toggle:hover {
-  background: #e8843e;
+  background: #e7ecf1;
+  border-color: #e7ecf1;
 }
 
 #kozha-gloss-text {
-  padding: 10px;
+  padding: 10px 12px;
   font-size: 15px;
   font-weight: 600;
-  color: #e8843e;
-  background: #000;
+  color: #e7ecf1;
+  background: #18222d;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   min-height: 50px;
-  text-align: center;
   line-height: 1.6;
   word-spacing: 4px;
 }
@@ -227,42 +253,27 @@
   direction: rtl;
 }
 
+/* The page element being signed now, on the host page. Playing-now
+   highlight: yellow fill with dark text. */
 .kozha-reading-highlight {
-  background: rgba(201, 106, 46, 0.1) !important;
-  outline: 2px solid rgba(201, 106, 46, 0.3) !important;
+  background: #ffe27a !important;
+  color: #101820 !important;
+  outline: 2px solid #ffe27a !important;
   border-radius: 4px !important;
   transition: background 0.2s, outline 0.2s;
 }
 
-#kozha-read-btn {
-  width: 22px;
-  height: 22px;
-  border: none;
-  border-radius: 4px;
-  background: transparent;
-  color: #717171;
-  font-size: 13px;
-  line-height: 1;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-#kozha-read-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #e0e0e0;
-}
-
-#kozha-read-btn.active {
-  color: #e8843e;
+/* Child elements (links, spans) on a dark host page may set their own
+   light colour, which would be unreadable on the yellow fill. */
+.kozha-reading-highlight * {
+  color: #101820 !important;
 }
 
 #kozha-reader-controls {
   display: none;
-  padding: 4px 10px;
-  background: #1a1a1a;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 6px 12px;
+  background: #18222d;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   gap: 4px;
   align-items: center;
 }
@@ -272,21 +283,30 @@
 }
 
 .kozha-reader-btn {
-  padding: 3px 8px;
-  font-size: 11px;
-  background: rgba(255, 255, 255, 0.06);
-  color: #ccc;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  min-height: 28px;
+  padding: 3px 10px;
+  font-size: 13px;
+  font-weight: 500;
+  background: #0f1720;
+  color: #e7ecf1;
+  border: 1px solid #9aa7b4;
   border-radius: 4px;
   cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
 }
 
 .kozha-reader-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
+  background: #223040;
+  border-color: #e7ecf1;
 }
 
-.kozha-reader-btn.stop {
-  color: #e8843e;
-  border-color: rgba(232, 132, 62, 0.3);
+@media (prefers-reduced-motion: reduce) {
+  .kozha-ctrl-btn,
+  #kozha-settings-btn,
+  #kozha-read-btn,
+  #kozha-lang-select,
+  #kozha-speed-select,
+  #kozha-toggle,
+  .kozha-reader-btn,
+  .kozha-reading-highlight { transition: none; }
 }

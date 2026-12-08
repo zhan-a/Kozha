@@ -72,14 +72,14 @@ def test_progress_page_loads_with_top_line_numbers(
 
             # Title is the first signal the route resolved to the real page.
             expect(page).to_have_title(
-                "Progress — Bridgn", timeout=10_000,
+                "Progress | Kozha", timeout=10_000,
             )
 
             # Wait for snapshot fetch to populate the stats. Until the
-            # fetch resolves, the numbers read as "—".
+            # fetch resolves, the numbers read as "n/a".
             page.wait_for_function(
                 "document.querySelector('[data-field=\"signs\"]') "
-                "&& document.querySelector('[data-field=\"signs\"]').textContent.trim() !== '—' "
+                "&& document.querySelector('[data-field=\"signs\"]').textContent.trim() !== 'n/a' "
                 "&& document.querySelector('[data-field=\"signs\"]').textContent.trim() !== '' "
                 "&& document.querySelector('[data-field=\"signs\"]').textContent.trim() !== 'Loading…'",
                 timeout=15_000,
@@ -90,7 +90,7 @@ def test_progress_page_loads_with_top_line_numbers(
                 assert text, f"top-line stat {field} is empty"
                 # Allowed values: a locale-formatted non-negative integer
                 # (e.g. "9,679") or the honest em-dash.
-                if text == "—":
+                if text == "n/a":
                     continue
                 digits = text.replace(",", "")
                 assert digits.isdigit(), (

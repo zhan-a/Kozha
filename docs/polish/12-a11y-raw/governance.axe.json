@@ -13,8 +13,8 @@
     "orientationAngle": 0,
     "orientationType": "portrait-primary"
   },
-  "timestamp": "2026-04-26T02:25:04.676Z",
-  "url": "http://127.0.0.1:53446/governance.html",
+  "timestamp": "2026-12-08T03:20:17.920Z",
+  "url": "http://127.0.0.1:63618/governance.html",
   "toolOptions": {
     "runOnly": {
       "type": "tag",
@@ -1350,7 +1350,7 @@
             }
           ],
           "impact": null,
-          "html": "<nav class=\"governance-nav\" data-i18n-attr-aria-label=\"governance.return_label\" aria-label=\"Return\">\n      <a class=\"governance-return\" href=\"/\" data-i18n=\"governance.return_text\">Return to Kozha</a>\n    </nav>",
+          "html": "<nav class=\"governance-nav\" data-i18n-attr-aria-label=\"governance.return_label\" aria-label=\"Return\">\n      <a class=\"governance-return\" href=\"/\" data-i18n=\"governance.return_text\">Go to the home page</a>\n    </nav>",
           "target": [
             ".governance-nav"
           ]
@@ -1648,7 +1648,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<nav class=\"governance-nav\" data-i18n-attr-aria-label=\"governance.return_label\" aria-label=\"Return\">\n      <a class=\"governance-return\" href=\"/\" data-i18n=\"governance.return_text\">Return to Kozha</a>\n    </nav>",
+          "html": "<nav class=\"governance-nav\" data-i18n-attr-aria-label=\"governance.return_label\" aria-label=\"Return\">\n      <a class=\"governance-return\" href=\"/\" data-i18n=\"governance.return_text\">Go to the home page</a>\n    </nav>",
           "target": [
             ".governance-nav"
           ]
@@ -2026,7 +2026,7 @@
             }
           ],
           "impact": null,
-          "html": "<nav class=\"governance-nav\" data-i18n-attr-aria-label=\"governance.return_label\" aria-label=\"Return\">\n      <a class=\"governance-return\" href=\"/\" data-i18n=\"governance.return_text\">Return to Kozha</a>\n    </nav>",
+          "html": "<nav class=\"governance-nav\" data-i18n-attr-aria-label=\"governance.return_label\" aria-label=\"Return\">\n      <a class=\"governance-return\" href=\"/\" data-i18n=\"governance.return_text\">Go to the home page</a>\n    </nav>",
           "target": [
             ".governance-nav"
           ]
@@ -2532,7 +2532,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<nav class=\"governance-nav\" data-i18n-attr-aria-label=\"governance.return_label\" aria-label=\"Return\">\n      <a class=\"governance-return\" href=\"/\" data-i18n=\"governance.return_text\">Return to Kozha</a>\n    </nav>",
+          "html": "<nav class=\"governance-nav\" data-i18n-attr-aria-label=\"governance.return_label\" aria-label=\"Return\">\n      <a class=\"governance-return\" href=\"/\" data-i18n=\"governance.return_text\">Go to the home page</a>\n    </nav>",
           "target": [
             ".governance-nav"
           ]
@@ -2798,7 +2798,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<nav class=\"governance-nav\" data-i18n-attr-aria-label=\"governance.return_label\" aria-label=\"Return\">\n      <a class=\"governance-return\" href=\"/\" data-i18n=\"governance.return_text\">Return to Kozha</a>\n    </nav>",
+          "html": "<nav class=\"governance-nav\" data-i18n-attr-aria-label=\"governance.return_label\" aria-label=\"Return\">\n      <a class=\"governance-return\" href=\"/\" data-i18n=\"governance.return_text\">Go to the home page</a>\n    </nav>",
           "target": [
             ".governance-nav"
           ]
@@ -2969,22 +2969,22 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#1a1612",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 15.98,
-                "fontSize": "16.5pt (22px)",
+                "fgColor": "#101820",
+                "bgColor": "#ffffff",
+                "contrastRatio": 17.89,
+                "fontSize": "13.5pt (18px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.98"
+              "message": "Element has sufficient color contrast of 17.89"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/\" class=\"kz-header__logo\">Koz<span>ha</span></a>",
+          "html": "<a href=\"/\" class=\"kz-header__logo\">Kozha</a>",
           "target": [
             ".kz-header__logo"
           ]
@@ -2994,41 +2994,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#b3441b",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 4.96,
-                "fontSize": "16.5pt (22px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 4.96"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<span>ha</span>",
-          "target": [
-            ".kz-header__logo > span"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#36414d",
+                "bgColor": "#ffffff",
+                "contrastRatio": 10.39,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 10.39"
             }
           ],
           "all": [],
@@ -3044,16 +3019,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#36414d",
+                "bgColor": "#ffffff",
+                "contrastRatio": 10.39,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 10.39"
             }
           ],
           "all": [],
@@ -3069,16 +3044,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#36414d",
+                "bgColor": "#ffffff",
+                "contrastRatio": 10.39,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 10.39"
             }
           ],
           "all": [],
@@ -3094,16 +3069,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#36414d",
+                "bgColor": "#ffffff",
+                "contrastRatio": 10.39,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 10.39"
             }
           ],
           "all": [],
@@ -3119,16 +3094,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#36414d",
+                "bgColor": "#ffffff",
+                "contrastRatio": 10.39,
                 "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 10.39"
             }
           ],
           "all": [],
@@ -3144,8 +3119,8 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#5e5c57",
-                "bgColor": "#f5f1eb",
+                "fgColor": "#5a6572",
+                "bgColor": "#ffffff",
                 "contrastRatio": 5.93,
                 "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
@@ -3169,16 +3144,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#1a1612",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 15.98,
-                "fontSize": "54.0pt (72px)",
+                "fgColor": "#101820",
+                "bgColor": "#ffffff",
+                "contrastRatio": 17.89,
+                "fontSize": "34.5pt (46px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "3:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.98"
+              "message": "Element has sufficient color contrast of 17.89"
             }
           ],
           "all": [],
@@ -3194,22 +3169,22 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
-                "fontSize": "13.5pt (18px)",
+                "fgColor": "#36414d",
+                "bgColor": "#ffffff",
+                "contrastRatio": 10.39,
+                "fontSize": "12.8pt (17px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 10.39"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"governance-lede\" data-i18n=\"governance.lede\">",
+          "html": "<p class=\"governance-lede\" data-i18n=\"governance.lede\">This page describes who reviews the signs you submit, what happens to them, and how to raise a concern about a sign already published. Where a part of the review process is not yet in place, the page says so.</p>",
           "target": [
             ".governance-lede"
           ]
@@ -3219,16 +3194,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#1a1612",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 15.98,
-                "fontSize": "27.0pt (36px)",
+                "fgColor": "#101820",
+                "bgColor": "#ffffff",
+                "contrastRatio": 17.89,
+                "fontSize": "21.0pt (28px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "3:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.98"
+              "message": "Element has sufficient color contrast of 17.89"
             }
           ],
           "all": [],
@@ -3244,16 +3219,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#36414d",
+                "bgColor": "#ffffff",
+                "contrastRatio": 10.39,
                 "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 10.39"
             }
           ],
           "all": [],
@@ -3269,66 +3244,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
-                "fontSize": "11.3pt (15px)",
-                "fontWeight": "bold",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<strong>two reviewers</strong>",
-          "target": [
-            "strong:nth-child(1)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
-                "fontSize": "11.3pt (15px)",
-                "fontWeight": "bold",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<strong>Deaf native signer of that language</strong>",
-          "target": [
-            "strong:nth-child(2)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#36414d",
+                "bgColor": "#ffffff",
+                "contrastRatio": 10.39,
                 "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 10.39"
             }
           ],
           "all": [],
@@ -3344,16 +3269,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
+                "fgColor": "#36414d",
                 "bgColor": "#ffffff",
-                "contrastRatio": 11.87,
-                "fontSize": "11.3pt (15px)",
+                "contrastRatio": 10.39,
+                "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 11.87"
+              "message": "Element has sufficient color contrast of 10.39"
             }
           ],
           "all": [],
@@ -3369,16 +3294,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#1a1612",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 15.98,
-                "fontSize": "16.5pt (22px)",
+                "fgColor": "#101820",
+                "bgColor": "#ffffff",
+                "contrastRatio": 17.89,
+                "fontSize": "13.5pt (18px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.98"
+              "message": "Element has sufficient color contrast of 17.89"
             }
           ],
           "all": [],
@@ -3394,16 +3319,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#ede8e0",
-                "contrastRatio": 9.73,
-                "fontSize": "11.3pt (15px)",
+                "fgColor": "#101820",
+                "bgColor": "#ffffff",
+                "contrastRatio": 17.89,
+                "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 9.73"
+              "message": "Element has sufficient color contrast of 17.89"
             }
           ],
           "all": [],
@@ -3419,22 +3344,22 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#ede8e0",
-                "contrastRatio": 9.73,
-                "fontSize": "11.3pt (15px)",
+                "fgColor": "#5a6572",
+                "bgColor": "#ffffff",
+                "contrastRatio": 5.93,
+                "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 9.73"
+              "message": "Element has sufficient color contrast of 5.93"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span class=\"governance-language-status\">no reviewers seated</span>",
+          "html": "<span class=\"governance-language-status\">No reviewers seated</span>",
           "target": [
             ".governance-language.is-uncovered:nth-child(1) > .governance-language-status"
           ]
@@ -3444,16 +3369,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#ede8e0",
-                "contrastRatio": 9.73,
-                "fontSize": "11.3pt (15px)",
+                "fgColor": "#101820",
+                "bgColor": "#ffffff",
+                "contrastRatio": 17.89,
+                "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 9.73"
+              "message": "Element has sufficient color contrast of 17.89"
             }
           ],
           "all": [],
@@ -3469,22 +3394,22 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#ede8e0",
-                "contrastRatio": 9.73,
-                "fontSize": "11.3pt (15px)",
+                "fgColor": "#5a6572",
+                "bgColor": "#ffffff",
+                "contrastRatio": 5.93,
+                "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 9.73"
+              "message": "Element has sufficient color contrast of 5.93"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span class=\"governance-language-status\">no reviewers seated</span>",
+          "html": "<span class=\"governance-language-status\">No reviewers seated</span>",
           "target": [
             ".governance-language.is-uncovered:nth-child(2) > .governance-language-status"
           ]
@@ -3494,16 +3419,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#1a1612",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 15.98,
-                "fontSize": "27.0pt (36px)",
+                "fgColor": "#101820",
+                "bgColor": "#ffffff",
+                "contrastRatio": 17.89,
+                "fontSize": "21.0pt (28px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "3:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.98"
+              "message": "Element has sufficient color contrast of 17.89"
             }
           ],
           "all": [],
@@ -3519,22 +3444,22 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#36414d",
+                "bgColor": "#ffffff",
+                "contrastRatio": 10.39,
                 "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 10.39"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p data-i18n=\"governance.board_body\">The Deaf advisory board is the project's accountability body. It approves reviewer appointments, arbitrates disputes between reviewers, and holds the authority to remove a sign from the public library without further discussion.</p>",
+          "html": "<p data-i18n=\"governance.board_body\">The Deaf advisory board is the project's accountability body. It approves reviewer appointments, arbitrates disputes between reviewers, and can remove a sign from the public library without further discussion.</p>",
           "target": [
             "p[data-i18n=\"governance.board_body\"]"
           ]
@@ -3544,22 +3469,22 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
+                "fgColor": "#36414d",
                 "bgColor": "#ffffff",
-                "contrastRatio": 11.87,
+                "contrastRatio": 10.39,
                 "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 11.87"
+              "message": "Element has sufficient color contrast of 10.39"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"governance-board-empty\" data-i18n=\"governance.board_empty\">",
+          "html": "<p class=\"governance-board-empty\" data-i18n=\"governance.board_empty\">A Deaf advisory board is being seated. Until it is seated, no signs are exported to the Kozha library. Drafts are still accepted and queued. They will be reviewed once the board is seated and has approved the first reviewers.</p>",
           "target": [
             ".governance-board-empty"
           ]
@@ -3569,16 +3494,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#1a1612",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 15.98,
-                "fontSize": "27.0pt (36px)",
+                "fgColor": "#101820",
+                "bgColor": "#ffffff",
+                "contrastRatio": 17.89,
+                "fontSize": "21.0pt (28px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "3:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.98"
+              "message": "Element has sufficient color contrast of 17.89"
             }
           ],
           "all": [],
@@ -3594,16 +3519,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
+                "fgColor": "#36414d",
                 "bgColor": "#ffffff",
-                "contrastRatio": 11.87,
+                "contrastRatio": 10.39,
                 "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 11.87"
+              "message": "Element has sufficient color contrast of 10.39"
             }
           ],
           "all": [],
@@ -3619,16 +3544,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
+                "fgColor": "#36414d",
                 "bgColor": "#ffffff",
-                "contrastRatio": 11.87,
+                "contrastRatio": 10.39,
                 "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 11.87"
+              "message": "Element has sufficient color contrast of 10.39"
             }
           ],
           "all": [],
@@ -3644,16 +3569,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
+                "fgColor": "#36414d",
                 "bgColor": "#ffffff",
-                "contrastRatio": 11.87,
+                "contrastRatio": 10.39,
                 "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 11.87"
+              "message": "Element has sufficient color contrast of 10.39"
             }
           ],
           "all": [],
@@ -3669,16 +3594,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
+                "fgColor": "#36414d",
                 "bgColor": "#ffffff",
-                "contrastRatio": 11.87,
+                "contrastRatio": 10.39,
                 "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 11.87"
+              "message": "Element has sufficient color contrast of 10.39"
             }
           ],
           "all": [],
@@ -3694,16 +3619,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#1a1612",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 15.98,
-                "fontSize": "27.0pt (36px)",
+                "fgColor": "#101820",
+                "bgColor": "#ffffff",
+                "contrastRatio": 17.89,
+                "fontSize": "21.0pt (28px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "3:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.98"
+              "message": "Element has sufficient color contrast of 17.89"
             }
           ],
           "all": [],
@@ -3719,16 +3644,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#1a1612",
+                "fgColor": "#101820",
                 "bgColor": "#ffffff",
-                "contrastRatio": 17.98,
-                "fontSize": "16.5pt (22px)",
+                "contrastRatio": 17.89,
+                "fontSize": "12.0pt (16px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 17.98"
+              "message": "Element has sufficient color contrast of 17.89"
             }
           ],
           "all": [],
@@ -3744,16 +3669,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
+                "fgColor": "#36414d",
                 "bgColor": "#ffffff",
-                "contrastRatio": 11.87,
-                "fontSize": "10.5pt (14px)",
+                "contrastRatio": 10.39,
+                "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 11.87"
+              "message": "Element has sufficient color contrast of 10.39"
             }
           ],
           "all": [],
@@ -3769,16 +3694,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#1a1612",
+                "fgColor": "#101820",
                 "bgColor": "#ffffff",
-                "contrastRatio": 17.98,
-                "fontSize": "16.5pt (22px)",
+                "contrastRatio": 17.89,
+                "fontSize": "12.0pt (16px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 17.98"
+              "message": "Element has sufficient color contrast of 17.89"
             }
           ],
           "all": [],
@@ -3794,16 +3719,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
+                "fgColor": "#36414d",
                 "bgColor": "#ffffff",
-                "contrastRatio": 11.87,
-                "fontSize": "10.5pt (14px)",
+                "contrastRatio": 10.39,
+                "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 11.87"
+              "message": "Element has sufficient color contrast of 10.39"
             }
           ],
           "all": [],
@@ -3819,16 +3744,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#1a1612",
+                "fgColor": "#101820",
                 "bgColor": "#ffffff",
-                "contrastRatio": 17.98,
-                "fontSize": "16.5pt (22px)",
+                "contrastRatio": 17.89,
+                "fontSize": "12.0pt (16px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 17.98"
+              "message": "Element has sufficient color contrast of 17.89"
             }
           ],
           "all": [],
@@ -3844,16 +3769,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
+                "fgColor": "#36414d",
                 "bgColor": "#ffffff",
-                "contrastRatio": 11.87,
-                "fontSize": "10.5pt (14px)",
+                "contrastRatio": 10.39,
+                "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 11.87"
+              "message": "Element has sufficient color contrast of 10.39"
             }
           ],
           "all": [],
@@ -3869,16 +3794,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#1a1612",
+                "fgColor": "#101820",
                 "bgColor": "#ffffff",
-                "contrastRatio": 17.98,
-                "fontSize": "16.5pt (22px)",
+                "contrastRatio": 17.89,
+                "fontSize": "12.0pt (16px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 17.98"
+              "message": "Element has sufficient color contrast of 17.89"
             }
           ],
           "all": [],
@@ -3894,16 +3819,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
+                "fgColor": "#36414d",
                 "bgColor": "#ffffff",
-                "contrastRatio": 11.87,
-                "fontSize": "10.5pt (14px)",
+                "contrastRatio": 10.39,
+                "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 11.87"
+              "message": "Element has sufficient color contrast of 10.39"
             }
           ],
           "all": [],
@@ -3919,16 +3844,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#1a1612",
+                "fgColor": "#101820",
                 "bgColor": "#ffffff",
-                "contrastRatio": 17.98,
-                "fontSize": "16.5pt (22px)",
+                "contrastRatio": 17.89,
+                "fontSize": "12.0pt (16px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 17.98"
+              "message": "Element has sufficient color contrast of 17.89"
             }
           ],
           "all": [],
@@ -3944,22 +3869,22 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
+                "fgColor": "#36414d",
                 "bgColor": "#ffffff",
-                "contrastRatio": 11.87,
-                "fontSize": "10.5pt (14px)",
+                "contrastRatio": 10.39,
+                "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 11.87"
+              "message": "Element has sufficient color contrast of 10.39"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<dd data-i18n=\"governance.criteria_non_manual_dd\">Required facial expression, mouthing, and body posture are present and correct — these carry linguistic meaning and are not decoration.</dd>",
+          "html": "<dd data-i18n=\"governance.criteria_non_manual_dd\">Required facial expression, mouthing, and body posture are present and correct. These features carry linguistic meaning.</dd>",
           "target": [
             ".governance-criterion:nth-child(5) > dd"
           ]
@@ -3969,16 +3894,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#1a1612",
+                "fgColor": "#101820",
                 "bgColor": "#ffffff",
-                "contrastRatio": 17.98,
-                "fontSize": "16.5pt (22px)",
+                "contrastRatio": 17.89,
+                "fontSize": "12.0pt (16px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 17.98"
+              "message": "Element has sufficient color contrast of 17.89"
             }
           ],
           "all": [],
@@ -3994,16 +3919,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
+                "fgColor": "#36414d",
                 "bgColor": "#ffffff",
-                "contrastRatio": 11.87,
-                "fontSize": "10.5pt (14px)",
+                "contrastRatio": 10.39,
+                "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 11.87"
+              "message": "Element has sufficient color contrast of 10.39"
             }
           ],
           "all": [],
@@ -4019,16 +3944,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#1a1612",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 15.98,
-                "fontSize": "27.0pt (36px)",
+                "fgColor": "#101820",
+                "bgColor": "#ffffff",
+                "contrastRatio": 17.89,
+                "fontSize": "21.0pt (28px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "3:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.98"
+              "message": "Element has sufficient color contrast of 17.89"
             }
           ],
           "all": [],
@@ -4044,16 +3969,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#36414d",
+                "bgColor": "#ffffff",
+                "contrastRatio": 10.39,
                 "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 10.39"
             }
           ],
           "all": [],
@@ -4069,16 +3994,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#36414d",
+                "bgColor": "#ffffff",
+                "contrastRatio": 10.39,
                 "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 10.39"
             }
           ],
           "all": [],
@@ -4094,16 +4019,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#b3441b",
-                "bgColor": "#faeee0",
-                "contrastRatio": 4.88,
+                "fgColor": "#0a6a72",
+                "bgColor": "#ffffff",
+                "contrastRatio": 6.33,
                 "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 4.88"
+              "message": "Element has sufficient color contrast of 6.33"
             }
           ],
           "all": [],
@@ -4119,16 +4044,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#36414d",
+                "bgColor": "#ffffff",
+                "contrastRatio": 10.39,
                 "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 10.39"
             }
           ],
           "all": [],
@@ -4144,16 +4069,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#ede8e0",
-                "contrastRatio": 9.73,
+                "fgColor": "#36414d",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 9.59,
                 "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 9.73"
+              "message": "Element has sufficient color contrast of 9.59"
             }
           ],
           "all": [],
@@ -4169,22 +4094,22 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#36414d",
+                "bgColor": "#ffffff",
+                "contrastRatio": 10.39,
                 "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 10.39"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"governance-email-note\" data-i18n=\"governance.concern_email_note\">We do not run a form, a ticketing portal, or a community-portal workflow for these concerns. A single email reaches the board; the board is the only group that releases a quarantined sign.</p>",
+          "html": "<p class=\"governance-email-note\" data-i18n=\"governance.concern_email_note\">There is no form, ticketing portal or community-portal workflow for these concerns. A single email reaches the board. The board is the only group that releases a quarantined sign.</p>",
           "target": [
             ".governance-email-note"
           ]
@@ -4194,22 +4119,22 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#b3441b",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 4.96,
+                "fgColor": "#101820",
+                "bgColor": "#ffffff",
+                "contrastRatio": 17.89,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 4.96"
+              "message": "Element has sufficient color contrast of 17.89"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"governance-return\" href=\"/\" data-i18n=\"governance.return_text\">Return to Kozha</a>",
+          "html": "<a class=\"governance-return\" href=\"/\" data-i18n=\"governance.return_text\">Go to the home page</a>",
           "target": [
             ".governance-return"
           ]
@@ -4219,22 +4144,22 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#1a1612",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 15.98,
-                "fontSize": "16.5pt (22px)",
+                "fgColor": "#101820",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 16.51,
+                "fontSize": "12.0pt (16px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.98"
+              "message": "Element has sufficient color contrast of 16.51"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/\" class=\"kz-footer__logo\">Koz<span>ha</span></a>",
+          "html": "<a href=\"/\" class=\"kz-footer__logo\">Kozha</a>",
           "target": [
             ".kz-footer__logo"
           ]
@@ -4244,47 +4169,22 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#b3441b",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 4.96,
-                "fontSize": "16.5pt (22px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 4.96"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<span>ha</span>",
-          "target": [
-            ".kz-footer__logo > span"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#5e5c57",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 5.93,
+                "fgColor": "#5a6572",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 5.47,
                 "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 5.93"
+              "message": "Element has sufficient color contrast of 5.47"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"kz-footer__mission\" data-i18n=\"common.footer_mission\">Open-source translator from text and speech into sign language. Built with the Deaf community.</p>",
+          "html": "<p class=\"kz-footer__mission\" data-i18n=\"common.footer_mission\">Open-source translator from text and speech into sign language.</p>",
           "target": [
             ".kz-footer__mission"
           ]
@@ -4294,16 +4194,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#1a1612",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 15.98,
-                "fontSize": "9.0pt (12px)",
+                "fgColor": "#101820",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 16.51,
+                "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.98"
+              "message": "Element has sufficient color contrast of 16.51"
             }
           ],
           "all": [],
@@ -4319,16 +4219,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#36414d",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 9.59,
                 "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 9.59"
             }
           ],
           "all": [],
@@ -4344,16 +4244,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#36414d",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 9.59,
                 "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 9.59"
             }
           ],
           "all": [],
@@ -4369,16 +4269,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#1a1612",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 15.98,
-                "fontSize": "9.0pt (12px)",
+                "fgColor": "#101820",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 16.51,
+                "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.98"
+              "message": "Element has sufficient color contrast of 16.51"
             }
           ],
           "all": [],
@@ -4394,16 +4294,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#36414d",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 9.59,
                 "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 9.59"
             }
           ],
           "all": [],
@@ -4419,16 +4319,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#36414d",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 9.59,
                 "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 9.59"
             }
           ],
           "all": [],
@@ -4444,16 +4344,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#36414d",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 9.59,
                 "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 9.59"
             }
           ],
           "all": [],
@@ -4469,22 +4369,22 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#36414d",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 9.59,
                 "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 9.59"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/whats-new.html\" data-i18n=\"common.nav_whats_new\">What’s new</a>",
+          "html": "<a href=\"/whats-new.html\" data-i18n=\"common.nav_whats_new\">What's new</a>",
           "target": [
             "a[href$=\"whats-new.html\"]"
           ]
@@ -4494,16 +4394,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#1a1612",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 15.98,
-                "fontSize": "9.0pt (12px)",
+                "fgColor": "#101820",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 16.51,
+                "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.98"
+              "message": "Element has sufficient color contrast of 16.51"
             }
           ],
           "all": [],
@@ -4519,16 +4419,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#36414d",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 9.59,
                 "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 9.59"
             }
           ],
           "all": [],
@@ -4544,16 +4444,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#36414d",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 9.59,
                 "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 9.59"
             }
           ],
           "all": [],
@@ -4569,22 +4469,22 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#5e5c57",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 5.93,
+                "fgColor": "#5a6572",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 5.47,
                 "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 5.93"
+              "message": "Element has sufficient color contrast of 5.47"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"kz-footer__copy\">© 2025–2026 Kozha. Open-source research project.</p>",
+          "html": "<p class=\"kz-footer__copy\" data-i18n=\"landing.footer_copyright\">© 2025 to 2026 Kozha. Open-source research project.</p>",
           "target": [
             ".kz-footer__copy"
           ]
@@ -4594,16 +4494,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#5e5c57",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 5.93,
-                "fontSize": "9.0pt (12px)",
+                "fgColor": "#5a6572",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 5.47,
+                "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 5.93"
+              "message": "Element has sufficient color contrast of 5.47"
             }
           ],
           "all": [],
@@ -4619,16 +4519,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
-                "fontSize": "9.0pt (12px)",
+                "fgColor": "#36414d",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 9.59,
+                "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 9.59"
             }
           ],
           "all": [],
@@ -4875,7 +4775,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<dd data-i18n=\"governance.criteria_non_manual_dd\">Required facial expression, mouthing, and body posture are present and correct — these carry linguistic meaning and are not decoration.</dd>",
+          "html": "<dd data-i18n=\"governance.criteria_non_manual_dd\">Required facial expression, mouthing, and body posture are present and correct. These features carry linguistic meaning.</dd>",
           "target": [
             ".governance-criterion:nth-child(5) > dd"
           ]
@@ -4973,6 +4873,24 @@
       "help": "IDs used in ARIA and labels must be unique",
       "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/duplicate-id-aria?application=axe-puppeteer",
       "nodes": [
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "kzPrimaryNav",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<ul class=\"kz-header__nav\" id=\"kzPrimaryNav\">",
+          "target": [
+            "#kzPrimaryNav"
+          ]
+        },
         {
           "any": [
             {
@@ -5996,7 +5914,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<nav class=\"governance-nav\" data-i18n-attr-aria-label=\"governance.return_label\" aria-label=\"Return\">\n      <a class=\"governance-return\" href=\"/\" data-i18n=\"governance.return_text\">Return to Kozha</a>\n    </nav>",
+          "html": "<nav class=\"governance-nav\" data-i18n-attr-aria-label=\"governance.return_label\" aria-label=\"Return\">\n      <a class=\"governance-return\" href=\"/\" data-i18n=\"governance.return_text\">Go to the home page</a>\n    </nav>",
           "target": [
             ".governance-nav"
           ]
@@ -6160,7 +6078,7 @@
             }
           ],
           "impact": null,
-          "html": "<a href=\"/\" class=\"kz-header__logo\">Koz<span>ha</span></a>",
+          "html": "<a href=\"/\" class=\"kz-header__logo\">Kozha</a>",
           "target": [
             ".kz-header__logo"
           ]
@@ -6342,7 +6260,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"governance-return\" href=\"/\" data-i18n=\"governance.return_text\">Return to Kozha</a>",
+          "html": "<a class=\"governance-return\" href=\"/\" data-i18n=\"governance.return_text\">Go to the home page</a>",
           "target": [
             ".governance-return"
           ]
@@ -6368,7 +6286,7 @@
             }
           ],
           "impact": null,
-          "html": "<a href=\"/\" class=\"kz-footer__logo\">Koz<span>ha</span></a>",
+          "html": "<a href=\"/\" class=\"kz-footer__logo\">Kozha</a>",
           "target": [
             ".kz-footer__logo"
           ]
@@ -6524,7 +6442,7 @@
             }
           ],
           "impact": null,
-          "html": "<a href=\"/whats-new.html\" data-i18n=\"common.nav_whats_new\">What’s new</a>",
+          "html": "<a href=\"/whats-new.html\" data-i18n=\"common.nav_whats_new\">What's new</a>",
           "target": [
             "a[href$=\"whats-new.html\"]"
           ]
@@ -6638,9 +6556,9 @@
             }
           ],
           "impact": null,
-          "html": "<ul class=\"kz-header__nav\">",
+          "html": "<ul class=\"kz-header__nav\" id=\"kzPrimaryNav\">",
           "target": [
-            ".kz-header__nav"
+            "#kzPrimaryNav"
           ]
         },
         {
@@ -6784,7 +6702,7 @@
           "impact": null,
           "html": "<li><a href=\"/app.html\" class=\"kz-header__link\" data-i18n=\"common.nav_translate\">Translate</a></li>",
           "target": [
-            ".kz-header__nav > li:nth-child(1)"
+            "#kzPrimaryNav > li:nth-child(1)"
           ]
         },
         {
@@ -6802,7 +6720,7 @@
           "impact": null,
           "html": "<li><a href=\"/contribute.html\" class=\"kz-header__link\" data-i18n=\"common.nav_contribute\">Contribute</a></li>",
           "target": [
-            ".kz-header__nav > li:nth-child(2)"
+            "#kzPrimaryNav > li:nth-child(2)"
           ]
         },
         {
@@ -6820,7 +6738,7 @@
           "impact": null,
           "html": "<li><a href=\"/progress\" class=\"kz-header__link\" data-i18n=\"common.nav_progress\">Progress</a></li>",
           "target": [
-            ".kz-header__nav > li:nth-child(3)"
+            "#kzPrimaryNav > li:nth-child(3)"
           ]
         },
         {
@@ -6838,7 +6756,7 @@
           "impact": null,
           "html": "<li><a href=\"/credits\" class=\"kz-header__link\" data-i18n=\"common.nav_about\">About</a></li>",
           "target": [
-            ".kz-header__nav > li:nth-child(4)"
+            "#kzPrimaryNav > li:nth-child(4)"
           ]
         },
         {
@@ -6890,7 +6808,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li class=\"governance-language is-uncovered\"><span class=\"governance-language-name\">British Sign Language (BSL)</span><span class=\"governance-language-status\">no reviewers seated</span></li>",
+          "html": "<li class=\"governance-language is-uncovered\"><span class=\"governance-language-name\">British Sign Language (BSL)</span><span class=\"governance-language-status\">No reviewers seated</span></li>",
           "target": [
             ".governance-language.is-uncovered:nth-child(1)"
           ]
@@ -6908,7 +6826,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li class=\"governance-language is-uncovered\"><span class=\"governance-language-name\">American Sign Language (ASL)</span><span class=\"governance-language-status\">no reviewers seated</span></li>",
+          "html": "<li class=\"governance-language is-uncovered\"><span class=\"governance-language-name\">American Sign Language (ASL)</span><span class=\"governance-language-status\">No reviewers seated</span></li>",
           "target": [
             ".governance-language.is-uncovered:nth-child(2)"
           ]
@@ -7088,7 +7006,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li><a href=\"/whats-new.html\" data-i18n=\"common.nav_whats_new\">What’s new</a></li>",
+          "html": "<li><a href=\"/whats-new.html\" data-i18n=\"common.nav_whats_new\">What's new</a></li>",
           "target": [
             ".kz-footer__col:nth-child(2) > ul > li:nth-child(4)"
           ]
@@ -7305,7 +7223,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/\" class=\"kz-header__logo\">Koz<span>ha</span></a>",
+          "html": "<a href=\"/\" class=\"kz-header__logo\">Kozha</a>",
           "target": [
             ".kz-header__logo"
           ]
@@ -7325,29 +7243,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span>ha</span>",
+          "html": "<ul class=\"kz-header__nav\" id=\"kzPrimaryNav\">",
           "target": [
-            ".kz-header__logo > span"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "region",
-              "data": {
-                "isIframe": false
-              },
-              "relatedNodes": [],
-              "impact": "moderate",
-              "message": "All page content is contained by landmarks"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<ul class=\"kz-header__nav\">",
-          "target": [
-            ".kz-header__nav"
+            "#kzPrimaryNav"
           ]
         },
         {
@@ -7367,7 +7265,7 @@
           "impact": null,
           "html": "<li><a href=\"/app.html\" class=\"kz-header__link\" data-i18n=\"common.nav_translate\">Translate</a></li>",
           "target": [
-            ".kz-header__nav > li:nth-child(1)"
+            "#kzPrimaryNav > li:nth-child(1)"
           ]
         },
         {
@@ -7407,7 +7305,7 @@
           "impact": null,
           "html": "<li><a href=\"/contribute.html\" class=\"kz-header__link\" data-i18n=\"common.nav_contribute\">Contribute</a></li>",
           "target": [
-            ".kz-header__nav > li:nth-child(2)"
+            "#kzPrimaryNav > li:nth-child(2)"
           ]
         },
         {
@@ -7447,7 +7345,7 @@
           "impact": null,
           "html": "<li><a href=\"/progress\" class=\"kz-header__link\" data-i18n=\"common.nav_progress\">Progress</a></li>",
           "target": [
-            ".kz-header__nav > li:nth-child(3)"
+            "#kzPrimaryNav > li:nth-child(3)"
           ]
         },
         {
@@ -7487,7 +7385,7 @@
           "impact": null,
           "html": "<li><a href=\"/credits\" class=\"kz-header__link\" data-i18n=\"common.nav_about\">About</a></li>",
           "target": [
-            ".kz-header__nav > li:nth-child(4)"
+            "#kzPrimaryNav > li:nth-child(4)"
           ]
         },
         {
@@ -7645,7 +7543,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"governance-lede\" data-i18n=\"governance.lede\">",
+          "html": "<p class=\"governance-lede\" data-i18n=\"governance.lede\">This page describes who reviews the signs you submit, what happens to them, and how to raise a concern about a sign already published. Where a part of the review process is not yet in place, the page says so.</p>",
           "target": [
             ".governance-lede"
           ]
@@ -7708,46 +7606,6 @@
           "html": "<p>",
           "target": [
             "section[aria-labelledby=\"gov-reviewers\"] > p:nth-child(2)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "region",
-              "data": {
-                "isIframe": false
-              },
-              "relatedNodes": [],
-              "impact": "moderate",
-              "message": "All page content is contained by landmarks"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<strong>two reviewers</strong>",
-          "target": [
-            "strong:nth-child(1)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "region",
-              "data": {
-                "isIframe": false
-              },
-              "relatedNodes": [],
-              "impact": "moderate",
-              "message": "All page content is contained by landmarks"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<strong>Deaf native signer of that language</strong>",
-          "target": [
-            "strong:nth-child(2)"
           ]
         },
         {
@@ -7865,7 +7723,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li class=\"governance-language is-uncovered\"><span class=\"governance-language-name\">British Sign Language (BSL)</span><span class=\"governance-language-status\">no reviewers seated</span></li>",
+          "html": "<li class=\"governance-language is-uncovered\"><span class=\"governance-language-name\">British Sign Language (BSL)</span><span class=\"governance-language-status\">No reviewers seated</span></li>",
           "target": [
             ".governance-language.is-uncovered:nth-child(1)"
           ]
@@ -7905,7 +7763,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span class=\"governance-language-status\">no reviewers seated</span>",
+          "html": "<span class=\"governance-language-status\">No reviewers seated</span>",
           "target": [
             ".governance-language.is-uncovered:nth-child(1) > .governance-language-status"
           ]
@@ -7925,7 +7783,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li class=\"governance-language is-uncovered\"><span class=\"governance-language-name\">American Sign Language (ASL)</span><span class=\"governance-language-status\">no reviewers seated</span></li>",
+          "html": "<li class=\"governance-language is-uncovered\"><span class=\"governance-language-name\">American Sign Language (ASL)</span><span class=\"governance-language-status\">No reviewers seated</span></li>",
           "target": [
             ".governance-language.is-uncovered:nth-child(2)"
           ]
@@ -7965,7 +7823,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span class=\"governance-language-status\">no reviewers seated</span>",
+          "html": "<span class=\"governance-language-status\">No reviewers seated</span>",
           "target": [
             ".governance-language.is-uncovered:nth-child(2) > .governance-language-status"
           ]
@@ -8025,7 +7883,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p data-i18n=\"governance.board_body\">The Deaf advisory board is the project's accountability body. It approves reviewer appointments, arbitrates disputes between reviewers, and holds the authority to remove a sign from the public library without further discussion.</p>",
+          "html": "<p data-i18n=\"governance.board_body\">The Deaf advisory board is the project's accountability body. It approves reviewer appointments, arbitrates disputes between reviewers, and can remove a sign from the public library without further discussion.</p>",
           "target": [
             "p[data-i18n=\"governance.board_body\"]"
           ]
@@ -8065,7 +7923,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"governance-board-empty\" data-i18n=\"governance.board_empty\">",
+          "html": "<p class=\"governance-board-empty\" data-i18n=\"governance.board_empty\">A Deaf advisory board is being seated. Until it is seated, no signs are exported to the Kozha library. Drafts are still accepted and queued. They will be reviewed once the board is seated and has approved the first reviewers.</p>",
           "target": [
             ".governance-board-empty"
           ]
@@ -8565,7 +8423,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<dd data-i18n=\"governance.criteria_non_manual_dd\">Required facial expression, mouthing, and body posture are present and correct — these carry linguistic meaning and are not decoration.</dd>",
+          "html": "<dd data-i18n=\"governance.criteria_non_manual_dd\">Required facial expression, mouthing, and body posture are present and correct. These features carry linguistic meaning.</dd>",
           "target": [
             ".governance-criterion:nth-child(5) > dd"
           ]
@@ -8805,7 +8663,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"governance-email-note\" data-i18n=\"governance.concern_email_note\">We do not run a form, a ticketing portal, or a community-portal workflow for these concerns. A single email reaches the board; the board is the only group that releases a quarantined sign.</p>",
+          "html": "<p class=\"governance-email-note\" data-i18n=\"governance.concern_email_note\">There is no form, ticketing portal or community-portal workflow for these concerns. A single email reaches the board. The board is the only group that releases a quarantined sign.</p>",
           "target": [
             ".governance-email-note"
           ]
@@ -8825,7 +8683,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<nav class=\"governance-nav\" data-i18n-attr-aria-label=\"governance.return_label\" aria-label=\"Return\">\n      <a class=\"governance-return\" href=\"/\" data-i18n=\"governance.return_text\">Return to Kozha</a>\n    </nav>",
+          "html": "<nav class=\"governance-nav\" data-i18n-attr-aria-label=\"governance.return_label\" aria-label=\"Return\">\n      <a class=\"governance-return\" href=\"/\" data-i18n=\"governance.return_text\">Go to the home page</a>\n    </nav>",
           "target": [
             ".governance-nav"
           ]
@@ -8845,7 +8703,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"governance-return\" href=\"/\" data-i18n=\"governance.return_text\">Return to Kozha</a>",
+          "html": "<a class=\"governance-return\" href=\"/\" data-i18n=\"governance.return_text\">Go to the home page</a>",
           "target": [
             ".governance-return"
           ]
@@ -8905,7 +8763,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div class=\"kz-footer__brand\">\n        <a href=\"/\" class=\"kz-footer__logo\">Koz<span>ha</span></a>\n        <p class=\"kz-footer__mission\" data-i18n=\"common.footer_mission\">Open-source translator from text and speech into sign language. Built with the Deaf community.</p>\n      </div>",
+          "html": "<div class=\"kz-footer__brand\">\n        <a href=\"/\" class=\"kz-footer__logo\">Kozha</a>\n        <p class=\"kz-footer__mission\" data-i18n=\"common.footer_mission\">Open-source translator from text and speech into sign language.</p>\n      </div>",
           "target": [
             ".kz-footer__brand"
           ]
@@ -8925,7 +8783,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/\" class=\"kz-footer__logo\">Koz<span>ha</span></a>",
+          "html": "<a href=\"/\" class=\"kz-footer__logo\">Kozha</a>",
           "target": [
             ".kz-footer__logo"
           ]
@@ -8945,27 +8803,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span>ha</span>",
-          "target": [
-            ".kz-footer__logo > span"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "region",
-              "data": {
-                "isIframe": false
-              },
-              "relatedNodes": [],
-              "impact": "moderate",
-              "message": "All page content is contained by landmarks"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<p class=\"kz-footer__mission\" data-i18n=\"common.footer_mission\">Open-source translator from text and speech into sign language. Built with the Deaf community.</p>",
+          "html": "<p class=\"kz-footer__mission\" data-i18n=\"common.footer_mission\">Open-source translator from text and speech into sign language.</p>",
           "target": [
             ".kz-footer__mission"
           ]
@@ -9325,7 +9163,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li><a href=\"/whats-new.html\" data-i18n=\"common.nav_whats_new\">What’s new</a></li>",
+          "html": "<li><a href=\"/whats-new.html\" data-i18n=\"common.nav_whats_new\">What's new</a></li>",
           "target": [
             ".kz-footer__col:nth-child(2) > ul > li:nth-child(4)"
           ]
@@ -9345,7 +9183,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/whats-new.html\" data-i18n=\"common.nav_whats_new\">What’s new</a>",
+          "html": "<a href=\"/whats-new.html\" data-i18n=\"common.nav_whats_new\">What's new</a>",
           "target": [
             "a[href$=\"whats-new.html\"]"
           ]
@@ -9525,7 +9363,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"kz-footer__copy\">© 2025–2026 Kozha. Open-source research project.</p>",
+          "html": "<p class=\"kz-footer__copy\" data-i18n=\"landing.footer_copyright\">© 2025 to 2026 Kozha. Open-source research project.</p>",
           "target": [
             ".kz-footer__copy"
           ]
@@ -9643,12 +9481,12 @@
               "id": "target-size",
               "data": {
                 "minSize": 24,
-                "width": 172.1,
+                "width": 165.6,
                 "height": 37
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Control has sufficient size (172.1px by 37px, should be at least 24px by 24px)"
+              "message": "Control has sufficient size (165.6px by 37px, should be at least 24px by 24px)"
             },
             {
               "id": "target-offset",
@@ -9675,12 +9513,12 @@
               "id": "target-size",
               "data": {
                 "minSize": 24,
-                "width": 45.3,
-                "height": 33
+                "width": 51.4,
+                "height": 27
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Control has sufficient size (45.3px by 33px, should be at least 24px by 24px)"
+              "message": "Control has sufficient size (51.4px by 27px, should be at least 24px by 24px)"
             },
             {
               "id": "target-offset",
@@ -9696,7 +9534,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/\" class=\"kz-header__logo\">Koz<span>ha</span></a>",
+          "html": "<a href=\"/\" class=\"kz-header__logo\">Kozha</a>",
           "target": [
             ".kz-header__logo"
           ]
@@ -9707,12 +9545,12 @@
               "id": "target-size",
               "data": {
                 "minSize": 24,
-                "width": 60.3,
+                "width": 59.9,
                 "height": 34.5
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Control has sufficient size (60.3px by 34.5px, should be at least 24px by 24px)"
+              "message": "Control has sufficient size (59.9px by 34.5px, should be at least 24px by 24px)"
             },
             {
               "id": "target-offset",
@@ -9739,12 +9577,12 @@
               "id": "target-size",
               "data": {
                 "minSize": 24,
-                "width": 71.9,
+                "width": 68.3,
                 "height": 34.5
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Control has sufficient size (71.9px by 34.5px, should be at least 24px by 24px)"
+              "message": "Control has sufficient size (68.3px by 34.5px, should be at least 24px by 24px)"
             },
             {
               "id": "target-offset",
@@ -9771,12 +9609,12 @@
               "id": "target-size",
               "data": {
                 "minSize": 24,
-                "width": 57,
+                "width": 56.1,
                 "height": 34.5
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Control has sufficient size (57px by 34.5px, should be at least 24px by 24px)"
+              "message": "Control has sufficient size (56.1px by 34.5px, should be at least 24px by 24px)"
             },
             {
               "id": "target-offset",
@@ -9803,12 +9641,12 @@
               "id": "target-size",
               "data": {
                 "minSize": 24,
-                "width": 40.7,
+                "width": 38.6,
                 "height": 34.5
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Control has sufficient size (40.7px by 34.5px, should be at least 24px by 24px)"
+              "message": "Control has sufficient size (38.6px by 34.5px, should be at least 24px by 24px)"
             },
             {
               "id": "target-offset",
@@ -9856,12 +9694,12 @@
               "id": "target-size",
               "data": {
                 "minSize": 24,
-                "width": 241.7,
-                "height": 43.5
+                "width": 182.7,
+                "height": 44
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Control has sufficient size (241.7px by 43.5px, should be at least 24px by 24px)"
+              "message": "Control has sufficient size (182.7px by 44px, should be at least 24px by 24px)"
             },
             {
               "id": "target-offset",
@@ -9888,12 +9726,12 @@
               "id": "target-size",
               "data": {
                 "minSize": 24,
-                "width": 159.3,
-                "height": 39
+                "width": 166.1,
+                "height": 44
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Control has sufficient size (159.3px by 39px, should be at least 24px by 24px)"
+              "message": "Control has sufficient size (166.1px by 44px, should be at least 24px by 24px)"
             },
             {
               "id": "target-offset",
@@ -9909,7 +9747,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"governance-return\" href=\"/\" data-i18n=\"governance.return_text\">Return to Kozha</a>",
+          "html": "<a class=\"governance-return\" href=\"/\" data-i18n=\"governance.return_text\">Go to the home page</a>",
           "target": [
             ".governance-return"
           ]
@@ -9920,12 +9758,12 @@
               "id": "target-size",
               "data": {
                 "minSize": 24,
-                "width": 278.7,
-                "height": 33
+                "width": 250.6,
+                "height": 24
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Control has sufficient size (278.7px by 33px, should be at least 24px by 24px)"
+              "message": "Control has sufficient size (250.6px by 24px, should be at least 24px by 24px)"
             },
             {
               "id": "target-offset",
@@ -9941,7 +9779,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/\" class=\"kz-footer__logo\">Koz<span>ha</span></a>",
+          "html": "<a href=\"/\" class=\"kz-footer__logo\">Kozha</a>",
           "target": [
             ".kz-footer__logo"
           ]
@@ -10067,7 +9905,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/whats-new.html\" data-i18n=\"common.nav_whats_new\">What’s new</a>",
+          "html": "<a href=\"/whats-new.html\" data-i18n=\"common.nav_whats_new\">What's new</a>",
           "target": [
             "a[href$=\"whats-new.html\"]"
           ]

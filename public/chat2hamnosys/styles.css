@@ -1,43 +1,82 @@
+/* Authoring tool (chat2hamnosys) and reviewer console.
+ *
+ * Loaded after /styles/tokens.css and /styles/components.css. Every
+ * value comes from a --kozha-* token (docs/polish/02-design-system.md).
+ * The short names below are page aliases of those tokens.
+ */
 :root {
-  --ink: #1a1612;
-  --ink-2: #3d3630;
-  --ink-3: #685d54;
-  --paper: #f5f1eb;
-  --paper-2: #ede8e0;
-  --paper-3: #e4ddd3;
-  /* `--accent` is used wherever the accent meets text or interactive
-     ink on the paper background. #b3441b clears WCAG AA at small text
-     against both --paper (4.80:1) and --accent-light (4.74:1).
-     `--accent-bright` is the original brighter shade; reserve it for
-     button-hover lift, region-tint fills, and other non-text uses. */
-  --accent: #b3441b;
-  --accent-bright: #c96a2e;
-  --accent-2: #e8843e;
-  --accent-light: #faeee0;
-  --green: #2d6a4f;
-  --green-light: #d4edda;
-  --amber: #b07a14;
-  --amber-light: #faecc7;
-  --red: #a02b1f;
-  --red-light: #f7d8d3;
-  --border: rgba(26, 22, 18, 0.12);
-  --border-strong: rgba(26, 22, 18, 0.28);
-  --radius: 14px;
-  --radius-sm: 8px;
-  --shadow-sm: 0 1px 3px rgba(26, 22, 18, 0.05);
-  --topbar-h: 56px;
+  --ink: var(--kozha-color-ink);
+  --ink-2: var(--kozha-color-ink-2);
+  --ink-3: var(--kozha-color-ink-3);
+  --paper: var(--kozha-color-paper);
+  --paper-2: var(--kozha-color-paper-2);
+  --paper-3: var(--kozha-color-paper-3);
+  --accent: var(--kozha-color-accent);
+  --accent-bright: var(--kozha-color-accent);
+  --accent-2: var(--kozha-color-accent-hover);
+  --accent-light: var(--kozha-color-accent-light);
+  --on-accent: var(--kozha-color-on-accent);
+  --green: var(--kozha-color-success);
+  --green-light: var(--kozha-color-success-light);
+  --amber: var(--kozha-color-warning);
+  --amber-light: var(--kozha-color-warning-light);
+  --red: var(--kozha-color-danger);
+  --red-hover: var(--kozha-color-danger-hover);
+  --red-light: var(--kozha-color-danger-light);
+  --border: var(--kozha-color-border);
+  --border-strong: var(--kozha-color-border-strong);
+  --radius: var(--kozha-radius);
+  --radius-sm: var(--kozha-radius-sm);
+  --radius-tag: var(--kozha-radius-tag);
+  --shadow-sm: none;
+  --topbar-h: var(--kozha-layout-app-nav-h);
   --tabs-h: 0px;
-  --focus: #1f64c5;
+  --focus: var(--kozha-color-focus);
+
+  /* Text sizes. The font-size buttons in the top bar set --fs on <html>
+     (html.fs-large, html.fs-xlarge), and every size below scales with it. */
+  --fs: 1;
+  --t-caption: calc(var(--kozha-text-caption) * var(--fs));
+  --t-caption-lg: calc(var(--kozha-text-caption-lg) * var(--fs));
+  --t-body: calc(var(--kozha-text-body) * var(--fs));
+  --t-body-lg: calc(var(--kozha-text-body-lg) * var(--fs));
+  --t-card: calc(var(--kozha-text-card-title) * var(--fs));
+  --t-step: calc(var(--kozha-text-step-title) * var(--fs));
+}
+
+/* HamNoSys glyphs keep their own font, the same self-hosted file that
+   contribute.css declares. The unicode-range limits it to the HamNoSys
+   code points, so all other text stays in IBM Plex. Used by the
+   snapshot fallback here and by the HamNoSys field of the reviewer
+   console. */
+@font-face {
+  font-family: 'HamNoSysUnicode';
+  src: url('/fonts/HamNoSysUnicode.woff2') format('woff2'),
+       url('/fonts/HamNoSysUnicode.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+E000-E0FF;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { font-size: 100%; }
-html.fs-large { font-size: 112.5%; }
-html.fs-xlarge { font-size: 125%; }
+/* The [hidden] attribute always wins. Several classes below set a
+   display value, and without this rule an author `display: flex` beats
+   the browser's own [hidden] rule. */
+[hidden] { display: none !important; }
 
-body {
-  font-family: 'DM Sans', system-ui, sans-serif;
+/* `:root` and `html body` rather than `html` and `body`: the avatar
+   stylesheet /cwa/cwasa.css loads after this file and sets
+   `html, body { background; font-family; font-size; overflow; height }`.
+   One more step of specificity keeps these page rules in force. */
+:root { font-size: 100%; background-color: var(--paper); }
+html.fs-large { font-size: 112.5%; --fs: 1.125; }
+html.fs-xlarge { font-size: 125%; --fs: 1.25; }
+
+html body {
+  font-family: var(--kozha-font-sans);
+  font-size: var(--t-body);
   background: var(--paper);
   color: var(--ink);
   /* Pin to the dynamic viewport so the page never grows past one screen.
@@ -47,44 +86,47 @@ body {
   height: 100dvh;
   display: flex;
   flex-direction: column;
-  line-height: 1.45;
-  /* The page itself does not scroll — each inner column scrolls
+  line-height: var(--kozha-leading-normal);
+  /* The page itself does not scroll. Each inner column scrolls
      independently. See `.chat-log`, `.preview-stage`, `.inspector-body`.
      This is the structural fix for the empty band that used to open
      beneath the chat when one column was shorter than another. */
   overflow: hidden;
 }
 
-/* High-contrast mode */
+/* High-contrast mode (accessibility setting, toggled in the top bar).
+   Pure black and white, darker state colours. */
 body.hc {
   --ink: #000;
   --ink-2: #000;
-  --ink-3: #1f1f1f;
+  --ink-3: #000;
   --paper: #fff;
-  --paper-2: #f0f0f0;
-  --paper-3: #e0e0e0;
-  --accent: #b03900;
-  --accent-light: #ffe4c8;
+  --paper-2: var(--kozha-color-paper-2);
+  --paper-3: var(--kozha-color-paper-3);
+  --accent: var(--kozha-color-accent-hover);
+  --accent-2: var(--kozha-color-ink);
+  --accent-light: var(--kozha-color-accent-light);
   --border: #000;
   --border-strong: #000;
-  --green: #0b5132;
-  --amber: #8a4f00;
-  --red: #7d0000;
+  --green: var(--kozha-color-success);
+  --amber: var(--kozha-color-warning);
+  --red: var(--kozha-color-danger-hover);
 }
-body.hc .panel { border: 2px solid #000; }
+body.hc .panel { border: 2px solid var(--ink); }
 body.hc .badge { border: 1px solid currentColor; }
 
 .skip-link {
   position: absolute;
   left: -1000px;
   top: 0;
-  padding: 8px 12px;
+  padding: var(--kozha-space-2) var(--kozha-space-3);
   background: var(--ink);
   color: var(--paper);
-  z-index: 1000;
+  border-radius: var(--radius-sm);
+  z-index: var(--kozha-z-skip);
   text-decoration: none;
 }
-.skip-link:focus { left: 8px; top: 8px; }
+.skip-link:focus { left: var(--kozha-space-2); top: var(--kozha-space-2); }
 
 .visually-hidden {
   position: absolute !important;
@@ -94,86 +136,89 @@ body.hc .badge { border: 1px solid currentColor; }
   white-space: nowrap; border: 0;
 }
 
-/* Focus rings */
-:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
+/* Focus: the global rule in components.css (2px ink outline, 2px
+   offset; text inputs get an inset accent outline) applies here. */
 
-/* Topbar */
+/* Top bar */
 .topbar {
-  position: sticky; top: 0; z-index: 50;
+  position: sticky; top: 0; z-index: var(--kozha-z-nav);
   display: flex; align-items: center; justify-content: space-between;
-  padding: 0 20px;
+  gap: var(--kozha-space-3);
+  padding: 0 var(--kozha-space-5);
   height: var(--topbar-h);
-  background: rgba(245, 241, 235, 0.95);
-  backdrop-filter: blur(10px);
+  flex-shrink: 0;
+  background: var(--paper);
   border-bottom: 1px solid var(--border);
 }
 .brand {
-  font-family: 'Instrument Serif', serif;
-  font-size: 20px;
+  font-size: var(--t-step);
+  font-weight: var(--kozha-weight-semibold);
   color: var(--ink);
   text-decoration: none;
   display: inline-flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--kozha-space-2);
+  white-space: nowrap;
 }
+.brand:hover { color: var(--ink); }
 .brand-tag {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--accent);
-  background: var(--accent-light);
-  padding: 2px 8px;
-  border-radius: 999px;
+  font-size: var(--t-body);
+  font-weight: var(--kozha-weight-regular);
+  color: var(--ink-3);
 }
 
 .topbar-controls {
-  display: flex; align-items: center; gap: 8px;
+  display: flex; align-items: center; gap: var(--kozha-space-2);
 }
-.ctl-group { display: inline-flex; gap: 4px; }
+.ctl-group { display: inline-flex; gap: var(--kozha-space-1); }
 .ctl {
   appearance: none;
   font: inherit;
-  font-size: 12px;
-  background: transparent;
+  font-size: var(--t-caption-lg);
+  font-weight: var(--kozha-weight-medium);
+  background: var(--paper);
   color: var(--ink-2);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   padding: 6px 10px;
-  border-radius: 999px;
+  min-height: 32px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--kozha-space-1);
   text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--kozha-duration-fast) var(--kozha-ease-standard),
+              color var(--kozha-duration-fast) var(--kozha-ease-standard);
 }
-.ctl:hover { background: var(--paper-2); }
-.ctl[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.ctl:hover { background: var(--paper-2); color: var(--ink); }
+.ctl[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.ctl-link { color: var(--accent); border-color: transparent; }
+.ctl-link:hover { color: var(--accent-2); background: var(--paper-2); }
 
 /* Status banner */
 .status-banner {
-  display: flex; align-items: center; gap: 10px;
-  padding: 10px 20px;
+  display: flex; align-items: center; gap: var(--kozha-space-3);
+  padding: 10px var(--kozha-space-5);
+  flex-shrink: 0;
   background: var(--accent-light);
   color: var(--accent);
   border-bottom: 1px solid var(--border);
-  font-size: 14px;
+  font-size: var(--t-body);
 }
+.status-banner.is-static .spinner { display: none; }
 .spinner {
   width: 14px; height: 14px;
   border: 2px solid currentColor;
   border-right-color: transparent;
-  border-radius: 50%;
+  border-radius: var(--kozha-radius-circle);
   display: inline-block;
+  flex: none;
   animation: spin 0.8s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* Layout — desktop grid (3 columns: chat | avatar | status).
+/* Layout: desktop grid (3 columns: chat | avatar | status).
  *
  * `flex: 1; min-height: 0` lets the layout shrink to fit the body's
  * remaining height without itself scrolling. Each panel uses
@@ -182,9 +227,9 @@ body.hc .badge { border: 1px solid currentColor; }
  * own the overflow.
  *
  * The relative widths come from product weight, not equal thirds:
- *   chat     1.0fr  — primary input target
- *   preview  1.2fr  — visual centerpiece
- *   status   0.7fr  — supporting metadata, narrower
+ *   chat     1.0fr  primary input target
+ *   preview  1.2fr  the avatar
+ *   status   0.7fr  supporting metadata, narrower
  */
 .layout {
   flex: 1;
@@ -196,8 +241,8 @@ body.hc .badge { border: 1px solid currentColor; }
     minmax(260px, 0.7fr);
   grid-template-rows: minmax(0, 1fr);
   grid-template-areas: "chat preview inspect";
-  gap: 16px;
-  padding: 16px;
+  gap: var(--kozha-space-4);
+  padding: var(--kozha-space-4);
   max-width: 1500px;
   width: 100%;
   margin: 0 auto;
@@ -217,129 +262,188 @@ body.hc .badge { border: 1px solid currentColor; }
      without it long inline content (e.g. an unwrapped session id) blows
      the column out and triggers an outer scroll. */
   min-width: 0;
-  box-shadow: var(--shadow-sm);
   /* Each panel owns its overflow; nothing inside escapes. */
   overflow: hidden;
 }
 
 .panel-head {
-  padding: 14px 18px;
+  padding: var(--kozha-space-3) var(--kozha-space-4);
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--kozha-space-2);
   flex-wrap: wrap;
 }
 .panel-head h1, .panel-head h2 {
-  font-size: 15px;
-  font-weight: 600;
+  font-size: var(--t-card);
+  font-weight: var(--kozha-weight-semibold);
+  line-height: var(--kozha-leading-snug);
   color: var(--ink);
 }
 .panel-sub {
-  font-size: 12px;
+  font-size: var(--t-caption-lg);
   color: var(--ink-3);
   flex-basis: 100%;
+}
+
+/* Sign-language picker in the chat panel head. */
+.lang-select-row {
+  flex-basis: 100%;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kozha-space-1) var(--kozha-space-2);
+}
+.lang-select-label {
+  font-size: var(--t-caption);
+  font-weight: var(--kozha-weight-medium);
+  color: var(--ink-2);
+}
+.lang-select {
+  font: inherit;
+  font-size: var(--t-body);
+  padding: 6px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  width: 0;
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 12em;
+}
+.lang-select:disabled { background: var(--paper-2); color: var(--ink-2); }
+.lang-select-hint {
+  flex-basis: 100%;
+  font-size: var(--t-caption-lg);
+  color: var(--amber);
 }
 
 /* Buttons */
 .btn {
   appearance: none;
   font: inherit;
-  font-size: 14px;
+  font-size: var(--t-body);
+  font-weight: var(--kozha-weight-medium);
+  line-height: 1.2;
   padding: 8px 14px;
+  min-height: 36px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   background: var(--paper);
   color: var(--ink);
   cursor: pointer;
-  transition: background 0.15s, transform 0.05s;
+  transition: background var(--kozha-duration-fast) var(--kozha-ease-standard),
+              border-color var(--kozha-duration-fast) var(--kozha-ease-standard),
+              color var(--kozha-duration-fast) var(--kozha-ease-standard);
 }
-.btn:hover { background: var(--paper-2); }
-.btn:active { transform: translateY(1px); }
-.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn:hover { background: var(--paper-2); border-color: var(--ink); }
+.btn:disabled,
+.btn:disabled:hover {
+  color: var(--ink-3);
+  background: var(--paper-2);
+  border-color: var(--border);
+  cursor: not-allowed;
+}
 .btn-primary {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
 }
-.btn-primary:hover { background: var(--ink-2); }
-.btn-ghost { background: transparent; border-color: var(--border); }
-.btn-tiny { font-size: 12px; padding: 4px 10px; }
+.btn-primary:hover { background: var(--accent-2); border-color: var(--accent-2); }
+.btn-ghost { background: var(--paper); border-color: var(--border-strong); color: var(--ink); }
+.btn-tiny { font-size: var(--t-caption-lg); padding: 4px 10px; min-height: 30px; }
 
 /* === Chat panel === */
 .chat-log {
   flex: 1;
   overflow-y: auto;
-  padding: 16px 18px;
+  padding: var(--kozha-space-4);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--kozha-space-3);
   min-height: 0;
 }
 .msg {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--kozha-space-1);
   max-width: 92%;
   padding: 10px 14px;
   border-radius: var(--radius-sm);
-  background: var(--paper-2);
+  background: var(--paper);
   border: 1px solid var(--border);
-  font-size: 14px;
+  font-size: var(--t-body);
+  color: var(--ink);
 }
-.msg[data-role="user"]      { align-self: flex-end; background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.msg[data-role="user"]      { align-self: flex-end; background: var(--paper-2); }
 .msg[data-role="assistant"] { align-self: flex-start; background: var(--paper); }
-.msg[data-role="system"]    { align-self: center; max-width: 100%; background: var(--accent-light); color: var(--accent); font-size: 12px; padding: 6px 12px; border-color: transparent; text-align: center; }
+.msg[data-role="system"]    { align-self: stretch; max-width: 100%; background: var(--accent-light); color: var(--accent); font-size: var(--t-caption-lg); padding: 6px 12px; border-color: transparent; }
 .msg[data-role="generated"] { align-self: stretch; background: var(--green-light); color: var(--green); border-color: transparent; }
 .msg[data-role="error"]     { align-self: stretch; background: var(--red-light); color: var(--red); border-color: transparent; }
 
 .msg-head {
-  display: flex; gap: 8px; align-items: baseline;
-  font-size: 11px;
-  opacity: 0.75;
+  display: flex; gap: var(--kozha-space-2); align-items: baseline;
+  font-size: var(--t-caption);
+  color: var(--ink-3);
 }
-.msg[data-role="user"] .msg-head { color: var(--paper); }
-.msg-author { font-weight: 600; }
+.msg[data-role="generated"] .msg-head,
+.msg[data-role="error"] .msg-head { color: inherit; }
+.msg-head:has(.msg-author:empty):has(.msg-time:empty) { display: none; }
+.msg-author { font-weight: var(--kozha-weight-semibold); }
 .msg-body { white-space: pre-wrap; word-wrap: break-word; }
-.msg-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.msg-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
 .msg-opt {
   appearance: none;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--t-caption-lg);
+  font-weight: var(--kozha-weight-medium);
   padding: 4px 10px;
+  min-height: 30px;
   background: var(--paper);
   color: var(--ink);
   border: 1px solid var(--border-strong);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
+  transition: background var(--kozha-duration-fast) var(--kozha-ease-standard),
+              border-color var(--kozha-duration-fast) var(--kozha-ease-standard);
 }
 .msg-opt:hover { background: var(--accent-light); border-color: var(--accent); }
-.msg-opt.freeform { border-style: dashed; }
+/* The "type your own answer" note is text, not a control. */
+.msg-opt.freeform,
+.msg-opt.freeform:hover {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink-3);
+  font-weight: var(--kozha-weight-regular);
+  cursor: default;
+  padding-inline: 2px;
+}
 
 .chat-form {
   border-top: 1px solid var(--border);
-  padding: 12px 18px 16px;
+  padding: var(--kozha-space-3) var(--kozha-space-4) var(--kozha-space-4);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--kozha-space-2);
 }
-.chat-form-label { font-size: 12px; font-weight: 500; color: var(--ink-3); }
-.chat-form-gloss { display: flex; flex-direction: column; gap: 4px; padding-bottom: 8px; border-bottom: 1px dashed var(--border); margin-bottom: 4px; }
+.chat-form-label { font-size: var(--t-caption); font-weight: var(--kozha-weight-medium); color: var(--ink-2); }
+.chat-form-gloss { display: flex; flex-direction: column; gap: var(--kozha-space-1); padding-bottom: var(--kozha-space-2); border-bottom: 1px solid var(--border); margin-bottom: var(--kozha-space-1); }
 .chat-form-gloss input {
   font: inherit;
-  font-size: 14px;
+  font-size: var(--t-body-lg);
+  min-height: 44px;
   padding: 8px 10px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   background: var(--paper);
   color: var(--ink);
-  text-transform: uppercase;
 }
-.chat-form-gloss[hidden] { display: none; }
 .chat-form textarea {
   font: inherit;
-  font-size: 14px;
+  font-size: var(--t-body-lg);
   padding: 10px 12px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
@@ -348,17 +452,20 @@ body.hc .badge { border: 1px solid currentColor; }
   resize: vertical;
   min-height: 60px;
 }
+.chat-form-gloss input::placeholder,
+.chat-form textarea::placeholder { color: var(--ink-3); opacity: 1; }
+.chat-form textarea:disabled { background: var(--paper-2); }
 .chat-form-row {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: var(--kozha-space-3);
   justify-content: space-between;
   flex-wrap: wrap;
 }
-.chat-hint { font-size: 12px; color: var(--ink-3); flex: 1; min-width: 200px; }
-.chat-form-actions { display: flex; gap: 8px; }
+.chat-hint { font-size: var(--t-caption-lg); color: var(--ink-3); flex: 1; min-width: 200px; }
+.chat-form-actions { display: flex; gap: var(--kozha-space-2); }
 .correction-context {
-  font-size: 12px;
+  font-size: var(--t-caption-lg);
   color: var(--accent);
   background: var(--accent-light);
   padding: 6px 10px;
@@ -366,11 +473,12 @@ body.hc .badge { border: 1px solid currentColor; }
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  gap: var(--kozha-space-2);
 }
 .correction-context .clear {
   background: transparent; border: none; color: inherit;
-  cursor: pointer; font-size: 12px; text-decoration: underline;
+  font: inherit;
+  cursor: pointer; font-size: var(--t-caption-lg); text-decoration: underline;
 }
 
 /* === Preview panel === */
@@ -378,22 +486,24 @@ body.hc .badge { border: 1px solid currentColor; }
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 14px 18px;
-  gap: 12px;
+  padding: var(--kozha-space-3) var(--kozha-space-4);
+  gap: var(--kozha-space-3);
   min-height: 0;
 }
 
 /* Status chip mirrors session/avatar state. Owned by app.js
-   setPreviewStatus(); the data-state attribute drives the dot colour. */
+   setPreviewStatus(); the data-state attribute drives the colours. The
+   state is always also written as a word. */
 .preview-status {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--kozha-space-2);
   align-self: flex-start;
-  padding: 4px 10px 4px 8px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: var(--radius-tag);
+  font-size: var(--t-caption);
+  font-weight: var(--kozha-weight-medium);
+  line-height: 1.5;
   background: var(--paper-2);
   border: 1px solid var(--border);
   color: var(--ink-2);
@@ -401,7 +511,7 @@ body.hc .badge { border: 1px solid currentColor; }
 }
 .preview-status-dot {
   width: 8px; height: 8px;
-  border-radius: 50%;
+  border-radius: var(--kozha-radius-circle);
   background: var(--ink-3);
   flex: none;
 }
@@ -410,14 +520,11 @@ body.hc .badge { border: 1px solid currentColor; }
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.preview-status[data-state="loading"] .preview-status-dot {
-  background: var(--accent-bright);
-  animation: previewStatusPulse 1.4s ease-in-out infinite;
-}
+.preview-status[data-state="loading"] .preview-status-dot { background: var(--accent); }
 .preview-status[data-state="playing"] {
   background: var(--accent-light);
   color: var(--accent);
-  border-color: var(--accent-light);
+  border-color: var(--kozha-color-border-accent);
 }
 .preview-status[data-state="playing"] .preview-status-dot { background: var(--accent); }
 .preview-status[data-state="awaiting"] {
@@ -436,20 +543,13 @@ body.hc .badge { border: 1px solid currentColor; }
 .preview-status[data-state="unavailable"] .preview-status-dot {
   background: var(--red);
 }
-@keyframes previewStatusPulse {
-  0%, 100% { opacity: 0.4; }
-  50%      { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .preview-status[data-state="loading"] .preview-status-dot { animation: none; opacity: 1; }
-}
 
 /* The mount is the headline fix. Old layout used flex+percentages, which
    collapsed the CWASA canvas to zero (see docs/contrib-fix/prompts/
    07-authoring-avatar-debug.md). The container is now an aspect-ratio
    box anchored at min-height: 320px; every slot stacks inside it via
    `position: absolute; inset: 0` so the percentage chain through
-   .CWASAAvatar → .divAv → .canvasAv resolves against a definite
+   .CWASAAvatar > .divAv > .canvasAv resolves against a definite
    parent. */
 .preview-mount {
   position: relative;
@@ -457,15 +557,16 @@ body.hc .badge { border: 1px solid currentColor; }
   aspect-ratio: 1 / 1;
   min-height: 320px;
   max-height: min(60vh, 520px);
-  background: linear-gradient(180deg, var(--paper-2), var(--paper-3));
+  background: var(--kozha-color-surface-avatar);
   border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--kozha-radius-lg);
   overflow: hidden;
 }
 .preview-mount[aria-busy="true"]::after {
   content: '';
   position: absolute; inset: 0;
-  background: rgba(245, 241, 235, 0.55);
+  background: var(--paper);
+  opacity: 0.55;
   pointer-events: none;
   z-index: 5;
 }
@@ -485,7 +586,7 @@ body.hc .badge { border: 1px solid currentColor; }
 
 #previewVideo.preview-slot {
   object-fit: contain;
-  background: #000;
+  background: var(--kozha-color-surface-avatar);
 }
 .cwasa-mount {
   display: block;
@@ -499,19 +600,19 @@ body.hc .badge { border: 1px solid currentColor; }
 }
 .preview-placeholder {
   color: var(--ink-3);
+  font-size: var(--t-body);
   text-align: center;
-  padding: 24px;
+  padding: var(--kozha-space-6);
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.preview-placeholder-text { color: var(--ink-3); font-size: 13px; }
+.preview-placeholder-text { color: var(--ink-3); font-size: var(--t-caption-lg); }
 
-/* Snapshot fallback (Pattern B from prompt 03) — shown when CWASA
-   doesn't reach ready in 6s. Layout mirrors c2-snapshot-card so the
-   visual idiom is consistent with the rest of the contribution flow. */
+/* Snapshot fallback (Pattern B from prompt 03), shown when CWASA
+   doesn't reach ready in 6s. */
 .snapshot-fallback {
-  padding: 18px 20px 14px;
+  padding: var(--kozha-space-4) var(--kozha-space-5) var(--kozha-space-3);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -520,28 +621,29 @@ body.hc .badge { border: 1px solid currentColor; }
   overflow: auto;
 }
 .snapshot-fallback__rubric {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
+  font-size: var(--t-caption-lg);
+  font-weight: var(--kozha-weight-semibold);
+  color: var(--ink-2);
 }
 .snapshot-fallback__glyphs {
+  font-family: 'HamNoSysUnicode', var(--kozha-font-sans);
   font-size: clamp(28px, 6vw, 44px);
   line-height: 1.2;
   word-break: break-all;
   color: var(--ink);
 }
 .snapshot-fallback__gloss {
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--t-body);
+  font-weight: var(--kozha-weight-semibold);
+  letter-spacing: var(--kozha-tracking-gloss);
   color: var(--ink);
 }
 .snapshot-fallback__details {
-  margin-top: 4px;
-  font-size: 12px;
+  margin-top: var(--kozha-space-1);
+  font-size: var(--t-caption-lg);
   color: var(--ink-3);
 }
+.snapshot-fallback__details summary { cursor: pointer; color: var(--accent); }
 .snapshot-fallback__sigml {
   margin-top: 6px;
   padding: 8px 10px;
@@ -550,17 +652,16 @@ body.hc .badge { border: 1px solid currentColor; }
   border-radius: var(--radius-sm);
   overflow: auto;
   max-height: 180px;
-  font-family: ui-monospace, SFMono-Regular, monospace;
-  font-size: 11px;
+  font-family: var(--kozha-font-mono);
+  font-size: var(--t-caption);
   color: var(--ink-2);
   white-space: pre-wrap;
   word-break: break-word;
 }
 .snapshot-fallback__note {
   margin-top: auto;
-  font-size: 11px;
+  font-size: var(--t-caption);
   color: var(--ink-3);
-  font-style: italic;
 }
 
 .region-overlay {
@@ -571,47 +672,60 @@ body.hc .badge { border: 1px solid currentColor; }
   pointer-events: none;
   overflow: visible;
 }
+/* Regions are invisible until hovered or focused, then take a light
+   accent tint and an accent edge. The tint and edge replace the
+   outline as the focus indicator. */
 .region-overlay .region {
-  fill: rgba(201, 106, 46, 0);
-  stroke: rgba(201, 106, 46, 0);
+  fill: var(--kozha-color-accent);
+  fill-opacity: 0;
+  stroke: var(--kozha-color-accent);
+  stroke-opacity: 0;
   stroke-width: 0.5;
   cursor: pointer;
   pointer-events: fill;
-  transition: fill 0.12s ease-out, stroke 0.12s ease-out;
+  transition: fill-opacity var(--kozha-duration-fast) var(--kozha-ease-standard),
+              stroke-opacity var(--kozha-duration-fast) var(--kozha-ease-standard);
   outline: none;
 }
-.region-overlay .region:hover,
+.region-overlay .region:hover {
+  fill-opacity: 0.18;
+  stroke-opacity: 1;
+}
 .region-overlay .region:focus-visible {
-  fill: rgba(201, 106, 46, 0.18);
-  stroke: var(--accent);
+  fill-opacity: 0.18;
+  stroke: var(--kozha-color-focus);
+  stroke-opacity: 1;
+  stroke-width: 1;
 }
 
-/* Brief pulse on click — 200ms "yes I heard you" feedback. */
+/* Short tint on click, as feedback that the click registered. */
 .region-overlay .region.is-pulsing {
   animation: regionPulse 0.2s ease-out;
 }
 @keyframes regionPulse {
-  0%   { fill: rgba(201, 106, 46, 0.55); stroke: var(--accent); }
-  100% { fill: rgba(201, 106, 46, 0);    stroke: rgba(201, 106, 46, 0); }
+  0%   { fill-opacity: 0.55; stroke-opacity: 1; }
+  100% { fill-opacity: 0;    stroke-opacity: 0; }
 }
 
-/* Debug calibration overlay — ``?debug=1``. Draws each polygon with
-   a visible outline and a per-region tint so you can see where the
-   hit zones sit relative to the live avatar. */
+/* Debug calibration overlay (``?debug=1``). Draws each polygon with
+   a visible outline and a tint so you can see where the hit zones sit
+   relative to the live avatar. */
 .region-overlay.debug-regions .region {
-  fill: rgba(31, 100, 197, 0.12);
-  stroke: var(--focus);
+  fill-opacity: 0.12;
+  stroke: var(--kozha-color-ink);
+  stroke-opacity: 1;
   stroke-width: 0.35;
 }
 .region-overlay.debug-regions .region-label {
   font-size: 3px;
-  fill: var(--focus);
+  fill: var(--kozha-color-ink);
   pointer-events: none;
   text-anchor: middle;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--kozha-font-sans);
 }
 
-/* Correction popover anchored to the last click. */
+/* Correction popover anchored to the last click. It floats above the
+   avatar, so it takes the overlay shadow. */
 .region-popover {
   position: absolute;
   z-index: 20;
@@ -621,7 +735,7 @@ body.hc .badge { border: 1px solid currentColor; }
   background: var(--paper);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  box-shadow: 0 6px 18px rgba(26, 22, 18, 0.18);
+  box-shadow: var(--kozha-shadow-overlay);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -630,33 +744,37 @@ body.hc .badge { border: 1px solid currentColor; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--kozha-space-2);
 }
 .region-popover-title {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: var(--t-caption-lg);
+  font-weight: var(--kozha-weight-semibold);
+  color: var(--ink);
 }
 .region-popover-close {
   appearance: none;
   background: transparent;
   border: none;
-  font-size: 18px;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: var(--t-caption);
+  font-weight: var(--kozha-weight-medium);
   line-height: 1;
   cursor: pointer;
-  color: var(--ink-3);
-  padding: 0 4px;
+  color: var(--ink-2);
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0 var(--kozha-space-2);
 }
-.region-popover-close:hover { color: var(--ink); }
+.region-popover-close:hover { color: var(--ink); background: var(--paper-2); }
 .region-popover-label {
-  font-size: 12px;
-  color: var(--ink-3);
+  font-size: var(--t-caption);
+  font-weight: var(--kozha-weight-medium);
+  color: var(--ink-2);
 }
 .region-popover input {
   font: inherit;
-  font-size: 13px;
+  font-size: var(--t-body);
   padding: 6px 8px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
@@ -669,21 +787,21 @@ body.hc .badge { border: 1px solid currentColor; }
   gap: 6px;
 }
 
-/* Keyboard region picker — mirrors the click-target list. */
+/* Keyboard region picker, mirrors the click-target list. */
 .region-select-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--kozha-space-2);
   flex-wrap: wrap;
 }
 .region-select-label {
-  font-size: 12px;
-  color: var(--ink-3);
-  font-weight: 500;
+  font-size: var(--t-caption);
+  color: var(--ink-2);
+  font-weight: var(--kozha-weight-medium);
 }
 .region-select {
   font: inherit;
-  font-size: 13px;
+  font-size: var(--t-body);
   padding: 6px 8px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
@@ -691,26 +809,28 @@ body.hc .badge { border: 1px solid currentColor; }
   color: var(--ink);
   min-width: 160px;
 }
-.region-select:disabled { opacity: 0.5; cursor: not-allowed; }
+.region-select:disabled { color: var(--ink-3); background: var(--paper-2); border-color: var(--border); cursor: not-allowed; }
 
 .preview-captions {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  align-items: flex-start;
+  gap: var(--kozha-space-1);
   padding: 10px 12px;
   background: var(--paper-2);
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
-  font-size: 13px;
+  font-size: var(--t-caption-lg);
 }
-.caption-gloss { font-weight: 600; color: var(--ink); }
-.caption-prose { color: var(--ink-2); font-size: 12px; }
+.caption-gloss { font-weight: var(--kozha-weight-semibold); color: var(--ink); }
+.caption-prose { color: var(--ink-2); font-size: var(--t-caption-lg); }
+.caption-gloss:empty, .caption-prose:empty { display: none; }
 
 .preview-controls {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--kozha-space-2);
 }
 .timeline-wrap {
   flex: 1;
@@ -724,13 +844,13 @@ body.hc .badge { border: 1px solid currentColor; }
 }
 .timeline-label {
   font-variant-numeric: tabular-nums;
-  font-size: 12px;
+  font-size: var(--t-caption);
   color: var(--ink-3);
   min-width: 64px;
   text-align: right;
 }
 .selection-hint {
-  font-size: 12px;
+  font-size: var(--t-caption-lg);
   color: var(--accent);
   background: var(--accent-light);
   padding: 6px 10px;
@@ -741,13 +861,12 @@ body.hc .badge { border: 1px solid currentColor; }
 .inspector-body {
   flex: 1;
   overflow-y: auto;
-  padding: 12px 18px 16px;
+  padding: var(--kozha-space-3) var(--kozha-space-4) var(--kozha-space-4);
   min-height: 0;
 }
 .inspector-empty {
   color: var(--ink-3);
-  font-size: 13px;
-  font-style: italic;
+  font-size: var(--t-caption-lg);
 }
 .inspector-list {
   list-style: none;
@@ -762,41 +881,42 @@ body.hc .badge { border: 1px solid currentColor; }
   display: grid;
   grid-template-columns: minmax(120px, 1fr) 2fr auto;
   align-items: center;
-  gap: 8px;
+  gap: var(--kozha-space-2);
   padding: 8px 10px;
   background: var(--paper);
+  color: var(--ink);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   cursor: pointer;
   text-align: left;
   width: 100%;
+  transition: background var(--kozha-duration-fast) var(--kozha-ease-standard);
 }
 .ip-row-btn:hover { background: var(--paper-2); }
-.ip-name { font-size: 12px; color: var(--ink-3); font-weight: 500; }
-.ip-value { font-size: 13px; color: var(--ink); word-break: break-word; }
-.ip-value.empty { color: var(--ink-3); font-style: italic; }
+.ip-name { font-size: var(--t-caption); color: var(--ink-3); font-weight: var(--kozha-weight-medium); }
+.ip-value { font-size: var(--t-caption-lg); color: var(--ink); word-break: break-word; }
+.ip-value.empty { color: var(--ink-3); }
 .ip-reason {
   margin: 2px 10px 4px;
-  font-size: 11px;
+  font-size: var(--t-caption);
   color: var(--ink-3);
 }
 .inspector-legend {
-  margin-top: 12px;
-  padding-top: 8px;
-  border-top: 1px dashed var(--border);
+  margin-top: var(--kozha-space-3);
+  padding-top: var(--kozha-space-2);
+  border-top: 1px solid var(--border);
   display: flex;
   gap: 6px;
   flex-wrap: wrap;
 }
 
-/* Status badges */
+/* Status badges: a word in a small rectangle. */
 .badge {
-  font-size: 10px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 2px 8px;
-  border-radius: 999px;
+  font-size: var(--t-caption);
+  font-weight: var(--kozha-weight-medium);
+  line-height: 1.4;
+  padding: 1px 6px;
+  border-radius: var(--radius-tag);
   white-space: nowrap;
 }
 .badge.confirmed { background: var(--green-light); color: var(--green); }
@@ -806,7 +926,7 @@ body.hc .badge { border: 1px solid currentColor; }
 /* === Composer is sticky to the bottom of the chat column ===
  *
  * .chat-log scrolls; .chat-form is the non-shrinking footer. The user
- * never has to scroll the column to find the input — it's always
+ * never has to scroll the column to find the input; it's always
  * pinned to the bottom of the panel.
  *
  * `flex-shrink: 0` is the load-bearing rule: without it, when a
@@ -822,10 +942,11 @@ body.hc .badge { border: 1px solid currentColor; }
   .chat-form textarea {
     min-height: 48px;
     max-height: 22dvh;
+    height: 64px;
   }
 }
 
-/* === Tablet (768 – 1023 px): two columns ===
+/* === Tablet (768 to 1023 px): two columns ===
  *
  * Drop the dedicated status column; fold the inspector into a
  * single-row strip across the top so it stays visible without stealing
@@ -850,8 +971,8 @@ body.hc .badge { border: 1px solid currentColor; }
 /* === Mobile (< 768 px): single stacked column ===
  *
  * Stacking order top-to-bottom: status (collapsed by default), avatar,
- * chat. Chat sits at the bottom — iOS / messaging convention; gives
- * the on-screen keyboard the room it expects.
+ * chat. Chat sits at the bottom (iOS / messaging convention), which
+ * gives the on-screen keyboard the room it expects.
  *
  * The grid rows are: inspect=auto (~50 px when collapsed), preview=
  * minmax(180px, 32dvh) so the avatar gets a visible-but-compact slot
@@ -859,8 +980,15 @@ body.hc .badge { border: 1px solid currentColor; }
  * tall device), chat=1fr to soak up the remainder.
  */
 @media (max-width: 767px) {
-  .topbar { padding: 0 12px; }
-  .ctl-label { display: none; }
+  .topbar { padding: 0 var(--kozha-space-3); }
+  .brand-tag { display: none; }
+  .topbar-controls { gap: var(--kozha-space-1); }
+  .ctl { padding: 6px 8px; min-height: 44px; }
+
+  /* Touch targets: 44px high on mobile. */
+  .btn, .msg-opt, .region-select, .lang-select { min-height: 44px; }
+  .btn-tiny { min-height: 44px; }
+  .msg-opt.freeform { min-height: 0; }
 
   .layout {
     grid-template-columns: 1fr;
@@ -869,16 +997,16 @@ body.hc .badge { border: 1px solid currentColor; }
       "inspect"
       "preview"
       "chat";
-    padding: 12px;
+    padding: var(--kozha-space-3);
     gap: 10px;
   }
 
   /* Mobile mount sizing. The desktop rule (`aspect-ratio: 1/1;
      min-height: 320px`) would push the chat composer off-screen on a
-     414×896 device, so we shrink the floor to 200 px and let the
+     414x896 device, so we shrink the floor to 200 px and let the
      stage scroll if the chip + captions + controls don't fit beside
      it. The 1:1 aspect ratio is preserved so the canvas's percentage
-     chain resolves the same way it does on desktop — the mount is
+     chain resolves the same way it does on desktop: the mount is
      still a definite-sized parent for `.CWASAAvatar > .divAv >
      .canvasAv`. */
   .preview-mount {
@@ -889,13 +1017,19 @@ body.hc .badge { border: 1px solid currentColor; }
     margin-inline: auto;        /* center under stage padding */
   }
 
-  /* Tighten the preview-stage padding and let it scroll internally
-     — the mount + chip + captions + controls usually overflow a
-     single mobile screen, and an internal scroll is preferable to
-     forcing the page itself to scroll. */
+  /* Tighten the preview-stage padding and let it scroll internally.
+     The mount + chip + captions + controls usually overflow a single
+     mobile screen, and an internal scroll is preferable to forcing the
+     page itself to scroll. */
   .preview-stage {
     padding: 10px 12px;
-    gap: 8px;
+    gap: var(--kozha-space-2);
     overflow-y: auto;
   }
+
+  /* On a short phone screen, with the status banner showing, the chat
+     head and the composer together can be taller than the chat row.
+     The panel then scrolls, so Send is never cut off. When everything
+     fits, nothing changes. */
+  .panel-chat { overflow-y: auto; }
 }

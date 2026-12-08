@@ -4,28 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light" />
-  <title>Kozha — Reviewer Console</title>
+  <title>Reviewer console | Kozha</title>
   <meta name="description" content="Deaf reviewer console: queue of pending signs, action buttons, and the export gate to the Kozha library." />
   <link rel="icon" href="/favicon.ico" sizes="any" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="/chat2hamnosys/styles.css" />
-  <link rel="stylesheet" href="/chat2hamnosys/review/styles.css" />
+  <link rel="stylesheet" href="/styles/tokens.css?v=20261207" />
+  <link rel="stylesheet" href="/styles/components.css?v=20261207" />
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/chat2hamnosys/styles.css?v=20261207" />
+  <link rel="stylesheet" href="/chat2hamnosys/review/styles.css?v=20261207" />
 </head>
 <body>
   <a class="skip-link" href="#queueRoot">Skip to review queue</a>
 
   <header class="topbar" role="banner">
-    <a class="brand" href="/chat2hamnosys/">Kozha<span class="brand-tag">reviewer</span></a>
+    <a class="brand" href="/chat2hamnosys/">Kozha <span class="brand-tag">Reviewer console</span></a>
 
     <nav class="topbar-controls" aria-label="Reviewer session">
       <span id="reviewerBadge" class="reviewer-badge" hidden></span>
       <span id="fatigueMeter" class="fatigue-meter" aria-live="polite" hidden>0/25 reviewed this session</span>
       <button id="signOutBtn" type="button" class="ctl" hidden>Sign out</button>
-      <a class="ctl ctl-link" href="/chat2hamnosys/">← Authoring</a>
+      <a class="ctl ctl-link" href="/chat2hamnosys/">Authoring tool</a>
     </nav>
   </header>
 
@@ -39,9 +38,9 @@
     <div class="signin-card">
       <h1 id="signinHead" class="signin-title">Reviewer sign-in</h1>
       <p class="signin-sub">
-        Paste the bearer token your administrator issued. Tokens are stored
-        only in this browser's <code>localStorage</code> — closing the tab
-        keeps you signed in until you press <em>Sign out</em>.
+        Paste the bearer token your administrator issued. The token is stored
+        only in this browser's <code>localStorage</code>. You stay signed in
+        after you close the tab, until you press Sign out.
       </p>
       <form id="signinForm" class="signin-form">
         <label for="tokenInput" class="signin-label">Bearer token</label>
@@ -49,7 +48,7 @@
           id="tokenInput"
           type="password"
           autocomplete="current-password"
-          placeholder="paste token here"
+          placeholder="Paste token here"
           required
         />
         <button type="submit" class="btn btn-primary">Sign in</button>
@@ -241,6 +240,6 @@
     </li>
   </template>
 
-  <script src="/chat2hamnosys/review/review.js" defer></script>
+  <script src="/chat2hamnosys/review/review.js?v=20261207" defer></script>
 </body>
 </html>

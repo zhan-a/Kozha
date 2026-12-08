@@ -140,7 +140,7 @@
       clearChildren(els.annotated);
       var hint = document.createElement('p');
       hint.className = 'sigml-annotated-empty field-hint';
-      hint.textContent = 'No SiGML yet — describe the sign and the model will draft one.';
+      hint.textContent = 'No SiGML yet. Describe the sign and the model will draft it.';
       els.annotated.appendChild(hint);
       return;
     }
@@ -167,7 +167,7 @@
           chip.title = entry.role;
         } else {
           chip.dataset.category = 'unknown';
-          chip.title = 'Unknown tag — not in catalog';
+          chip.title = 'Unknown tag. It is not in the catalog.';
           chip.classList.add('is-unknown');
         }
         var name = document.createElement('span');
@@ -216,8 +216,8 @@
         options: options,
       };
       var label = (cat.category_labels && cat.category_labels[category]) || category;
-      els.pickerTitle.textContent = label + ' — pick an option';
-      els.pickerCurrent.textContent = 'Current: <' + currentTagName + '/> — ' + entry.role;
+      els.pickerTitle.textContent = label + ': pick an option';
+      els.pickerCurrent.textContent = 'Current: <' + currentTagName + '/>, ' + entry.role;
       els.pickerSearch.value = '';
       renderPickerList('');
       els.picker.hidden = false;
@@ -317,7 +317,7 @@
     // bypasses the LLM-backed correction interpreter on the server
     // side — see backend/chat2hamnosys/correct/sigml_rewrite.py.
     if (CTX && typeof CTX.correct === 'function') {
-      CTX.correct('chip swap: <' + fromTag + '/> → <' + toTag + '/>', {
+      CTX.correct('chip swap: <' + fromTag + '/> to <' + toTag + '/>', {
         swap: { from_tag: fromTag, to_tag: toTag, index: swapIndex },
       }).catch(function (err) {
         if (window.console) {

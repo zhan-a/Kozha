@@ -3,21 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Submission status — Kozha</title>
+  <title>Submission status | Kozha</title>
   <meta name="description" content="View the status of a sign you submitted to the Kozha dictionary.">
   <meta name="robots" content="noindex,nofollow">
   <link rel="canonical" href="https://kozha-translate.com/contribute/status/">
   <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/components.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/contribute.css">
-  <script defer src="/i18n.js"></script>
-  <meta name="theme-color" content="#f5f1eb" />
+  <link rel="stylesheet" href="/styles/tokens.css?v=20261207">
+  <link rel="stylesheet" href="/styles/components.css?v=20261207">
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/contribute.css?v=20261207">
+  <script defer src="/i18n.js?v=20261207"></script>
+  <meta name="theme-color" content="#ffffff" />
   <style>
+    /* body is a flex column (contribute.css), so main needs an explicit
+       width or it shrinks to its content and the column jumps between
+       the empty and the filled state. It also grows, so the footer sits
+       at the bottom of the window when the page is short. */
     main#main {
+      flex: 1 0 auto;
+      width: 100%;
       max-width: var(--kozha-layout-page-max);
       margin: 0 auto;
       padding: calc(var(--kozha-layout-nav-h) + var(--kozha-space-8))
@@ -26,10 +30,16 @@
     }
     @media (max-width: 1099px) {
       main#main {
-        padding: calc(var(--kozha-layout-nav-h) + var(--kozha-space-4))
+        padding: calc(var(--kozha-layout-nav-h) + var(--kozha-space-6))
                  var(--kozha-space-4)
                  var(--kozha-space-12);
       }
+    }
+    /* Reading copy stays within the reading measure. */
+    .status-error p,
+    .status-description,
+    .status-token-gate > p {
+      max-width: var(--kozha-measure);
     }
   </style>
 </head>
@@ -37,14 +47,14 @@
   <a href="#main" class="skip-link kz-skip-link" data-i18n="common.skip_to_main">Skip to main content</a>
 
   <header class="kz-header" aria-label="Main navigation">
-    <a href="/" class="kz-header__logo">Koz<span>ha</span></a>
-    <ul class="kz-header__nav">
+    <a href="/" class="kz-header__logo">Kozha</a>
+    <ul class="kz-header__nav" id="kzPrimaryNav">
       <li><a href="/app.html" class="kz-header__link" data-i18n="common.nav_translate">Translate</a></li>
       <li><a href="/contribute.html" class="kz-header__link" data-i18n="common.nav_contribute">Contribute</a></li>
       <li><a href="/progress" class="kz-header__link" data-i18n="common.nav_progress">Progress</a></li>
       <li><a href="/credits" class="kz-header__link" data-i18n="common.nav_about">About</a></li>
     </ul>
-    <button class="kz-header__hamburger" type="button" aria-label="Menu" aria-expanded="false">
+    <button class="kz-header__hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="kzPrimaryNav">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
     </button>
   </header>
@@ -60,7 +70,7 @@
     <p class="status-loading" id="statusLoading" role="status" aria-live="polite" data-i18n="status.loading">Loading status&hellip;</p>
 
     <section class="status-error" id="statusError" role="alert" hidden>
-      <h2 id="statusErrorHeading">Not found</h2>
+      <h2 id="statusErrorHeading">Submission not found</h2>
       <p id="statusErrorBody"></p>
       <p><a href="/contribute.html" data-i18n="status.contribute_link">Contribute a sign</a></p>
     </section>
@@ -126,28 +136,28 @@
   <footer class="kz-footer" role="contentinfo">
     <div class="kz-footer__inner">
       <div class="kz-footer__brand">
-        <a href="/" class="kz-footer__logo">Koz<span>ha</span></a>
-        <p class="kz-footer__mission" data-i18n="common.footer_mission">Open-source translator from text and speech into sign language. Built with the Deaf community.</p>
+        <a href="/" class="kz-footer__logo">Kozha</a>
+        <p class="kz-footer__mission" data-i18n="common.footer_mission">Open-source translator from text and speech into sign language.</p>
       </div>
       <nav class="kz-footer__cols" aria-label="Footer">
         <div class="kz-footer__col">
-          <h2  class="kz-footer__col-title" data-i18n="common.footer_col_use">Use</h2>
+          <h2 class="kz-footer__col-title" data-i18n="common.footer_col_use">Use</h2>
           <ul>
             <li><a href="/app.html" data-i18n="common.nav_translate">Translate</a></li>
             <li><a href="/contribute.html" data-i18n="common.nav_contribute">Contribute</a></li>
           </ul>
         </div>
         <div class="kz-footer__col">
-          <h2  class="kz-footer__col-title" data-i18n="common.footer_col_project">Project</h2>
+          <h2 class="kz-footer__col-title" data-i18n="common.footer_col_project">Project</h2>
           <ul>
             <li><a href="/progress" data-i18n="common.nav_progress">Progress</a></li>
             <li><a href="/credits" data-i18n="common.nav_credits">Credits</a></li>
             <li><a href="/governance.html" data-i18n="common.nav_governance">Governance</a></li>
-            <li><a href="/whats-new.html" data-i18n="common.nav_whats_new">What&rsquo;s new</a></li>
+            <li><a href="/whats-new.html" data-i18n="common.nav_whats_new">What's new</a></li>
           </ul>
         </div>
         <div class="kz-footer__col">
-          <h2  class="kz-footer__col-title" data-i18n="common.footer_col_community">Community</h2>
+          <h2 class="kz-footer__col-title" data-i18n="common.footer_col_community">Community</h2>
           <ul>
             <li><a href="https://github.com/zhan-a/Kozha" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             <li><a href="mailto:deaf-feedback@kozha.dev">deaf-feedback@kozha.dev</a></li>
@@ -155,13 +165,13 @@
         </div>
       </nav>
       <div class="kz-footer__meta">
-        <p class="kz-footer__copy">© 2025–2026 Kozha. Open-source research project.</p>
+        <p class="kz-footer__copy" data-i18n="landing.footer_copyright">© 2025 to 2026 Kozha. Open-source research project.</p>
         <p class="kz-footer__os"><span data-i18n="common.footer_open_source">Open source on</span> <a href="https://github.com/zhan-a/Kozha" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
       </div>
     </div>
   </footer>
 
-  <script src="/nav.js"></script>
-  <script src="/contribute-status.js"></script>
+  <script src="/nav.js?v=20261207"></script>
+  <script src="/contribute-status.js?v=20261207"></script>
 </body>
 </html>

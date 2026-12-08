@@ -3,21 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kozha — Translator</title>
+  <title>Translator | Kozha</title>
   <meta name="description" content="Translate text or speech into sign language animations with Kozha. Supports German, Polish, and British sign languages.">
-  <meta property="og:title" content="Kozha — Sign Language Translator">
-  <meta property="og:description" content="Type or speak to see sign language animations in real time. Free and open-source.">
+  <meta property="og:title" content="Translator | Kozha">
+  <meta property="og:description" content="Type or speak to see sign language animations in real time. Kozha is free and open-source.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kozha-translate.com/app.html">
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://kozha-translate.com/app.html">
   <link rel="icon" href="/favicon.ico" sizes="any">
 
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/components.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/tokens.css?v=20261207">
+  <link rel="stylesheet" href="/styles/components.css?v=20261207">
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Snapshot the browser's native WebAssembly object BEFORE allcsa.js
        loads. The CWASA avatar bundle is an Emscripten WASM2JS build that
@@ -40,7 +38,7 @@
 
   <link rel="stylesheet" href="/cwa/cwasa.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <script defer src="/cwa/allcsa.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script defer src="/sigml-validator.js"></script>
+  <script defer src="/sigml-validator.js?v=20261207"></script>
 
   <!-- Importmap pins onnxruntime-web @ 1.22.0 (matches the dep range of
        @huggingface/transformers@3.8.1, which is what we load below).
@@ -168,176 +166,120 @@
   <link rel="preload" href="/cwa/cwasa.css" as="style" crossorigin="anonymous">
 
   <style>
+    /* Translator page styles. Every value comes from /styles/tokens.css
+       (see docs/polish/02-design-system.md). The short aliases below are
+       kept so the inline styles and older rules can keep their names. */
     :root {
-      --ink: #1a1612;
-      --ink-2: #3d3630;
-      /* ink-3 was #685d54 — darkened to match tokens.css #5e5c57 so 12px
-         caption text passes WCAG AA on the white caption strip. */
-      --ink-3: #5e5c57;
-      --paper: #f5f1eb;
-      --paper-2: #ede8e0;
-      --paper-3: #e4ddd3;
-      /* Tightened from 260 → 220 so the input + avatar columns share
-         more horizontal real estate. --accent is used for primary
-         button backgrounds, active sidebar
-         item text, focus rings — all small text. Must pass AA 4.5:1 on
-         white. #b3441b = 7.31:1 (AAA). The brighter #c96a2e is retained
-         as --accent-2 for hover lift. */
-      --accent: #b3441b;
-      --accent-2: #c96a2e;
-      --accent-light: #faeee0;
-      --green: #2d6a4f;
-      --green-light: #d4edda;
-      --border: rgba(26,22,18,0.12);
-      --radius: 16px;
-      --radius-sm: 10px;
+      --ink: var(--kozha-color-ink);
+      --ink-2: var(--kozha-color-ink-2);
+      --ink-3: var(--kozha-color-ink-3);
+      --paper: var(--kozha-color-paper);
+      --paper-2: var(--kozha-color-paper-2);
+      --paper-3: var(--kozha-color-paper-3);
+      --accent: var(--kozha-color-accent);
+      --accent-2: var(--kozha-color-accent-hover);
+      --accent-light: var(--kozha-color-accent-light);
+      --green: var(--kozha-color-success);
+      --green-light: var(--kozha-color-success-light);
+      --border: var(--kozha-color-border);
+      --radius: var(--kozha-radius);
+      --radius-sm: var(--kozha-radius-sm);
+      /* Width of the left panel list on desktop. */
       --sidebar: 220px;
     }
 
-    /* Box-sizing reset only — the universal "* { padding: 0 }" was
-       wiping the unified .kz-header's padding (components.css uses
-       :where() for zero specificity), pulling the logo to the left
-       edge and clipping the rightmost link. Element-typed margin/
-       padding resets do the same job without trampling design-
-       system rules. */
+    /* Box-sizing reset only. A universal "* { padding: 0 }" would wipe
+       the padding of .kz-header (components.css rules have zero
+       specificity), so margins and list padding are reset per element. */
     *, *::before, *::after { box-sizing: border-box; }
     body, h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote {
       margin: 0;
     }
     ul, ol { padding-left: 0; list-style: none; }
+    /* The reset above zeroes this margin; restore the components.css
+       value so the footer matches every other page. */
+    .kz-footer__col-title { margin-bottom: var(--kozha-space-3); }
     body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--paper);
-      color: var(--ink);
+      font-family: var(--kozha-font-sans);
+      background: var(--kozha-color-paper);
+      color: var(--kozha-color-ink);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
-    .app-nav {
-      position: sticky; top: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 32px;
-      height: 56px;
-      background: rgba(245,241,235,0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-logo {
-      font-family: 'Instrument Serif', serif;
-      font-size: 20px;
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .nav-logo span { color: var(--accent); }
-
-    .nav-badge {
-      background: var(--accent-light);
-      color: var(--accent);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      padding: 3px 10px;
-      border-radius: 999px;
-      text-transform: uppercase;
-    }
-
-    .nav-right {
-      display: flex; align-items: center; gap: 12px;
-    }
-
-    .nav-link-sm {
-      font-size: 13px;
-      color: var(--ink-3);
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-    .nav-link-sm:hover { color: var(--accent); }
-
     .app-shell {
       flex: 1;
       display: flex;
-      /* Wider shell so the avatar column has more room. The grid below
-         caps individual columns; the shell itself stretches to ultra-
-         wide monitors so the avatar can grow with the viewport. */
+      /* The shell stretches on wide monitors so the avatar column can
+         grow; the columns below cap themselves. */
       max-width: 1680px;
       width: 100%;
       margin: 0 auto;
-      /* Top padding clears the fixed .kz-header so the shell doesn't slip
-         under it. kozha-layout-nav-h (64px) + the 24px working gutter. */
-      padding: calc(var(--kozha-layout-nav-h, 64px) + 24px) 32px 24px;
-      gap: 24px;
+      /* Top padding clears the fixed .kz-header. */
+      padding: calc(var(--kozha-layout-nav-h) + var(--kozha-space-6)) var(--kozha-space-8) var(--kozha-space-6);
+      gap: var(--kozha-space-6);
       align-items: flex-start;
     }
 
+    /* ---------------- sidebar (panel list) ---------------- */
     .sidebar {
       width: var(--sidebar);
       flex-shrink: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--kozha-space-1);
     }
 
     .sidebar-section-label {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-3);
-      padding: 4px 8px;
-      margin-top: 8px;
+      font-size: var(--kozha-text-caption);
+      font-weight: var(--kozha-weight-medium);
+      color: var(--kozha-color-ink-3);
+      padding: var(--kozha-space-1) var(--kozha-space-3);
+      margin-top: var(--kozha-space-2);
     }
 
     .sidebar-item {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
+      gap: var(--kozha-space-2);
+      min-height: 40px;
+      padding: var(--kozha-space-2) var(--kozha-space-3);
+      border-radius: var(--kozha-radius-sm);
       cursor: pointer;
-      transition: all 0.15s;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--ink-2);
+      transition: background var(--kozha-duration-fast) var(--kozha-ease-standard),
+                  color var(--kozha-duration-fast) var(--kozha-ease-standard),
+                  border-color var(--kozha-duration-fast) var(--kozha-ease-standard);
+      font-family: var(--kozha-font-sans);
+      font-size: var(--kozha-text-body);
+      font-weight: var(--kozha-weight-medium);
+      color: var(--kozha-color-ink-2);
       border: 1px solid transparent;
       background: none;
       width: 100%;
       text-align: left;
     }
     .sidebar-item:hover {
-      background: white;
-      border-color: var(--border);
+      background: var(--kozha-color-paper-2);
+      color: var(--kozha-color-ink);
     }
+    /* Selected panel: accent text on the light accent fill, with an
+       accent border so the state does not rest on colour alone. */
     .sidebar-item.active {
-      background: white;
-      border-color: rgba(201,106,46,0.2);
-      color: var(--accent);
-    }
-
-    .sidebar-icon {
-      width: 28px; height: 28px;
-      border-radius: 8px;
-      background: var(--paper-2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      flex-shrink: 0;
-    }
-    .sidebar-item.active .sidebar-icon {
-      background: var(--accent-light);
+      background: var(--kozha-color-accent-light);
+      border-color: var(--kozha-color-border-accent);
+      color: var(--kozha-color-accent);
     }
 
     .sidebar-divider {
       border: none;
-      border-top: 1px solid var(--border);
-      margin: 8px 0;
+      border-top: 1px solid var(--kozha-color-border);
+      margin: var(--kozha-space-2) 0;
     }
 
-    /* Input column. Capped width so the form stays scan-able instead
-       of stretching across the page; the avatar (render-panel) is the
-       primary surface and gets the rest of the row. */
+    /* ---------------- columns ---------------- */
+    /* Input column. Capped width so the form stays easy to scan; the
+       avatar column takes the rest of the row. */
     .content-area {
       flex: 0 1 460px;
       width: 460px;
@@ -345,226 +287,288 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: var(--kozha-space-4);
     }
 
-    /* Avatar / output column. Now flexes to fill the rest of the row
-       so the avatar stage grows with the viewport (it's the focal
-       output of the whole app — bigger is better). The min-width: 0
-       prevents flex children with intrinsic widths from overflowing
-       and pushing the layout. */
+    /* Avatar and output column. Flexes to fill the rest of the row so the
+       avatar stage grows with the viewport. */
     .render-panel {
       flex: 1 1 0;
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 16px;
-    }
-    /* Avatar wrapper caps at a sensible large size so the stage doesn't
-       become silly on 4K/ultrawide monitors. */
-    .avatar-wrapper {
-      max-width: 920px;
-      margin-left: auto;
-      margin-right: auto;
-      width: 100%;
+      gap: var(--kozha-space-4);
     }
 
+    /* ---------------- panels and form controls ---------------- */
     .card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 24px;
+      background: var(--kozha-color-paper);
+      border: 1px solid var(--kozha-color-border);
+      border-radius: var(--kozha-radius);
+      padding: var(--kozha-space-5) var(--kozha-space-6);
     }
 
     .card-title {
-      font-family: 'Instrument Serif', serif;
-      font-size: 17px;
-      color: var(--ink);
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .card-title-icon {
-      font-size: 16px;
+      font-family: var(--kozha-font-sans);
+      font-size: var(--kozha-text-card-title);
+      font-weight: var(--kozha-weight-semibold);
+      line-height: var(--kozha-leading-snug);
+      color: var(--kozha-color-ink);
+      margin-bottom: var(--kozha-space-4);
     }
 
     label.field-label {
       display: block;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-3);
+      font-size: var(--kozha-text-caption);
+      font-weight: var(--kozha-weight-medium);
+      color: var(--kozha-color-ink-2);
       margin-bottom: 6px;
     }
 
+    .field-hint {
+      font-size: var(--kozha-text-caption-lg);
+      line-height: var(--kozha-leading-normal);
+      color: var(--kozha-color-ink-3);
+      max-width: var(--kozha-measure);
+    }
+    .field-error {
+      font-size: var(--kozha-text-caption-lg);
+      line-height: var(--kozha-leading-normal);
+      color: var(--kozha-color-danger);
+      background: var(--kozha-color-danger-light);
+      border: 1px solid var(--kozha-color-danger);
+      border-radius: var(--kozha-radius-sm);
+      padding: var(--kozha-space-2) var(--kozha-space-3);
+    }
+    .field-error[hidden] { display: none; }
+
     textarea, input[type="text"], select {
       width: 100%;
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 14px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 14px;
-      color: var(--ink);
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      background: var(--kozha-color-paper);
+      border: 1px solid var(--kozha-color-border-strong);
+      border-radius: var(--kozha-radius-sm);
+      padding: 10px 12px;
+      font-family: var(--kozha-font-sans);
+      font-size: var(--kozha-text-body-lg);
+      line-height: var(--kozha-leading-normal);
+      color: var(--kozha-color-ink);
+      transition: border-color var(--kozha-duration-fast) var(--kozha-ease-standard);
+    }
+    textarea::placeholder, input[type="text"]::placeholder {
+      color: var(--kozha-color-ink-3);
+      opacity: 1;
+    }
+    textarea:hover, input[type="text"]:hover, select:hover {
+      border-color: var(--kozha-color-ink-2);
     }
     textarea:focus, input[type="text"]:focus, select:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(201,106,46,0.1);
+      border-color: var(--kozha-color-accent);
+      outline: 2px solid var(--kozha-color-accent);
+      outline-offset: -2px;
+    }
+    input[readonly] {
+      background: var(--kozha-color-paper-2);
+      border-color: var(--kozha-color-border);
     }
     textarea { min-height: 80px; resize: vertical; }
     select { cursor: pointer; }
 
     input[type="file"] {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 13px;
-      color: var(--ink-3);
+      font-family: var(--kozha-font-sans);
+      font-size: var(--kozha-text-caption-lg);
+      color: var(--kozha-color-ink-2);
+      max-width: 100%;
+    }
+    /* The browser's own "Choose file" button, drawn as a secondary button. */
+    input[type="file"]::file-selector-button {
+      font-family: var(--kozha-font-sans);
+      font-size: var(--kozha-text-body);
+      font-weight: var(--kozha-weight-medium);
+      color: var(--kozha-color-ink);
+      background: var(--kozha-color-paper);
+      border: 1px solid var(--kozha-color-border-strong);
+      border-radius: var(--kozha-radius-sm);
+      min-height: 40px;
+      padding: var(--kozha-space-2) var(--kozha-space-4);
+      margin-right: var(--kozha-space-3);
+      cursor: pointer;
+      transition: background var(--kozha-duration-fast) var(--kozha-ease-standard),
+                  border-color var(--kozha-duration-fast) var(--kozha-ease-standard);
+    }
+    input[type="file"]:hover::file-selector-button {
+      background: var(--kozha-color-paper-2);
+      border-color: var(--kozha-color-ink);
     }
 
+    /* ---------------- buttons ---------------- */
     .btn {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 9px 18px;
-      border-radius: var(--radius-sm);
+      font-family: var(--kozha-font-sans);
+      font-size: var(--kozha-text-body);
+      font-weight: var(--kozha-weight-medium);
+      line-height: 1.2;
+      min-height: 40px;
+      padding: var(--kozha-space-2) var(--kozha-space-4);
+      border-radius: var(--kozha-radius-sm);
       cursor: pointer;
-      border: none;
-      transition: all 0.2s;
+      border: 1px solid transparent;
+      transition: background var(--kozha-duration-fast) var(--kozha-ease-standard),
+                  border-color var(--kozha-duration-fast) var(--kozha-ease-standard),
+                  color var(--kozha-duration-fast) var(--kozha-ease-standard);
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       white-space: nowrap;
     }
-    .btn:disabled { opacity: 0.45; cursor: default; }
+    .btn:disabled {
+      color: var(--kozha-color-ink-3);
+      background: var(--kozha-color-paper-3);
+      border-color: var(--kozha-color-paper-3);
+      cursor: not-allowed;
+    }
 
     .btn-primary {
-      background: var(--accent);
-      color: white;
+      background: var(--kozha-color-accent);
+      border-color: var(--kozha-color-accent);
+      color: var(--kozha-color-on-accent);
     }
     .btn-primary:not(:disabled):hover {
-      background: var(--accent-2);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(201,106,46,0.3);
+      background: var(--kozha-color-accent-hover);
+      border-color: var(--kozha-color-accent-hover);
     }
 
     .btn-secondary {
-      background: white;
-      color: var(--ink-2);
-      border: 1px solid var(--border);
+      background: var(--kozha-color-paper);
+      color: var(--kozha-color-ink);
+      border-color: var(--kozha-color-border-strong);
     }
     .btn-secondary:not(:disabled):hover {
-      background: var(--paper-2);
+      background: var(--kozha-color-paper-2);
+      border-color: var(--kozha-color-ink);
     }
 
     .btn-danger {
-      background: white;
-      color: #c0392b;
-      border: 1px solid rgba(192,57,43,0.2);
+      background: var(--kozha-color-paper);
+      color: var(--kozha-color-danger);
+      border-color: var(--kozha-color-danger);
     }
-    .btn-danger:hover { background: #fdf0ee; }
+    .btn-danger:not(:disabled):hover { background: var(--kozha-color-danger-light); }
 
     .btn-translate {
       width: 100%;
-      padding: 13px 20px;
-      font-size: 15px;
-      border-radius: var(--radius);
-      background: var(--accent);
-      color: white;
-      border: none;
-      font-family: 'DM Sans', sans-serif;
-      font-weight: 600;
+      min-height: 44px;
+      padding: 12px 20px;
+      font-family: var(--kozha-font-sans);
+      font-size: var(--kozha-text-button-lg);
+      font-weight: var(--kozha-weight-medium);
+      line-height: 1.2;
+      border-radius: var(--kozha-radius-sm);
+      background: var(--kozha-color-accent);
+      color: var(--kozha-color-on-accent);
+      border: 1px solid var(--kozha-color-accent);
       cursor: pointer;
-      transition: all 0.2s;
+      transition: background var(--kozha-duration-fast) var(--kozha-ease-standard),
+                  border-color var(--kozha-duration-fast) var(--kozha-ease-standard);
     }
     .btn-translate:not(:disabled):hover {
-      background: var(--accent-2);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(201,106,46,0.3);
+      background: var(--kozha-color-accent-hover);
+      border-color: var(--kozha-color-accent-hover);
     }
-    .btn-translate:disabled { opacity: 0.5; cursor: default; }
+    .btn-translate:disabled {
+      color: var(--kozha-color-ink-3);
+      background: var(--kozha-color-paper-3);
+      border-color: var(--kozha-color-paper-3);
+      cursor: not-allowed;
+    }
 
     .row {
       display: flex;
-      gap: 8px;
+      gap: var(--kozha-space-2);
       align-items: center;
       flex-wrap: wrap;
     }
     .grow { flex: 1 1 auto; min-width: 0; }
+    /* A field and its button share one line where there is room. */
+    .row > .grow { flex: 1 1 200px; width: auto; }
 
+    /* ---------------- status tag ---------------- */
+    /* A small rectangle with a word in it. The word carries the state;
+       the fill only repeats it. */
     .status-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 500;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--paper-2);
-      color: var(--ink-3);
+      font-family: var(--kozha-font-sans);
+      font-size: var(--kozha-text-caption);
+      font-weight: var(--kozha-weight-medium);
+      line-height: 1.3;
+      padding: 3px 8px;
+      border-radius: var(--kozha-radius-tag);
+      border: 1px solid var(--kozha-color-border);
+      background: var(--kozha-color-paper-2);
+      color: var(--kozha-color-ink-2);
     }
+    /* display above would otherwise override the hidden attribute
+       (the recording timer is hidden until a recording starts). */
+    .status-badge[hidden] { display: none; }
     .status-badge.ready {
-      background: var(--green-light);
-      color: var(--green);
+      background: var(--kozha-color-success-light);
+      border-color: transparent;
+      color: var(--kozha-color-success);
     }
     .status-badge.loading {
-      background: var(--accent-light);
-      color: var(--accent);
-    }
-    .status-badge::before {
-      content: '';
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: currentColor;
+      background: var(--kozha-color-accent-light);
+      border-color: transparent;
+      color: var(--kozha-color-accent);
     }
 
     .log-area {
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      background: var(--kozha-color-paper-2);
+      border: 1px solid var(--kozha-color-border);
+      border-radius: var(--kozha-radius-sm);
       padding: 10px 12px;
-      font-family: ui-monospace, 'Menlo', monospace;
-      font-size: 12px;
-      line-height: 1.6;
-      color: var(--ink-3);
+      font-family: var(--kozha-font-mono);
+      font-size: var(--kozha-text-caption);
+      line-height: var(--kozha-leading-relaxed);
+      color: var(--kozha-color-ink-2);
       min-height: 48px;
       max-height: 180px;
       overflow-y: auto;
       white-space: pre-wrap;
     }
 
+    /* ---------------- avatar column ---------------- */
+    /* Wrapper caps at a large size so the stage stays sensible on very
+       wide monitors. */
     .avatar-wrapper {
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
+      max-width: 920px;
+      margin-left: auto;
+      margin-right: auto;
+      width: 100%;
+      background: var(--kozha-color-paper);
+      border: 1px solid var(--kozha-color-border);
+      border-radius: var(--kozha-radius);
+      padding: var(--kozha-space-5);
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      gap: 12px;
+      gap: var(--kozha-space-3);
     }
 
-    /* Prompt-polish 10 §1/§2: the top strip reserves 2px of vertical space
-       so the indeterminate loading bar can fade in without shifting the
-       avatar area below. The 200ms threshold is enforced in JS; this
-       surface is always present. */
+    /* The top strip always reserves 2px so the loading bar can appear
+       without moving the avatar below it. The 200ms threshold is in JS. */
     .translator-progress {
       height: 2px;
-      background: var(--kozha-color-paper-2, var(--paper-2));
+      background: var(--kozha-color-paper-3);
       overflow: hidden;
-      border-radius: var(--kozha-radius-pill, 999px);
       opacity: 0;
-      transition: opacity 150ms ease;
+      transition: opacity var(--kozha-duration-fast) var(--kozha-ease-standard);
     }
     .translator-progress.visible { opacity: 1; }
     .translator-progress-bar {
       display: block;
       width: 40%;
       height: 100%;
-      background: var(--kozha-color-accent, var(--accent));
+      background: var(--kozha-color-accent);
       animation: translatorProgressSlide 1.4s ease-in-out infinite;
     }
     @keyframes translatorProgressSlide {
@@ -572,27 +576,26 @@
       100% { transform: translateX(300%); }
     }
 
-    /* Prompt-polish 10 §2/§4: avatar stage holds a fixed 16:9 space so
-       the layout does not shift when CWASA mounts. Backdrop is the
-       light-gray surface token (not white, not black). */
+    /* The avatar stage holds a fixed 16:9 box so the layout does not
+       shift when CWASA mounts. */
     .avatar-stage {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: var(--kozha-color-surface-avatar, #e9e6df);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      background: var(--kozha-color-surface-avatar);
+      border: 1px solid var(--kozha-color-border);
+      border-radius: var(--kozha-radius-lg);
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .avatar-stage:focus-visible {
-      outline: 2px solid var(--kozha-color-accent, var(--accent));
+      outline: 2px solid var(--kozha-color-focus);
       outline-offset: 2px;
     }
 
-    /* CWASA's canvas is positioned to fill the stage, centered. */
+    /* CWASA's canvas fills the stage, centred. */
     .CWASAAvatar.av0 {
       width: 100% !important;
       height: 100% !important;
@@ -602,13 +605,9 @@
       justify-content: center;
     }
     .CWASAAvatar.av0 canvas {
-      /* CWASA renders at the avSettings native resolution (we now
-         request 1024x768 below — large enough that the canvas fills
-         the translator stage at typical desktop widths without
-         upscaling artefacts; the stage itself flexes with the
-         viewport so the avatar grows on wider screens).
-         object-fit: contain keeps the avatar proportions when the
-         stage is wider/taller than 4:3. */
+      /* CWASA renders at the avSettings resolution (1024x768, set
+         below). object-fit: contain keeps the avatar's proportions when
+         the stage is wider or taller than 4:3. */
       width: 100% !important;
       height: 100% !important;
       object-fit: contain;
@@ -616,8 +615,7 @@
     .divCtrlPanel { display: none; }
     .menuAv { display: none; }
 
-    /* Neutral placeholder pose shown before first playback. Fades out as
-       soon as a SiGML plays. A simple outline figure glyph. */
+    /* Text shown in the stage before the avatar is ready. */
     .avatar-placeholder {
       position: absolute;
       inset: 0;
@@ -625,27 +623,21 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: var(--kozha-space-2);
       pointer-events: none;
-      color: var(--kozha-color-ink-3, var(--ink-3));
-      font-family: 'DM Sans', sans-serif;
-      font-size: 13px;
-      transition: opacity 200ms ease;
+      color: var(--kozha-color-ink-3);
+      font-family: var(--kozha-font-sans);
+      font-size: var(--kozha-text-caption-lg);
+      transition: opacity var(--kozha-duration-base) var(--kozha-ease-standard);
     }
     .avatar-placeholder[hidden] { display: none; }
-    .avatar-placeholder-icon {
-      font-size: 48px;
-      opacity: 0.35;
-      line-height: 1;
-    }
 
-    /* Prompt-polish 10 §6: caption strip sits directly under the avatar.
-       Fixed min-height prevents layout shift between empty and one/two
-       line captions. */
+    /* Caption strip under the avatar. The fixed min-height keeps the
+       layout still between empty, one-line and two-line captions. */
     .caption-strip {
-      background: var(--kozha-color-white, white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      background: var(--kozha-color-paper);
+      border: 1px solid var(--kozha-color-border);
+      border-radius: var(--kozha-radius);
       padding: 10px 14px;
       min-height: 54px;
       display: flex;
@@ -654,53 +646,47 @@
       gap: 2px;
     }
     .caption-gloss {
-      font-family: 'Instrument Serif', serif;
-      font-size: 20px;
-      color: var(--kozha-color-ink, var(--ink));
-      line-height: 1.2;
+      font-family: var(--kozha-font-sans);
+      font-size: var(--kozha-text-step-title);
+      font-weight: var(--kozha-weight-semibold);
+      letter-spacing: var(--kozha-tracking-gloss);
+      color: var(--kozha-color-ink);
+      line-height: 1.3;
       min-height: 24px;
     }
-    /* WCAG prompt-12 §4: caption text must pass AAA (7:1) on the white
-       caption strip. Ink-2 (#3d3630) on white is ~10.8:1. Prompt-polish-10
-       shipped 12px at ink-3 (5.9:1) which only passes AA, so promote to
-       ink-2 and bump to --kozha-text-body (13px) per the prompt-12 spec. */
+    /* Caption source line: ink-2 on paper is 10.4:1. */
     .caption-source {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 13px;
-      color: var(--kozha-color-ink-2, var(--ink-2));
+      font-family: var(--kozha-font-sans);
+      font-size: var(--kozha-text-caption-lg);
+      color: var(--kozha-color-ink-2);
       line-height: 1.3;
       min-height: 16px;
     }
-    /* Placeholder state uses an explicit color rather than opacity because
-       opacity blends with the backdrop and collapses contrast below AA.
-       #5e5c57 on white = 6.0:1 — passes AA even in the dim state. */
+    /* Placeholder state uses a colour, not opacity, so contrast stays
+       above AA (ink-3 on paper is 5.9:1). */
     .caption-gloss.placeholder,
     .caption-source.placeholder {
-      color: var(--kozha-color-ink-3, #5e5c57);
+      color: var(--kozha-color-ink-3);
     }
 
-    /* Prompt-polish 10 §5: playback controls — always visible, never
-       hidden behind a toggle. Speed is a segmented control. The
-       scrubber uses a native range input styled to match. The time
-       display uses a monospace font so digits don't jitter. */
-    /* Flex + wrap so the right cluster (speed + time) drops to a
-       second line when the translator's right column is too narrow
-       to hold everything in one row. The scrubber is the flexible
-       child that absorbs available width on the buttons row. */
+    /* ---------------- playback controls ---------------- */
+    /* Always visible. Flex with wrap so the speed group and the time
+       drop to a second line when the column is narrow; the scrubber
+       takes the free width on the first line. */
     .playback-controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: var(--kozha-space-3, 12px);
-      background: var(--kozha-color-white, white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: var(--kozha-space-2, 8px) var(--kozha-space-3, 12px);
+      gap: var(--kozha-space-3);
+      background: var(--kozha-color-paper);
+      border: 1px solid var(--kozha-color-border);
+      border-radius: var(--kozha-radius);
+      padding: var(--kozha-space-2) var(--kozha-space-3);
     }
     .playback-buttons {
       display: flex;
       align-items: center;
-      gap: var(--kozha-space-1, 4px);
+      gap: var(--kozha-space-1);
       flex: 0 0 auto;
     }
     .playback-btn {
@@ -709,41 +695,43 @@
       min-width: 44px;
       min-height: 44px;
       border: 1px solid transparent;
-      border-radius: var(--radius-sm);
+      border-radius: var(--kozha-radius-sm);
       background: transparent;
-      color: var(--kozha-color-ink-2, var(--ink-2));
-      font-size: 16px;
+      color: var(--kozha-color-ink-2);
       line-height: 1;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+      transition: background var(--kozha-duration-fast) var(--kozha-ease-standard),
+                  color var(--kozha-duration-fast) var(--kozha-ease-standard),
+                  border-color var(--kozha-duration-fast) var(--kozha-ease-standard);
     }
-    .playback-btn:hover {
-      background: var(--paper-2);
-      color: var(--kozha-color-ink, var(--ink));
+    .playback-btn svg { display: block; }
+    .playback-btn:not(:disabled):hover {
+      background: var(--kozha-color-paper-2);
+      color: var(--kozha-color-ink);
     }
     .playback-btn:focus-visible {
-      outline: 2px solid var(--kozha-color-accent, var(--accent));
+      outline: 2px solid var(--kozha-color-focus);
       outline-offset: 2px;
     }
     .playback-btn.is-active,
     .playback-btn[aria-pressed="true"] {
-      background: var(--kozha-color-accent-light, var(--accent-light));
-      color: var(--kozha-color-accent, var(--accent));
-      border-color: rgba(201, 106, 46, 0.2);
+      background: var(--kozha-color-accent-light);
+      color: var(--kozha-color-accent);
+      border-color: var(--kozha-color-border-accent);
     }
     .playback-btn:disabled {
-      opacity: 0.4;
-      cursor: default;
+      color: var(--kozha-color-ink-3);
+      opacity: 0.5;
+      cursor: not-allowed;
     }
     .playback-scrub-wrap {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: var(--kozha-space-1);
       min-width: 100px;
-      /* Greedy: take all remaining space on the buttons row. */
       flex: 1 1 100px;
     }
     .playback-scrub {
@@ -756,169 +744,163 @@
       appearance: none;
     }
     .playback-scrub::-webkit-slider-runnable-track {
-      height: 6px;
-      border-radius: 999px;
-      /* paper-2 was nearly invisible against the white control card —
-         a deeper paper-3 reads as a proper track on the surface. */
-      background: var(--kozha-color-paper-3, #e4ddd3);
+      height: 4px;
+      border-radius: var(--kozha-radius-tag);
+      background: var(--kozha-color-paper-3);
     }
     .playback-scrub::-moz-range-track {
-      height: 6px;
-      border-radius: 999px;
-      background: var(--kozha-color-paper-3, #e4ddd3);
+      height: 4px;
+      border-radius: var(--kozha-radius-tag);
+      background: var(--kozha-color-paper-3);
     }
     .playback-scrub::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
       width: 16px;
       height: 16px;
-      border-radius: 999px;
-      background: var(--kozha-color-accent, var(--accent));
-      border: 2px solid var(--kozha-color-white, white);
-      box-shadow: 0 1px 3px rgba(26, 22, 18, 0.25);
-      margin-top: -5px;
+      border-radius: var(--kozha-radius-circle);
+      background: var(--kozha-color-accent);
+      border: 2px solid var(--kozha-color-paper);
+      margin-top: -6px;
       cursor: pointer;
     }
     .playback-scrub::-moz-range-thumb {
       width: 16px;
       height: 16px;
-      border-radius: 999px;
-      background: var(--kozha-color-accent, var(--accent));
-      border: 2px solid var(--kozha-color-white, white);
-      box-shadow: 0 1px 3px rgba(26, 22, 18, 0.25);
+      border-radius: var(--kozha-radius-circle);
+      background: var(--kozha-color-accent);
+      border: 2px solid var(--kozha-color-paper);
       cursor: pointer;
     }
+    .playback-scrub:disabled::-webkit-slider-thumb { background: var(--kozha-color-border-strong); }
+    .playback-scrub:disabled::-moz-range-thumb { background: var(--kozha-color-border-strong); }
     .playback-scrub:focus-visible {
-      outline: 2px solid var(--kozha-color-accent, var(--accent));
+      outline: 2px solid var(--kozha-color-focus);
       outline-offset: 4px;
-      border-radius: 4px;
+      border-radius: var(--kozha-radius-sm);
     }
     .playback-time {
       display: flex;
       align-items: center;
-      gap: var(--kozha-space-1, 4px);
-      font-family: ui-monospace, 'Menlo', 'DM Sans', monospace;
+      gap: var(--kozha-space-1);
+      font-family: var(--kozha-font-sans);
       font-variant-numeric: tabular-nums;
-      font-size: 13px;
-      color: var(--kozha-color-ink-2, var(--ink-2));
+      font-size: var(--kozha-text-caption-lg);
+      color: var(--kozha-color-ink-2);
       min-width: 76px;
       justify-content: flex-end;
     }
     .playback-time [aria-hidden="true"] {
-      color: var(--kozha-color-ink-3, var(--ink-3));
+      color: var(--kozha-color-ink-3);
       padding: 0 2px;
     }
+    /* Speed: a segmented control. The chosen speed gets a white fill and
+       an accent border, so it does not rest on colour alone. */
     .playback-speed {
       display: inline-flex;
       align-items: center;
-      gap: 0;
-      background: var(--kozha-color-paper-2, var(--paper-2));
-      border-radius: var(--radius-sm);
-      padding: 3px;
+      gap: 2px;
+      background: var(--kozha-color-paper-2);
+      border: 1px solid var(--kozha-color-border);
+      border-radius: var(--kozha-radius-sm);
+      padding: 2px;
     }
     .playback-speed-btn {
       min-width: 40px;
       height: 30px;
-      padding: 0 8px;
+      padding: 0 var(--kozha-space-2);
       background: transparent;
-      border: none;
-      border-radius: 8px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--kozha-color-ink-3, var(--ink-3));
+      border: 1px solid transparent;
+      border-radius: var(--kozha-radius-tag);
+      font-family: var(--kozha-font-sans);
+      font-size: var(--kozha-text-caption-lg);
+      font-weight: var(--kozha-weight-medium);
+      font-variant-numeric: tabular-nums;
+      color: var(--kozha-color-ink-2);
       cursor: pointer;
-      transition: background 150ms ease, color 150ms ease;
+      transition: background var(--kozha-duration-fast) var(--kozha-ease-standard),
+                  color var(--kozha-duration-fast) var(--kozha-ease-standard),
+                  border-color var(--kozha-duration-fast) var(--kozha-ease-standard);
     }
+    .playback-speed-btn:hover { color: var(--kozha-color-ink); }
     .playback-speed-btn.is-active {
-      background: var(--kozha-color-white, white);
-      color: var(--kozha-color-accent, var(--accent));
-      box-shadow: 0 1px 4px rgba(26,22,18,0.08);
+      background: var(--kozha-color-paper);
+      border-color: var(--kozha-color-accent);
+      color: var(--kozha-color-accent);
+      font-weight: var(--kozha-weight-semibold);
     }
     .playback-speed-btn:focus-visible {
-      outline: 2px solid var(--kozha-color-accent, var(--accent));
+      outline: 2px solid var(--kozha-color-focus);
       outline-offset: 1px;
     }
     .playback-right {
       display: flex;
       align-items: center;
-      gap: var(--kozha-space-3, 12px);
+      gap: var(--kozha-space-3);
       flex: 1 1 auto;
       justify-content: space-between;
-      /* When the controls wrap, the right cluster needs to span the
-         full row so the speed group sits at the left and the time
-         readout at the right of its own line. */
+      /* When the controls wrap, the right cluster spans its own line:
+         speed at the left, time at the right. */
       min-width: 0;
     }
 
-    /* Prompt-polish 10 §7: inline error recovery panel replaces the
-       status-badge-only error surface. Sits in the output area, keeps
-       the user's input intact, offers a retry. */
+    /* Inline error panel. Sits in the input card, keeps the user's text,
+       offers a retry. */
     .translator-error {
-      background: var(--kozha-color-danger-light, #fdf0ee);
-      border: 1px solid rgba(192, 57, 43, 0.3);
-      border-radius: var(--radius-sm);
+      margin-top: var(--kozha-space-4);
+      background: var(--kozha-color-danger-light);
+      border: 1px solid var(--kozha-color-danger);
+      border-radius: var(--kozha-radius-sm);
       padding: 12px 16px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--kozha-space-2);
     }
     .translator-error[hidden] { display: none; }
     .translator-error-title {
-      font-family: 'DM Sans', sans-serif;
-      font-weight: 600;
-      font-size: 14px;
-      color: var(--kozha-color-danger, #c0392b);
+      font-family: var(--kozha-font-sans);
+      font-weight: var(--kozha-weight-semibold);
+      font-size: var(--kozha-text-body);
+      color: var(--kozha-color-danger);
       line-height: 1.3;
     }
     .translator-error-body {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 13px;
-      color: var(--kozha-color-ink-2, var(--ink-2));
-      line-height: 1.5;
+      font-family: var(--kozha-font-sans);
+      font-size: var(--kozha-text-caption-lg);
+      color: var(--kozha-color-ink-2);
+      line-height: var(--kozha-leading-normal);
     }
     .translator-error-actions {
       display: flex;
-      gap: 8px;
+      gap: var(--kozha-space-2);
       flex-wrap: wrap;
     }
 
-    /* Prompt-polish 10 §8/§9: textarea auto-grow cap + character counter
-       that only appears once we're near the limit. */
+    /* Textarea auto-grow cap, and a character counter that only appears
+       near the limit. */
     #textIn {
       min-height: 80px;
-      max-height: 168px; /* ~6 lines at 24px line-height + padding */
+      max-height: 168px; /* about 6 lines; must match the cap in JS */
       overflow-y: auto;
       resize: none;
     }
     .char-count {
       text-align: right;
-      font-family: ui-monospace, 'Menlo', monospace;
+      font-family: var(--kozha-font-sans);
       font-variant-numeric: tabular-nums;
-      font-size: 11px;
-      color: var(--kozha-color-ink-3, var(--ink-3));
-      margin-top: 4px;
+      font-size: var(--kozha-text-caption);
+      color: var(--kozha-color-ink-3);
+      margin-top: var(--kozha-space-1);
       min-height: 14px;
       opacity: 0;
-      transition: opacity 150ms ease;
+      transition: opacity var(--kozha-duration-fast) var(--kozha-ease-standard);
     }
     .char-count.visible { opacity: 1; }
-    .char-count.warn { color: var(--kozha-color-accent, var(--accent)); font-weight: 600; }
-    .char-count.over { color: var(--kozha-color-danger, #c0392b); font-weight: 600; }
+    .char-count.warn { color: var(--kozha-color-warning); font-weight: var(--kozha-weight-semibold); }
+    .char-count.over { color: var(--kozha-color-danger); font-weight: var(--kozha-weight-semibold); }
 
-    /* Prompt-polish 10 §2: lock the coverage counter + token list to
-       predictable heights. Coverage-counter already had min-height 18px;
-       token list gets a two-row floor so wrapping doesn't push controls. */
-    .token-list {
-      min-height: 56px;
-      align-content: flex-start;
-    }
-    .coverage-counter {
-      min-height: 18px;
-    }
-
-    /* Prompt-polish 10 §13: honor prefers-reduced-motion everywhere we
-       added new motion. */
+    /* Honour prefers-reduced-motion for the motion this page adds.
+       (components.css also shortens every duration site-wide.) */
     @media (prefers-reduced-motion: reduce) {
       .translator-progress { transition: none; }
       .translator-progress-bar { animation: none; width: 100%; }
@@ -936,84 +918,29 @@
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      gap: 12px;
+      gap: var(--kozha-space-3);
       flex-wrap: wrap;
     }
 
     .avatar-switcher {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--kozha-space-2);
     }
     .avatar-switcher label {
-      font-size: 13px;
-      color: var(--ink-3);
-      font-weight: 500;
+      font-size: var(--kozha-text-caption-lg);
+      color: var(--kozha-color-ink-2);
+      font-weight: var(--kozha-weight-medium);
     }
     .avatar-switcher select {
-      font-size: 13px;
-      padding: 4px 10px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: white;
-      color: var(--ink);
-      cursor: pointer;
-    }
-
-    .input-tabs {
-      display: flex;
-      gap: 4px;
-      background: var(--paper-2);
-      padding: 4px;
-      border-radius: var(--radius-sm);
-      margin-bottom: 16px;
-    }
-    .input-tab {
-      flex: 1;
-      padding: 8px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink-3);
-      background: none;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.15s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    .input-tab.active {
-      background: white;
-      color: var(--accent);
-      box-shadow: 0 1px 4px rgba(26,22,18,0.08);
-    }
-
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-
-    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-    .chip {
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--ink-2);
-    }
-
-    .hint {
-      font-size: 12px;
-      color: var(--ink-3);
-      line-height: 1.5;
-      margin-top: 6px;
+      width: auto;
+      min-height: 40px;
+      font-size: var(--kozha-text-body);
+      padding: 6px 10px;
     }
 
     .content-panel { display: none; }
-    .content-panel.active { display: flex; flex-direction: column; gap: 16px; }
+    .content-panel.active { display: flex; flex-direction: column; gap: var(--kozha-space-4); }
 
     .advanced-grid {
       display: grid;
@@ -1023,104 +950,284 @@
 
     .check-label {
       display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink-2);
+      align-items: flex-start;
+      gap: var(--kozha-space-2);
+      font-size: var(--kozha-text-body);
+      font-weight: var(--kozha-weight-medium);
+      line-height: var(--kozha-leading-normal);
+      color: var(--kozha-color-ink-2);
       cursor: pointer;
     }
     .check-label input[type="checkbox"] {
       width: auto;
-      accent-color: var(--accent);
+      margin-top: 3px;
+      accent-color: var(--kozha-color-accent);
     }
 
-    .char-count {
-      text-align: right;
-      font-size: 12px;
-      color: var(--ink-3);
-      margin-top: 4px;
-    }
-    .char-count.over { color: #c0392b; font-weight: 600; }
-
+    /* ---------------- sign chips ---------------- */
+    /* Fixed floor so wrapping chips do not push the controls around. */
     .token-list {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
-      min-height: 28px;
+      min-height: 56px;
+      align-content: flex-start;
     }
     .token-chip {
-      background: var(--paper-2);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--ink-2);
-      transition: all 0.2s;
+      position: relative;
+      background: var(--kozha-color-paper-2);
+      border: 1px solid var(--kozha-color-border);
+      border-radius: var(--kozha-radius-tag);
+      padding: 4px 10px;
+      font-family: var(--kozha-font-sans);
+      font-size: var(--kozha-text-caption-lg);
+      font-weight: var(--kozha-weight-medium);
+      line-height: 1.3;
+      color: var(--kozha-color-ink);
+      cursor: pointer;
+      transition: background var(--kozha-duration-fast) var(--kozha-ease-standard),
+                  border-color var(--kozha-duration-fast) var(--kozha-ease-standard),
+                  color var(--kozha-duration-fast) var(--kozha-ease-standard);
     }
+    .token-chip:hover { border-color: var(--kozha-color-accent); }
+    .token-chip:focus-visible {
+      outline: 2px solid var(--kozha-color-focus);
+      outline-offset: 2px;
+    }
+    /* The sign that is playing now: yellow fill, ink text and an ink
+       border. This is the one place the page uses yellow. */
     .token-chip.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: white;
+      background: var(--kozha-color-highlight);
+      border-color: var(--kozha-color-ink);
+      color: var(--kozha-color-ink);
     }
+    /* Signs already played in this run. */
     .token-chip.done {
-      background: var(--green-light);
-      border-color: var(--green);
-      color: var(--green);
+      background: var(--kozha-color-paper);
+      border-color: var(--kozha-color-border);
+      color: var(--kozha-color-ink-3);
+    }
+
+    /* Source of each sign, as a small second line inside the chip. The
+       full provenance is also in the chip's title and aria-label. */
+    .token-chip-origin {
+      display: block;
+      font-size: var(--kozha-text-caption);
+      font-weight: var(--kozha-weight-regular);
+      line-height: 1.2;
+      color: var(--kozha-color-ink-3);
+      margin-top: 2px;
+    }
+    .token-chip.active .token-chip-origin { color: var(--kozha-color-ink-2); }
+    .token-chip.done .token-chip-origin { color: inherit; }
+
+    /* Fingerspelled and omitted words carry a dashed border, so they
+       differ from signed words by shape and not only by colour. */
+    .token-chip.fingerspelled {
+      background: var(--kozha-color-paper);
+      border-style: dashed;
+      border-color: var(--kozha-color-border-strong);
+      color: var(--kozha-color-ink-2);
+    }
+    .token-chip.fingerspelled .token-chip-gloss {
+      text-decoration: underline dotted currentColor;
+      text-underline-offset: 3px;
+    }
+    .token-chip.fingerspelled.active {
+      background: var(--kozha-color-highlight);
+      border-color: var(--kozha-color-ink);
+      color: var(--kozha-color-ink);
+    }
+    .token-chip.omitted {
+      background: transparent;
+      border-style: dashed;
+      border-color: var(--kozha-color-ink-3);
+      color: var(--kozha-color-ink-3);
+      text-decoration: line-through;
+    }
+    /* Small dot on a signed chip whose sign is not yet reviewed. The
+       chip's aria-label and the detail panel say the same in words. */
+    .token-chip.is-unreviewed::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 5px;
+      height: 5px;
+      border-radius: var(--kozha-radius-circle);
+      background: var(--kozha-color-ink-3);
+    }
+
+    .coverage-counter {
+      font-size: var(--kozha-text-caption);
+      color: var(--kozha-color-ink-3);
+      line-height: 1.4;
+      min-height: 18px;
+      margin-top: 6px;
+    }
+    .coverage-counter .warn {
+      color: var(--kozha-color-warning);
+      font-weight: var(--kozha-weight-medium);
     }
 
     .playback-progress {
       width: 100%;
       height: 4px;
-      background: var(--paper-2);
-      border-radius: 2px;
+      background: var(--kozha-color-paper-3);
+      border-radius: var(--kozha-radius-tag);
       overflow: hidden;
     }
     .playback-progress-bar {
       height: 100%;
-      background: var(--accent);
-      border-radius: 2px;
+      background: var(--kozha-color-accent);
       width: 0%;
-      transition: width 0.3s;
+      transition: width var(--kozha-duration-progress) var(--kozha-ease-standard);
     }
 
-    .hamburger {
-      display: none;
-      background: none;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 8px 10px;
-      font-size: 18px;
-      cursor: pointer;
-      color: var(--ink-2);
+    /* ---------------- sign detail panel ---------------- */
+    .review-detail-panel {
+      position: relative;
+      margin-top: 10px;
+      padding: 12px 52px 12px 16px;
+      background: var(--kozha-color-paper);
+      border: 1px solid var(--kozha-color-border);
+      border-radius: var(--kozha-radius);
+      font-family: var(--kozha-font-sans);
+      font-size: var(--kozha-text-body-sm);
+      color: var(--kozha-color-ink);
+      line-height: var(--kozha-leading-normal);
+    }
+    .review-detail-panel p { margin: 6px 0; }
+    .review-detail-label {
+      display: inline-block;
+      min-width: 60px;
+      color: var(--kozha-color-ink-3);
+      font-size: var(--kozha-text-caption);
+      font-weight: var(--kozha-weight-medium);
+      margin-right: var(--kozha-space-2);
+    }
+    #reviewDetailGloss {
+      font-weight: var(--kozha-weight-semibold);
+      letter-spacing: var(--kozha-tracking-gloss);
+    }
+    .review-detail-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .review-detail-reviewer-count {
+      color: var(--kozha-color-ink-3);
+      font-size: var(--kozha-text-caption);
+    }
+    .review-detail-close {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--kozha-space-3);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--kozha-radius-sm);
+      font-family: var(--kozha-font-sans);
+      font-size: var(--kozha-text-body);
+      font-weight: var(--kozha-weight-medium);
       line-height: 1;
+      color: var(--kozha-color-ink-2);
+      cursor: pointer;
+      transition: background var(--kozha-duration-fast) var(--kozha-ease-standard),
+                  color var(--kozha-duration-fast) var(--kozha-ease-standard);
+    }
+    .review-detail-close:hover {
+      background: var(--kozha-color-paper-2);
+      color: var(--kozha-color-ink);
     }
 
-    /* Panels toggle inside the app shell — reveals the mobile sidebar.
-       Hidden on desktop; rendered as a full-width strip on mobile. */
+    /* ---------------- mobile panel toggle ---------------- */
+    /* Shows the panel list on narrow screens. Hidden on desktop. */
     .sidebar-toggle {
       display: none;
       align-items: center;
-      gap: 10px;
-      background: var(--kozha-color-white);
-      border: 1px solid var(--kozha-color-border);
+      gap: var(--kozha-space-2);
+      background: var(--kozha-color-paper);
+      border: 1px solid var(--kozha-color-border-strong);
       border-radius: var(--kozha-radius-sm);
       padding: 10px 14px;
       font-family: var(--kozha-font-sans);
       font-size: var(--kozha-text-body);
       font-weight: var(--kozha-weight-medium);
-      color: var(--kozha-color-ink-2);
+      color: var(--kozha-color-ink);
       cursor: pointer;
       min-height: 44px;
+      transition: background var(--kozha-duration-fast) var(--kozha-ease-standard);
     }
     .sidebar-toggle:hover { background: var(--kozha-color-paper-2); }
     .sidebar-toggle:focus-visible {
-      outline: 2px solid var(--kozha-color-accent);
+      outline: 2px solid var(--kozha-color-focus);
       outline-offset: 2px;
     }
-    .sidebar-toggle-icon { font-size: 18px; line-height: 1; }
 
+    .lang-sr-only {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    /* ---------------- language strip ---------------- */
+    /* Two selects side by side. Subgrid lines up the label, select and
+       note rows across both columns. No fixed height, so the strip is
+       only as tall as its content. */
+    .lang-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto auto;
+      column-gap: var(--kozha-space-4);
+      row-gap: 6px;
+      padding: var(--kozha-space-3) var(--kozha-space-4);
+      background: var(--kozha-color-paper-2);
+      border: 1px solid var(--kozha-color-border);
+      border-radius: var(--kozha-radius);
+      margin-bottom: var(--kozha-space-4);
+      align-items: start;
+    }
+    .lang-slot {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: 1 / span 3;
+      gap: 6px;
+      min-width: 0;
+    }
+    .lang-slot-label {
+      font-size: var(--kozha-text-caption);
+      font-weight: var(--kozha-weight-medium);
+      color: var(--kozha-color-ink-2);
+      margin: 0;
+    }
+    .lang-slot select {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: var(--kozha-text-body);
+      line-height: 1.3;
+    }
+    .lang-slot-note {
+      font-size: var(--kozha-text-caption);
+      color: var(--kozha-color-ink-3);
+      line-height: 1.4;
+      margin: 0;
+      min-height: 1.4em;
+    }
+    /* Low or no coverage: a warning, and the note says so in words. */
+    .lang-slot-note.limited {
+      color: var(--kozha-color-warning);
+      font-weight: var(--kozha-weight-medium);
+    }
+
+    /* ---------------- breakpoints ---------------- */
     @media (min-width: 1100px) {
       .app-shell {
         flex-direction: row;
@@ -1130,16 +1237,16 @@
     @media (max-width: 1099px) {
       .app-shell {
         flex-direction: column;
-        padding: calc(var(--kozha-layout-nav-h, 64px) + 16px) 16px 16px;
+        padding: calc(var(--kozha-layout-nav-h) + var(--kozha-space-4)) var(--kozha-space-4) var(--kozha-space-4);
       }
       .sidebar {
         width: 100%;
         flex-direction: row;
         flex-wrap: wrap;
-        gap: 4px;
+        gap: var(--kozha-space-1);
         overflow: hidden;
         max-height: 0;
-        transition: max-height 0.3s ease;
+        transition: max-height var(--kozha-duration-slow) var(--kozha-ease-standard);
       }
       .sidebar.open { max-height: 500px; }
       .sidebar-section-label { display: none; }
@@ -1151,147 +1258,26 @@
         flex-basis: auto;
       }
       .avatar-wrapper { max-width: none; }
-      /* On mobile, the render panel stacks under the input. Avatar stage
-         keeps its 16:9 aspect; the rule above handles sizing via
-         aspect-ratio, so we don't stretch height here. */
+      /* On narrow screens the avatar column stacks under the input. The
+         stage keeps its 16:9 box through aspect-ratio. */
       .advanced-grid { grid-template-columns: 1fr; }
       .sidebar-toggle { display: inline-flex; align-self: flex-start; }
       .btn, .btn-secondary, .btn-primary, .btn-translate, .sidebar-item,
       .avatar-switcher select, #stopBtn,
-      .playback-btn, .playback-speed-btn {
+      .playback-btn, .playback-speed-btn, .token-chip,
+      .lang-slot select {
         min-height: 44px;
       }
+      input[type="file"]::file-selector-button { min-height: 44px; }
       .playback-speed-btn { min-width: 44px; }
-      .avatar-controls { flex-wrap: wrap; gap: 8px; }
+      .avatar-controls { flex-wrap: wrap; gap: var(--kozha-space-2); }
       .playback-controls {
         grid-template-columns: 1fr;
-        gap: 8px;
+        gap: var(--kozha-space-2);
       }
       .playback-time { justify-content: center; }
     }
 
-    @media (max-width: 600px) {
-      .render-panel .avatar-stage { overflow: hidden; }
-      .row { flex-direction: column; align-items: stretch; }
-      .row .grow { width: 100%; }
-      /* Prompt-polish 10 §11: narrow viewport stacks selectors → input →
-         avatar → captions → coverage. The DOM order already matches; we
-         only need to ensure all targets stay ≥ 44px. */
-      .caption-strip { min-height: 56px; }
-    }
-    .skip-link {
-      position: absolute;
-      top: -100%;
-      left: 16px;
-      background: var(--accent);
-      color: white;
-      padding: 8px 16px;
-      border-radius: var(--radius-sm);
-      font-size: 14px;
-      font-weight: 600;
-      z-index: 200;
-      text-decoration: none;
-    }
-    .skip-link:focus {
-      top: 8px;
-    }
-
-    .app-footer {
-      max-width: 1280px;
-      margin: 0 auto;
-      width: 100%;
-      padding: 16px 32px 24px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--ink-3);
-      display: flex;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-    .app-footer a {
-      color: var(--ink-2);
-      text-decoration: none;
-    }
-    .app-footer a:hover,
-    .app-footer a:focus-visible {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    @media (max-width: 1099px) {
-      .app-footer { padding: 12px 16px 20px; }
-    }
-
-    /* ------------------------------------------------------------------
-     * Language strip.
-     *
-     * Two interactive slots ("You write in", "You want this signed in")
-     * lay out side-by-side using subgrid so their label / select / note
-     * rows align across the strip. The route slot then spans the full
-     * width below as a compact status banner. No fixed strip height,
-     * so the strip shrinks to the actual content rather than holding a
-     * 110px floor of dead space.
-     *
-     * Colors pull from --kozha-color-accent (#b3441b, WCAG-AA safe on
-     * paper) rather than the app-local --accent (#c96a2e, which fails
-     * AA at body sizes). Tokens load from /styles/tokens.css.
-     * ------------------------------------------------------------------ */
-    .lang-strip {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: auto auto auto;
-      column-gap: var(--kozha-space-4, 16px);
-      row-gap: 6px;
-      padding: var(--kozha-space-3, 12px) var(--kozha-space-4, 16px);
-      background: var(--kozha-color-paper-2, #ede8e0);
-      border: 1px solid var(--kozha-color-border, rgba(26,22,18,0.12));
-      border-radius: var(--kozha-radius-sm, 10px);
-      margin-bottom: 16px;
-      align-items: start;
-    }
-    /* The two select slots share the parent's row tracks via subgrid so
-       label / select / note line up horizontally across both columns. */
-    .lang-slot {
-      display: grid;
-      grid-template-rows: subgrid;
-      grid-row: 1 / span 3;
-      gap: 6px;
-      min-width: 0;
-    }
-    .lang-slot-label {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--kozha-color-ink-3, #5e5c57);
-      margin: 0;
-    }
-    .lang-slot select {
-      width: 100%;
-      padding: 8px 10px;
-      font-size: 14px;
-      background: var(--kozha-color-white, #fff);
-      border: 1px solid var(--kozha-color-border, rgba(26,22,18,0.16));
-      border-radius: var(--kozha-radius-sm, 8px);
-      color: var(--kozha-color-ink, #1a1612);
-      line-height: 1.3;
-    }
-    .lang-slot select:focus-visible {
-      outline: 2px solid var(--kozha-color-accent, #b3441b);
-      outline-offset: 1px;
-      border-color: var(--kozha-color-accent, #b3441b);
-    }
-    .lang-slot-note {
-      font-size: 12px;
-      color: var(--kozha-color-ink-3, #5e5c57);
-      line-height: 1.4;
-      margin: 0;
-      min-height: 1.4em;
-    }
-    .lang-slot-note.limited {
-      color: var(--kozha-color-accent, #b3441b);
-      font-weight: 500;
-    }
     @media (max-width: 700px) {
       .lang-strip {
         grid-template-columns: 1fr;
@@ -1305,124 +1291,17 @@
       }
     }
 
-    /* Per-sign origin overlay — the chip itself holds the provenance via
-       title attribute; visually the base of each chip carries a subtle
-       corpus tag below the gloss for sighted users. */
-    .token-chip { position: relative; }
-    .token-chip-origin {
-      display: block;
-      font-size: 9px;
-      font-weight: 400;
-      line-height: 1;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--kozha-color-ink-3, #5e5c57);
-      margin-top: 2px;
-      opacity: 0.85;
-    }
-    .token-chip.active .token-chip-origin,
-    .token-chip.done .token-chip-origin { color: inherit; opacity: 0.7; }
-
-    .token-chip.fingerspelled {
-      background: var(--kozha-color-paper, #f5f1eb);
-      border-style: dashed;
-      border-color: var(--kozha-color-accent, #b3441b);
-      color: var(--kozha-color-ink-2, #3d3630);
-    }
-    .token-chip.fingerspelled .token-chip-gloss {
-      text-decoration: underline dotted var(--kozha-color-accent, #b3441b);
-      text-underline-offset: 3px;
-    }
-    .token-chip.omitted {
-      background: transparent;
-      border-style: dashed;
-      border-color: var(--kozha-color-ink-3, #5e5c57);
-      color: var(--kozha-color-ink-3, #5e5c57);
-      text-decoration: line-through;
-    }
-
-    .coverage-counter {
-      font-size: 12px;
-      color: var(--kozha-color-ink-3, #5e5c57);
-      line-height: 1.4;
-      min-height: 18px;
-      margin-top: 6px;
-    }
-    .coverage-counter .warn { color: var(--kozha-color-accent, #b3441b); font-weight: 500; }
-
-    /* Prompt-polish 6: chips cycle through signed tokens with tab; Enter
-       / Space opens the review detail panel below. The focus ring uses
-       the kozha accent so it matches the rest of the translator. */
-    .token-chip {
-      cursor: pointer;
-    }
-    .token-chip:focus-visible {
-      outline: 2px solid var(--kozha-color-accent, #b3441b);
-      outline-offset: 2px;
-    }
-    .token-chip.is-unreviewed::after {
-      content: '';
-      position: absolute;
-      top: 4px;
-      right: 4px;
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: var(--kozha-color-ink-3, #5e5c57);
-      opacity: 0.7;
-    }
-
-    .review-detail-panel {
-      position: relative;
-      margin-top: 10px;
-      padding: 12px 16px;
-      background: var(--kozha-color-white, #ffffff);
-      border: 1px solid var(--kozha-color-border, rgba(26,22,18,0.12));
-      border-radius: var(--kozha-radius-sm, 10px);
-      font-family: var(--kozha-font-sans, 'DM Sans', sans-serif);
-      font-size: var(--kozha-text-body-sm, 13px);
-      color: var(--kozha-color-ink, #1a1612);
-      line-height: 1.5;
-    }
-    .review-detail-panel p { margin: 6px 0; }
-    .review-detail-label {
-      display: inline-block;
-      min-width: 60px;
-      color: var(--kozha-color-ink-3, #5e5c57);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      font-size: var(--kozha-text-caption, 11px);
-      font-weight: 600;
-      margin-right: 8px;
-    }
-    .review-detail-badge-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .review-detail-reviewer-count {
-      color: var(--kozha-color-ink-3, #5e5c57);
-      font-size: var(--kozha-text-caption, 11px);
-    }
-    .review-detail-close {
-      position: absolute;
-      top: 6px;
-      right: 10px;
-      background: transparent;
-      border: 0;
-      font-size: 18px;
-      line-height: 1;
-      color: var(--kozha-color-ink-3, #5e5c57);
-      cursor: pointer;
-    }
-    .review-detail-close:hover { color: var(--kozha-color-accent, #b3441b); }
-
-    .lang-sr-only {
-      position: absolute !important;
-      width: 1px; height: 1px;
-      padding: 0; margin: -1px; overflow: hidden;
-      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    @media (max-width: 600px) {
+      .render-panel .avatar-stage { overflow: hidden; }
+      .row { flex-direction: column; align-items: stretch; }
+      .row .grow { width: 100%; flex: 0 0 auto; }
+      .row > .status-badge { align-self: flex-start; }
+      /* Narrow screens stack selectors, input, avatar, captions and
+         coverage. The DOM order already matches; every target stays at
+         least 44px high. */
+      .caption-strip { min-height: 56px; }
+      .card { padding: var(--kozha-space-4); }
+      .avatar-wrapper { padding: var(--kozha-space-3); }
     }
   </style>
 </head>
@@ -1431,21 +1310,20 @@
   <a href="#main-content" class="skip-link kz-skip-link">Skip to main content</a>
 
   <header class="kz-header" aria-label="Main navigation">
-    <a href="/" class="kz-header__logo">Koz<span>ha</span></a>
-    <ul class="kz-header__nav">
-      <li><a href="/app.html" class="kz-header__link is-active" aria-current="page">Translate</a></li>
-      <li><a href="/contribute.html" class="kz-header__link">Contribute</a></li>
-      <li><a href="/progress" class="kz-header__link">Progress</a></li>
-      <li><a href="/credits" class="kz-header__link">About</a></li>
+    <a href="/" class="kz-header__logo">Kozha</a>
+    <ul class="kz-header__nav" id="kzPrimaryNav">
+      <li><a href="/app.html" class="kz-header__link is-active" aria-current="page" data-i18n="common.nav_translate">Translate</a></li>
+      <li><a href="/contribute.html" class="kz-header__link" data-i18n="common.nav_contribute">Contribute</a></li>
+      <li><a href="/progress" class="kz-header__link" data-i18n="common.nav_progress">Progress</a></li>
+      <li><a href="/credits" class="kz-header__link" data-i18n="common.nav_about">About</a></li>
     </ul>
-    <button class="kz-header__hamburger" type="button" aria-label="Menu" aria-expanded="false">
+    <button class="kz-header__hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="kzPrimaryNav">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
     </button>
   </header>
 
   <div class="app-shell">
-    <button class="sidebar-toggle" id="hamburgerBtn" type="button" aria-label="Toggle panels" aria-controls="appSidebar">
-      <span class="sidebar-toggle-icon" aria-hidden="true">☰</span>
+    <button class="sidebar-toggle" id="hamburgerBtn" type="button" aria-label="Show or hide panels" aria-controls="appSidebar">
       <span class="sidebar-toggle-label">Panels</span>
     </button>
 
@@ -1453,30 +1331,25 @@
       <div class="sidebar-section-label">Input</div>
 
       <button class="sidebar-item active" data-panel="translate" onclick="switchPanel('translate', this)">
-        <div class="sidebar-icon">🤟</div>
-        Translate
+        Text
       </button>
 
       <button class="sidebar-item" data-panel="microphone" onclick="switchPanel('microphone', this)">
-        <div class="sidebar-icon">🎙️</div>
         Microphone
       </button>
 
       <button class="sidebar-item" data-panel="video" onclick="switchPanel('video', this)">
-        <div class="sidebar-icon">🎬</div>
-        Audio / Video
+        Audio or video file
       </button>
 
       <hr class="sidebar-divider" />
       <div class="sidebar-section-label">Configuration</div>
 
       <button class="sidebar-item" data-panel="database" onclick="switchPanel('database', this)">
-        <div class="sidebar-icon">🗄️</div>
         Database
       </button>
 
       <button class="sidebar-item" data-panel="advanced" onclick="switchPanel('advanced', this)">
-        <div class="sidebar-icon">⚙️</div>
         Advanced
       </button>
 
@@ -1484,8 +1357,7 @@
       <div class="sidebar-section-label">Debug</div>
 
       <button class="sidebar-item" data-panel="planner" onclick="switchPanel('planner', this)">
-        <div class="sidebar-icon">📋</div>
-        Planner Log
+        Planner log
       </button>
     </aside>
 
@@ -1508,11 +1380,11 @@
 
       <div class="content-panel active" id="panel-translate">
         <div class="card">
-          <div class="card-title"><span class="card-title-icon">✏️</span> Text Input</div>
+          <div class="card-title">Text input</div>
 
           <div class="lang-strip" role="group" aria-label="Translation language settings">
             <div class="lang-slot">
-              <label class="lang-slot-label" for="langHint">You write in</label>
+              <label class="lang-slot-label" for="langHint">Input language</label>
               <select id="langHint">
                 <optgroup label="Native NLP (spaCy)">
                   <option value="en">English</option>
@@ -1565,18 +1437,18 @@
             </div>
 
             <div class="lang-slot">
-              <label class="lang-slot-label" for="signLangSelect">You want this signed in</label>
+              <label class="lang-slot-label" for="signLangSelect">Sign language</label>
               <select id="signLangSelect" aria-describedby="signLangNote"></select>
               <div id="signLangNote" class="lang-slot-note" aria-live="polite"></div>
             </div>
           </div>
 
           <label class="field-label" for="textIn">Enter your phrase</label>
-          <textarea id="textIn" placeholder="Try something like: Hello, how are you?" rows="3" maxlength="10000" aria-describedby="charCount"></textarea>
+          <textarea id="textIn" placeholder="For example: Hello, how are you?" rows="3" maxlength="10000" aria-describedby="charCount"></textarea>
           <div class="char-count" id="charCount" aria-live="polite"></div>
 
           <button id="translateBtn" class="btn-translate" style="margin-top: 16px;" aria-label="Translate to sign language">
-            🤟 Translate to Sign
+            Translate
           </button>
 
           <!-- Prompt-polish 10 §7: inline error recovery block. Sits in the
@@ -1586,7 +1458,7 @@
             <div class="translator-error-title" id="translatorErrorTitle">Translation failed.</div>
             <div class="translator-error-body" id="translatorErrorBody">Try again, or switch to a supported language pair.</div>
             <div class="translator-error-actions">
-              <button type="button" id="translatorErrorRetry" class="kz-btn-secondary" style="padding:8px 16px; font-size:14px;">Retry</button>
+              <button type="button" id="translatorErrorRetry" class="btn btn-secondary">Retry</button>
               <button type="button" id="translatorErrorDismiss" class="btn btn-secondary">Dismiss</button>
             </div>
           </div>
@@ -1595,25 +1467,25 @@
 
       <div class="content-panel" id="panel-microphone">
         <div class="card">
-          <div class="card-title"><span class="card-title-icon">🎙️</span> Microphone Input</div>
-          <p class="field-hint" style="margin:0 0 10px;">Demo limit: 60 seconds per recording so the in-browser speech model stays responsive. Stop anytime; recording auto-stops at the limit.</p>
+          <div class="card-title">Microphone input</div>
+          <p class="field-hint" style="margin:0 0 10px;">During the demo, a recording can be up to 60 seconds long, so that the speech model in your browser stays responsive. You can stop at any time. Recording stops by itself at the limit.</p>
           <div class="row" style="margin-bottom:12px;">
-            <button id="recordBtn" class="btn btn-secondary">● Start recording</button>
+            <button id="recordBtn" class="btn btn-secondary">Start recording</button>
             <button id="transcribeBtn" class="btn btn-primary">Transcribe</button>
             <span id="micStatus" class="status-badge" role="status" aria-live="polite">Idle</span>
             <span id="micTimer" class="status-badge" aria-hidden="true" hidden>0:00 / 1:00</span>
           </div>
-          <p id="micFallbackNote" class="field-hint" role="note" hidden style="margin:0 0 10px; color:var(--ink-3);">Using the slower WASM speech model — WebGPU isn't available in this browser.</p>
+          <p id="micFallbackNote" class="field-hint" role="note" hidden style="margin:0 0 10px; color:var(--ink-3);">Using the slower WASM speech model, because WebGPU is not available in this browser.</p>
           <label class="field-label" for="transcription">Transcription</label>
-          <textarea id="transcription" placeholder="Transcription will appear here…"></textarea>
+          <textarea id="transcription" placeholder="The transcription appears here."></textarea>
         </div>
       </div>
 
       <div class="content-panel" id="panel-video">
         <div class="card">
-          <div class="card-title"><span class="card-title-icon">🎬</span> Audio / Video Upload → Sign</div>
+          <div class="card-title">Audio or video file</div>
           <p class="field-hint" style="margin:0 0 10px;">
-            Demo limits: <strong>up to 60 seconds</strong> and <strong>50 MB</strong>. We extract the audio in your browser, transcribe it locally, then translate. Longer or larger files would freeze the tab on most laptops while the local model warms up.
+            During the demo, a file can be up to 60 seconds long and up to 50 MB. The audio is extracted in your browser and transcribed locally, then translated. Longer or larger files would freeze the tab on most laptops while the local model warms up.
           </p>
           <label class="field-label" for="videoFile">Select an audio or video file</label>
           <input
@@ -1623,7 +1495,7 @@
             style="margin-bottom:8px;" />
           <p class="field-hint" id="videoFileMeta" aria-live="polite" style="margin:0 0 12px; font-size:12px; color:var(--ink-3);"></p>
           <div class="row">
-            <button id="videoToSignBtn" class="btn btn-primary" disabled>Process → Sign</button>
+            <button id="videoToSignBtn" class="btn btn-primary" disabled>Process file</button>
             <span id="videoStatus" class="status-badge" role="status" aria-live="polite">No file selected</span>
           </div>
           <p class="field-error" id="videoError" role="alert" hidden style="margin-top:10px;"></p>
@@ -1632,7 +1504,7 @@
 
       <div class="content-panel" id="panel-database">
         <div class="card">
-          <div class="card-title"><span class="card-title-icon">🗄️</span> Sign Database</div>
+          <div class="card-title">Sign database</div>
 
           <label class="field-label" for="dbUrlInput">Sign database URL</label>
           <div class="row" style="margin-bottom:14px;">
@@ -1646,20 +1518,20 @@
             <button id="loadConceptBtn" class="btn btn-primary">Load</button>
           </div>
 
-          <label class="field-label" for="conceptFile" style="margin-top:12px;">Or upload CSV / TSV file</label>
+          <label class="field-label" for="conceptFile" style="margin-top:12px;">Or upload a CSV or TSV file</label>
           <input id="conceptFile" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" />
 
         </div>
 
         <div class="card">
-          <div class="card-title"><span class="card-title-icon">📚</span> Loaded Vocabulary</div>
-          <div id="allowedOut" style="font-family: ui-monospace, monospace; font-size:12px; color:var(--ink-3); max-height:160px; overflow:auto; line-height:1.8;"></div>
+          <div class="card-title">Loaded vocabulary</div>
+          <div id="allowedOut" style="font-family: var(--kozha-font-mono); font-size:12px; color:var(--ink-2); max-height:160px; overflow:auto; line-height:1.8;"></div>
         </div>
       </div>
 
       <div class="content-panel" id="panel-advanced">
         <div class="card">
-          <div class="card-title"><span class="card-title-icon">⚙️</span> Text Processing</div>
+          <div class="card-title">Text processing</div>
 
           <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:16px;">
             <label class="check-label"><input type="checkbox" id="eduNlpToggle" /> Use advanced text processing</label>
@@ -1673,7 +1545,7 @@
             <button id="loadAbbrevUrlBtn" class="btn btn-primary">Load</button>
           </div>
 
-          <label class="field-label" for="abbrevFile">Or upload abbreviations JSON file</label>
+          <label class="field-label" for="abbrevFile">Or upload an abbreviations JSON file</label>
           <div class="row">
             <input id="abbrevFile" type="file" accept="application/json" class="grow" />
             <button id="clearAbbrevBtn" class="btn btn-danger">Clear</button>
@@ -1686,22 +1558,22 @@
              through to fingerspelling rather than serving a
              questionable sign. -->
         <div class="card" style="margin-top:16px;">
-          <div class="card-title"><span class="card-title-icon">✅</span> Review preferences</div>
+          <div class="card-title">Review preferences</div>
           <label class="check-label" style="margin-bottom:8px;">
             <input type="checkbox" id="reviewedOnlyToggle" />
-            Only play Deaf-native-reviewed signs (fall through to fingerspelling otherwise)
+            Only play signs reviewed by a Deaf native signer (fingerspell the other words)
           </label>
           <p class="field-hint">
-            Strict mode: tokens whose sign isn't reviewed by a Deaf native signer of the target
-            language are spelled out letter-by-letter instead of rendered from the unreviewed sign.
-            Off by default. Your preference is remembered in this browser.
+            In strict mode, a word whose sign has not been reviewed by a Deaf native signer of the
+            target language is spelled out letter by letter, and the unreviewed sign is not played.
+            Strict mode is off by default. This browser remembers your choice.
           </p>
         </div>
       </div>
 
       <div class="content-panel" id="panel-planner">
         <div class="card">
-          <div class="card-title"><span class="card-title-icon">📋</span> Planner Diagnostics</div>
+          <div class="card-title">Planner diagnostics</div>
 
           <label class="field-label">Planner log</label>
           <div id="planLog" class="log-area" style="margin-bottom:14px;" aria-live="polite" role="log"></div>
@@ -1747,33 +1619,30 @@
           <div class="CWASAAvatar av0"></div>
           <div class="CWASAGUI av0" style="display:none" aria-hidden="true"></div>
           <div class="avatar-placeholder" id="avatarPlaceholder" aria-hidden="true">
-            <span class="avatar-placeholder-icon" aria-hidden="true">🤟</span>
-            <span>Ready when you are.</span>
+            <span>Type a phrase and press Translate.</span>
           </div>
         </div>
 
         <!-- Prompt-polish 10 §6: caption strip — gloss large, source small.
              Synced with the playback sequencer so it never lags. -->
         <div class="caption-strip" role="status" aria-live="polite" aria-label="Current sign and source word">
-          <!-- Empty-state shows just the source-line placeholder; the
-               gloss line stays empty so the caption strip doesn't lead
-               with an orphaned em-dash. The placeholder class on
-               #captionGloss preserves the JS contract that swaps
-               between '—' and an actual gloss. -->
+          <!-- Empty state shows only the source-line placeholder; the
+               gloss line stays empty. The placeholder class on
+               #captionGloss is toggled by JS when a gloss is shown. -->
           <div class="caption-gloss placeholder" id="captionGloss"></div>
-          <div class="caption-source placeholder" id="captionSource">Translate to see captions</div>
+          <div class="caption-source placeholder" id="captionSource">Captions appear here while the avatar signs.</div>
         </div>
 
         <!-- Prompt-polish 10 §5: full playback controls — play/pause,
-             loop, speed, timeline scrubber, monospace time display. -->
+             loop, speed, timeline scrubber, time display in tabular figures. -->
         <div class="playback-controls" id="playbackControls" aria-label="Playback controls">
           <div class="playback-buttons">
             <button type="button" class="playback-btn" id="playPauseBtn"
-                    aria-label="Play" aria-pressed="false" disabled>▶</button>
+                    aria-label="Play" aria-pressed="false" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
             <button type="button" class="playback-btn" id="loopBtn"
-                    aria-label="Loop playback" aria-pressed="false" disabled>↻</button>
+                    aria-label="Loop playback" aria-pressed="false" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 11a7.5 7.5 0 0 1 13-4.5L19.5 8.5"/><path d="M19.5 4v4.5H15"/><path d="M19.5 13a7.5 7.5 0 0 1-13 4.5L4.5 15.5"/><path d="M4.5 20v-4.5H9"/></svg></button>
             <button type="button" class="playback-btn" id="replayBtn"
-                    aria-label="Restart from beginning" disabled>⏮</button>
+                    aria-label="Restart from beginning" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 5.5v13"/><path d="M18.5 5.5v13l-9.5-6.5z"/></svg></button>
           </div>
           <div class="playback-scrub-wrap">
             <input type="range" class="playback-scrub" id="playbackScrub"
@@ -1817,14 +1686,14 @@
             type="button"
             class="review-detail-close"
             id="reviewDetailClose"
-            aria-label="Close review detail">×</button>
+            aria-label="Close review detail">Close</button>
           <p class="review-detail-gloss">
             <span class="review-detail-label">Gloss</span>
-            <span id="reviewDetailGloss">—</span>
+            <span id="reviewDetailGloss"></span>
           </p>
           <p class="review-detail-source">
             <span class="review-detail-label">Source</span>
-            <span id="reviewDetailSource">—</span>
+            <span id="reviewDetailSource"></span>
           </p>
           <p class="review-detail-badge-row">
             <span id="reviewDetailBadge" class="kz-badge-unreviewed" aria-hidden="true">Not yet reviewed</span>
@@ -1843,7 +1712,7 @@
               <option value="francoise">Francoise</option>
             </select>
           </div>
-          <button id="stopBtn" class="btn btn-secondary" aria-label="Stop animation">⏹ Stop</button>
+          <button id="stopBtn" class="btn btn-secondary" aria-label="Stop animation">Stop</button>
         </div>
       </div>
     </section>
@@ -1853,28 +1722,28 @@
   <footer class="kz-footer" role="contentinfo">
     <div class="kz-footer__inner">
       <div class="kz-footer__brand">
-        <a href="/" class="kz-footer__logo">Koz<span>ha</span></a>
-        <p class="kz-footer__mission">Open-source translator from text and speech into sign language. Built with the Deaf community.</p>
+        <a href="/" class="kz-footer__logo">Kozha</a>
+        <p class="kz-footer__mission" data-i18n="common.footer_mission">Open-source translator from text and speech into sign language.</p>
       </div>
       <nav class="kz-footer__cols" aria-label="Footer">
         <div class="kz-footer__col">
-          <h2  class="kz-footer__col-title">Use</h2>
+          <h2 class="kz-footer__col-title" data-i18n="common.footer_col_use">Use</h2>
           <ul>
-            <li><a href="/app.html">Translate</a></li>
-            <li><a href="/contribute.html">Contribute</a></li>
+            <li><a href="/app.html" data-i18n="common.nav_translate">Translate</a></li>
+            <li><a href="/contribute.html" data-i18n="common.nav_contribute">Contribute</a></li>
           </ul>
         </div>
         <div class="kz-footer__col">
-          <h2  class="kz-footer__col-title">Project</h2>
+          <h2 class="kz-footer__col-title" data-i18n="common.footer_col_project">Project</h2>
           <ul>
-            <li><a href="/progress">Progress</a></li>
-            <li><a href="/credits">Credits</a></li>
-            <li><a href="/governance.html">Governance</a></li>
-            <li><a href="/whats-new.html">What&rsquo;s new</a></li>
+            <li><a href="/progress" data-i18n="common.nav_progress">Progress</a></li>
+            <li><a href="/credits" data-i18n="common.nav_credits">Credits</a></li>
+            <li><a href="/governance.html" data-i18n="common.nav_governance">Governance</a></li>
+            <li><a href="/whats-new.html" data-i18n="common.nav_whats_new">What's new</a></li>
           </ul>
         </div>
         <div class="kz-footer__col">
-          <h2  class="kz-footer__col-title">Community</h2>
+          <h2 class="kz-footer__col-title" data-i18n="common.footer_col_community">Community</h2>
           <ul>
             <li><a href="https://github.com/zhan-a/Kozha" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             <li><a href="mailto:deaf-feedback@kozha.dev">deaf-feedback@kozha.dev</a></li>
@@ -1882,12 +1751,12 @@
         </div>
       </nav>
       <div class="kz-footer__meta">
-        <p class="kz-footer__copy">© 2025–2026 Kozha. Open-source research project.</p>
-        <p class="kz-footer__os">Open source on <a href="https://github.com/zhan-a/Kozha" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+        <p class="kz-footer__copy" data-i18n="landing.footer_copyright">© 2025 to 2026 Kozha. Open-source research project.</p>
+        <p class="kz-footer__os"><span data-i18n="common.footer_open_source">Open source on</span> <a href="https://github.com/zhan-a/Kozha" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
       </div>
     </div>
   </footer>
-  <script src="/nav.js"></script>
+  <script src="/nav.js?v=20261207"></script>
 
   <script>
   const renderStatus = document.getElementById('renderStatus');
@@ -1927,8 +1796,8 @@
 
     CWASA.addHook('avatarready', function() {
       _avatarReady = true;
-      // The static idle pose now occupies the stage — the "Ready when
-      // you are." placeholder text would otherwise overlap the
+      // The static idle pose now occupies the stage, and the
+      // placeholder text would otherwise overlap the
       // avatar's body. Hide it as soon as the avatar is visible; the
       // status badge already communicates "Ready".
       var ph = document.getElementById('avatarPlaceholder');
@@ -2182,7 +2051,7 @@
         if (!header.includes('concept') || !header.includes('gloss')) throw new Error('CSV must have "concept" and "gloss" headers');
         let n = 0;
         for (const r of rows){ const concept = String(r.concept||'').toLowerCase().trim(); const gloss = String(r.gloss||'').toLowerCase().trim(); if (!concept||!gloss) continue; conceptToGloss.set(glossBase(concept), gloss); n++; }
-        log(`Loaded ${n} concept→gloss entries from file: ${file.name}`);
+        log(`Loaded ${n} concept-to-gloss entries from file: ${file.name}`);
       }catch(e){ log('Concept CSV file error: ' + e); }
     }
 
@@ -2260,12 +2129,12 @@
 
       if (_switchId !== myId) return;
       if (glossToSign.size === 0 && letterToSign.size === 0) {
-        log('No sign database available — fingerspelling only');
-        renderStatus.textContent = 'No sign database available — fingerspelling only';
+        log('No sign database available. Fingerspelling only.');
+        renderStatus.textContent = 'No sign database available. Fingerspelling only.';
         renderStatus.className = 'status-badge';
       } else if (glossToSign.size === 0) {
-        log('No signs loaded — fingerspelling only (' + letterToSign.size + ' letters)');
-        renderStatus.textContent = 'No sign database available — fingerspelling only';
+        log('No signs loaded. Fingerspelling only (' + letterToSign.size + ' letters).');
+        renderStatus.textContent = 'No sign database available. Fingerspelling only.';
         renderStatus.className = 'status-badge';
       } else {
         log('Loaded ' + langCode.toUpperCase() + ': ' + glossToSign.size + ' signs, ' + letterToSign.size + ' letters');
@@ -2303,10 +2172,10 @@
       asl: 'ASL-LEX 2.0 (pilot, video-verified)',
       dgs: 'DGS Lexicon',
       lsf: 'DictaSign LSF',
-      lse: '—',
+      lse: 'No corpus',
       pjm: 'PJM Dictionary',
       gsl: 'DictaSign GSL',
-      rsl: '—',
+      rsl: 'No corpus',
       algerian: 'Fingerspelling only (corpus pending)',
       bangla: 'bdsl-3d-animation',
       ngt: 'NGT Synthesis',
@@ -2349,7 +2218,7 @@
         const n = SIGN_LANG_COVERAGE[code] ?? 0;
         let suffix;
         if (n === 0) suffix = ' (no signs yet)';
-        else if (n < 200) suffix = ' (' + n + ' signs — limited)';
+        else if (n < 200) suffix = ' (' + n + ' signs, limited)';
         else suffix = ' (' + n + ' signs)';
         const opt = document.createElement('option');
         opt.value = code;
@@ -2515,7 +2384,7 @@
         const data = await resp.json();
         if (data && data.error) {
           log('Translation error: ' + data.error);
-          renderStatus.textContent = 'Translation unavailable — ' + data.error;
+          renderStatus.textContent = 'Translation unavailable: ' + data.error;
           renderStatus.className = 'status-badge';
           return text;
         }
@@ -2526,8 +2395,8 @@
         }
         return (raw || text).trim();
       } catch (err) {
-        log('Translation failed — continuing with original text');
-        renderStatus.textContent = 'Translation unavailable — using original text';
+        log('Translation failed. Continuing with the original text.');
+        renderStatus.textContent = 'Translation unavailable. Using the original text.';
         renderStatus.className = 'status-badge';
         return text;
       }
@@ -2543,9 +2412,9 @@
       const glossLang = SIGN_LANG_GLOSS[signLang];
       const tgt = glossLang || 'en';
       if (src === tgt) return text;
-      if (statusFn) statusFn('Translating ' + src.toUpperCase() + ' → ' + tgt.toUpperCase() + '…');
+      if (statusFn) statusFn('Translating ' + src.toUpperCase() + ' to ' + tgt.toUpperCase() + '…');
       const translated = await translateText(text, src, tgt, signLang);
-      if (translated !== text) log('Translated: "' + text.substring(0, 40) + '…" → "' + translated.substring(0, 40) + '…"');
+      if (translated !== text) log('Translated "' + text.substring(0, 40) + '…" to "' + translated.substring(0, 40) + '…"');
       return translated;
     }
   </script>
@@ -2670,7 +2539,7 @@
         if (glossToSign.has(g)) {
           mapped = [g];
           if (normalizedOut) normalizedOut.value = raw;
-          if (planLog) planLog.textContent = `concept-map: "${raw}" → "${g}"`;
+          if (planLog) planLog.textContent = `concept-map: "${raw}" to "${g}"`;
           if (tokensOut) tokensOut.value = g;
           window.__plannedTokens = mapped; return;
         }
@@ -2678,7 +2547,7 @@
       if (mode === 'spacy') {
         try {
           const backend = await planWithSpaCyBackend(raw);
-          if (backend.error) { log('Backend unavailable — using local processing'); throw new Error(backend.error); }
+          if (backend.error) { log('Backend unavailable. Using local processing.'); throw new Error(backend.error); }
           const backendTokens = String(backend.final||'').replace(/[.\n]/g,' ').split(/\s+/).filter(Boolean);
           const m = mapToAvailable(backendTokens, allowed, fuzzyCutoff);
           const displayTokens = m.mapped.length ? m.mapped : backendTokens;
@@ -2687,8 +2556,8 @@
           if (tokensOut) tokensOut.value = displayTokens.join(' ');
           window.__plannedTokens = displayTokens; return;
         } catch (e) {
-          log('Backend unavailable — using simplified processing');
-          renderStatus.textContent = 'Backend unavailable — using simplified processing';
+          log('Backend unavailable. Using simplified processing.');
+          renderStatus.textContent = 'Backend unavailable. Using simplified processing.';
           renderStatus.className = 'status-badge';
         }
       }
@@ -2707,7 +2576,7 @@
         if (normalizedOut) normalizedOut.value = norm.join(' ');
         if (planLog){ const lines = []; if (heur.length) lines.push('heuristic: '+heur.join(' ')); if (Object.keys(subs).length) lines.push('subs: '+JSON.stringify(subs)); if (mHeur.fingerspelled?.length) lines.push('fingerspelled: '+mHeur.fingerspelled.join(', ')); if (missing.length) lines.push('missing: '+missing.join(', ')); planLog.textContent = lines.length ? lines.join('\n') : 'planned'; }
       }
-      if (!mapped?.length) { log('No matching signs — fingerspelling entire phrase'); return; }
+      if (!mapped?.length) { log('No matching signs. Fingerspelling the whole phrase.'); return; }
       if (tokensOut) tokensOut.value = mapped.join(' ');
       window.__plannedTokens = mapped;
     }
@@ -2770,7 +2639,7 @@
           if (lb.length > 0){
             blocksForI.push(...lb);
             if (forceFingerspell) {
-              log(`Strict mode → fingerspelling unreviewed gloss: "${t}"`);
+              log(`Strict mode: fingerspelling unreviewed gloss "${t}"`);
             } else {
               log(`Fingerspelling: "${base || t}"`);
             }
@@ -2778,7 +2647,7 @@
               kind: 'fingerspelled',
               origin: (corpusShort || 'target') + ' fingerspelling alphabet',
               originShort: forceFingerspell ? 'strict-mode fingerspell' : 'fingerspelled',
-              reason: forceFingerspell ? 'unreviewed — spelled out in strict mode' : undefined,
+              reason: forceFingerspell ? 'unreviewed, spelled out in strict mode' : undefined,
               review: review,
             });
             fingerspelled++;
@@ -2788,7 +2657,7 @@
               origin: null,
               originShort: 'omitted',
               reason: forceFingerspell
-                ? 'unreviewed — and no fingerspelling alphabet available to fall back to'
+                ? 'unreviewed, and no fingerspelling alphabet to fall back to'
                 : 'word omitted (no fingerspelling alphabet for this target)',
               review: review,
             });
@@ -2860,7 +2729,7 @@
         gloss.textContent = t;
         chip.appendChild(gloss);
         if (info.origin || info.originShort) {
-          const tooltip = info.reason ? (t + ' — ' + info.reason) : (t + ' — from ' + info.origin);
+          const tooltip = info.reason ? (t + ': ' + info.reason) : (t + ', from ' + info.origin);
           chip.title = tooltip;
           const origin = document.createElement('span');
           origin.className = 'token-chip-origin';
@@ -2873,7 +2742,7 @@
         if (info.kind === 'fingerspelled') {
           chip.setAttribute('aria-label', t + ', fingerspelled' + (reviewedPart ? ', ' + reviewedPart : ''));
         } else if (info.kind === 'omitted') {
-          chip.setAttribute('aria-label', t + ', omitted — ' + (info.reason || 'no signs available'));
+          chip.setAttribute('aria-label', t + ', omitted: ' + (info.reason || 'no signs available'));
         } else {
           chip.setAttribute('aria-label', t + (reviewedPart ? ', ' + reviewedPart : '') + ', press Enter for details');
         }
@@ -2910,7 +2779,7 @@
         const token = tokens[index] || '';
         const info = perToken[index] || {};
         const review = info.review || null;
-        glossEl.textContent = token || '—';
+        glossEl.textContent = token || '';
         const origin = info.origin || (review && review.source) || 'Unknown source';
         sourceEl.textContent = origin;
         badgeEl.className = '';
@@ -3080,15 +2949,20 @@
         };
       }
 
+      // Inline SVG icons for the play/pause button (the button's
+      // aria-label carries its name).
+      const ICON_PLAY = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
+      const ICON_PAUSE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M9 5.5v13"/><path d="M15 5.5v13"/></svg>';
+
       function updatePlayPauseBtn() {
         const el = document.getElementById('playPauseBtn');
         if (!el) return;
         if (state.playing) {
-          el.textContent = '⏸';
+          el.innerHTML = ICON_PAUSE;
           el.setAttribute('aria-label', 'Pause');
           el.setAttribute('aria-pressed', 'true');
         } else {
-          el.textContent = '▶';
+          el.innerHTML = ICON_PLAY;
           el.setAttribute('aria-label', 'Play');
           el.setAttribute('aria-pressed', 'false');
         }
@@ -3145,13 +3019,13 @@
         const info = state.perToken[idx] || {};
         if (ui.captionGloss) {
           ui.captionGloss.classList.toggle('placeholder', !token);
-          ui.captionGloss.textContent = token ? token.toUpperCase() : '—';
+          ui.captionGloss.textContent = token ? token.toUpperCase() : '';
         }
         if (ui.captionSource) {
           let sourceText = '';
-          if (info.kind === 'fingerspelled') sourceText = 'fingerspelled — ' + (token || '');
+          if (info.kind === 'fingerspelled') sourceText = 'Fingerspelled: ' + (token || '');
           else if (info.kind === 'omitted') sourceText = (info.reason || 'no sign available');
-          else sourceText = (info.origin || info.originShort || '—');
+          else sourceText = (info.origin || info.originShort || '');
           ui.captionSource.classList.toggle('placeholder', !sourceText);
           ui.captionSource.textContent = sourceText;
         }
@@ -3347,7 +3221,7 @@
       parts.push(signed + ' of ' + total + ' signed');
       if (fingerspelled) parts.push(fingerspelled + (fingerspelled === 1 ? ' word' : ' words') + ' fingerspelled');
       if (omitted) parts.push('<span class="warn">' + omitted + ' omitted</span>');
-      el.innerHTML = parts.join(' · ');
+      el.innerHTML = parts.join(', ');
     }
 
     // -------------------------------------------------------------------
@@ -3460,7 +3334,7 @@
         const translationExpected = getInputLang() !== getTargetLang();
         const translationFailed = translationExpected && translated === originalText;
         if (translationFailed) {
-          log('Translation failed — using original text');
+          log('Translation failed. Using the original text.');
           ErrorPanel.show({
             title: 'Translation failed.',
             message: 'We could not translate from ' + (BASE_LANG_NAMES[getInputLang()] || getInputLang()) +
@@ -3468,7 +3342,7 @@
                      '. Try again, or switch to a supported language pair.',
             onRetry: runTranslateFlow,
           });
-          renderStatus.textContent = 'Translation unavailable — using original text';
+          renderStatus.textContent = 'Translation unavailable. Using the original text.';
           renderStatus.className = 'status-badge';
           announceTranslator('Translation failed. Try again or switch language pair.');
         }
@@ -3489,19 +3363,19 @@
           const langLabel = (SIGN_LANG_NAMES[getSignLang()] || getSignLang() || '').toString();
           const list = malformed.map(m => m.gloss).join(', ');
           log(`Malformed database entries skipped (${langLabel}): ${list}`);
-          const msg = `A database entry for "${malformed[0].gloss}" (${langLabel}) is malformed. This word cannot be signed yet. Please report this in the contribute page.`;
+          const msg = `A database entry for "${malformed[0].gloss}" (${langLabel}) is malformed. This word cannot be signed yet. Please report it on the contribute page.`;
           renderStatus.textContent = msg;
           renderStatus.className = 'status-badge';
         }
         if (!cwasaAvailable) {
-          renderStatus.textContent = 'Avatar unavailable — showing text output';
+          renderStatus.textContent = 'Avatar unavailable. Showing text output.';
           renderStatus.className = 'status-badge';
           return;
         }
         if (!sigml) {
           const allFingerspelled = toks.every(t => !glossToSign.has(t));
           if (allFingerspelled && letterToSign.size > 0) {
-            renderStatus.textContent = 'No matching signs — fingerspelling entire phrase';
+            renderStatus.textContent = 'No matching signs. Fingerspelling the whole phrase.';
             renderStatus.className = 'status-badge loading';
           } else if (!malformed.length) {
             renderStatus.textContent = 'No matching signs found.';
@@ -3526,11 +3400,11 @@
         }
       } catch (e) {
         console.error(e);
-        renderStatus.textContent = 'Could not translate — showing original text';
+        renderStatus.textContent = 'Could not translate. Showing the original text.';
         renderStatus.className = 'status-badge';
         ErrorPanel.show({
-          title: 'Something went wrong.',
-          message: 'We could not complete the translation. Try again, or switch to a supported language pair.',
+          title: 'Translation stopped with an error.',
+          message: 'The translation could not be completed. Try again, or switch to a supported language pair.',
           onRetry: runTranslateFlow,
         });
         announceTranslator('Translation failed. Try again.');
@@ -3810,13 +3684,13 @@
       mediaRecorder = null;
       if (recordTimerInterval){ clearInterval(recordTimerInterval); recordTimerInterval = null; }
       if (recordAutoStopTimeout){ clearTimeout(recordAutoStopTimeout); recordAutoStopTimeout = null; }
-      recordBtn.textContent = '● Start recording';
+      recordBtn.textContent = 'Start recording';
       recordBtn.classList.remove('btn-primary'); recordBtn.classList.add('btn-secondary');
       micTimer.hidden = true;
       const sizeMb = (recordedChunks.reduce((s,b)=>s+b.size,0)/1024/1024).toFixed(1);
       const elapsed = (Date.now() - recordStartedAt) / 1000;
-      const note = reason === 'limit' ? ' — auto-stopped at limit' : '';
-      micStatus.textContent = 'Recorded ' + sizeMb + ' MB · ' + fmtSec(elapsed) + note;
+      const note = reason === 'limit' ? ', stopped at the time limit' : '';
+      micStatus.textContent = 'Recorded ' + sizeMb + ' MB, ' + fmtSec(elapsed) + note;
       micStatus.className = 'status-badge';
     }
 
@@ -3830,7 +3704,7 @@
           mediaRecorder.onstop = ()=>{ stream.getTracks().forEach(t=>t.stop()); };
           mediaRecorder.start();
           recordStartedAt = Date.now();
-          recordBtn.textContent = '■ Stop recording';
+          recordBtn.textContent = 'Stop recording';
           recordBtn.classList.remove('btn-secondary'); recordBtn.classList.add('btn-primary');
           micStatus.textContent = 'Recording…'; micStatus.className = 'status-badge loading';
           micTimer.hidden = false;
@@ -3860,7 +3734,7 @@
         const rawText = await transcribeWithFallback(blob);
         transcription.value = rawText;
         if (!rawText) {
-          micStatus.textContent = 'No speech detected — try recording again with a clearer voice.';
+          micStatus.textContent = 'No speech detected. Record again and speak clearly.';
           micStatus.className = 'status-badge';
           return;
         }
@@ -3869,7 +3743,7 @@
         // the user presses Translate — the text body stays in the source
         // language (mirrors the text-tab flow).
         textIn.value = rawText;
-        micStatus.textContent = 'Transcribed ✓ — open the Translate tab to sign it'; micStatus.className = 'status-badge ready';
+        micStatus.textContent = 'Transcribed. Open the Translate panel to sign it.'; micStatus.className = 'status-badge ready';
       }catch(e){
         // Pass the dev string through the mic mapper. We tag the cue
         // with "transcribe" so the catch-all on this branch resolves to
@@ -3893,7 +3767,7 @@
     function showVideoError(msg) {
       videoError.textContent = msg;
       videoError.hidden = false;
-      videoStatus.textContent = 'Cannot process — see error below';
+      videoStatus.textContent = 'Cannot process this file. See the error below.';
       videoStatus.className = 'status-badge';
       videoToSignBtn.disabled = true;
     }
@@ -3934,26 +3808,26 @@
       if (!file) { videoFileMeta.textContent = ''; videoToSignBtn.disabled = true; return false; }
       var sizeMb = file.size / 1024 / 1024;
       if (file.size > MEDIA_MAX_FILE_SIZE_BYTES) {
-        showVideoError('File is ' + sizeMb.toFixed(1) + ' MB. Max ' + MEDIA_MAX_FILE_SIZE_MB + ' MB during the demo period — try a shorter clip or compress it first.');
-        videoFileMeta.textContent = file.name + ' · ' + sizeMb.toFixed(1) + ' MB · too large';
+        showVideoError('File is ' + sizeMb.toFixed(1) + ' MB. The limit during the demo is ' + MEDIA_MAX_FILE_SIZE_MB + ' MB. Try a shorter clip or compress it first.');
+        videoFileMeta.textContent = file.name + ', ' + sizeMb.toFixed(1) + ' MB, too large';
         return false;
       }
-      videoFileMeta.textContent = file.name + ' · ' + sizeMb.toFixed(1) + ' MB · checking duration…';
+      videoFileMeta.textContent = file.name + ', ' + sizeMb.toFixed(1) + ' MB, checking duration…';
       var dur = await probeMediaDuration(file);
       if (dur == null) {
         // Browser couldn't read the metadata (unusual codec, broken
         // header). Allow the user to try anyway — ffmpeg will give a
         // more specific error if it really can't read it.
-        videoFileMeta.textContent = file.name + ' · ' + sizeMb.toFixed(1) + ' MB · duration unknown';
+        videoFileMeta.textContent = file.name + ', ' + sizeMb.toFixed(1) + ' MB, duration unknown';
         videoToSignBtn.disabled = false;
         return true;
       }
       if (dur > MEDIA_MAX_DURATION_S) {
-        showVideoError('Clip is ' + dur.toFixed(1) + 's long. Max ' + MEDIA_MAX_DURATION_S + 's during the demo period — try a shorter clip.');
-        videoFileMeta.textContent = file.name + ' · ' + sizeMb.toFixed(1) + ' MB · ' + dur.toFixed(1) + 's · too long';
+        showVideoError('Clip is ' + dur.toFixed(1) + ' s long. The limit during the demo is ' + MEDIA_MAX_DURATION_S + ' s. Try a shorter clip.');
+        videoFileMeta.textContent = file.name + ', ' + sizeMb.toFixed(1) + ' MB, ' + dur.toFixed(1) + ' s, too long';
         return false;
       }
-      videoFileMeta.textContent = file.name + ' · ' + sizeMb.toFixed(1) + ' MB · ' + dur.toFixed(1) + 's';
+      videoFileMeta.textContent = file.name + ', ' + sizeMb.toFixed(1) + ' MB, ' + dur.toFixed(1) + ' s';
       videoStatus.textContent = 'Ready';
       videoStatus.className = 'status-badge ready';
       videoToSignBtn.disabled = false;
@@ -4067,7 +3941,7 @@
     let videoAbortController = null;
     let videoProcessing = false;
     const VIDEO_DECODE_TIMEOUT_MS = 60_000;
-    const VIDEO_PROCESS_LABEL = 'Process → Sign';
+    const VIDEO_PROCESS_LABEL = 'Process file';
 
     function setVideoButtonProcessing(isProcessing) {
       videoProcessing = isProcessing;
@@ -4152,7 +4026,7 @@
         const translated = await translateIfNeeded(rawText, (msg) => { videoStatus.textContent = msg; });
         const vidTranslationExpected = getInputLang() !== getTargetLang();
         if (vidTranslationExpected && translated === rawText) {
-          videoStatus.textContent = 'Translation failed — try again or enter text in ' + getTargetLang().toUpperCase();
+          videoStatus.textContent = 'Translation failed. Try again, or enter text in ' + getTargetLang().toUpperCase() + '.';
           videoStatus.className = 'status-badge';
           return;
         }
@@ -4161,7 +4035,7 @@
         // the internal translation so the text body stays in the source language.
         textIn.value = rawText;
         await doPlan('spacy', vidTranslationExpected, translated);
-        videoStatus.textContent = 'Ready to render ✓'; videoStatus.className = 'status-badge ready';
+        videoStatus.textContent = 'Ready to render.'; videoStatus.className = 'status-badge ready';
       } catch (e) {
         if (abortCtrl.signal.aborted) {
           const reason = abortCtrl.signal.reason;

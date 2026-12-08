@@ -3,23 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Contribute a sign — Kozha</title>
-  <meta name="description" content="Contribute a single sign to the Kozha dictionary. Pick a sign language, describe the sign, review the notation, submit for Deaf review.">
-  <meta property="og:title" content="Contribute a sign — Kozha">
-  <meta property="og:description" content="Help grow Kozha's sign vocabulary. Describe a sign; a Deaf reviewer validates it before it ships.">
+  <title>Contribute a sign | Kozha</title>
+  <meta name="description" content="Contribute a single sign to the Kozha dictionary. Pick a sign language, describe the sign, check the notation and submit it for review by Deaf signers.">
+  <meta property="og:title" content="Contribute a sign | Kozha">
+  <meta property="og:description" content="Describe a sign in words to add it to the Kozha dictionary. A Deaf reviewer checks it before it is published.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kozha-translate.com/contribute.html">
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://kozha-translate.com/contribute.html">
   <link rel="icon" href="/favicon.ico" sizes="any">
 
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/components.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/tokens.css?v=20261207">
+  <link rel="stylesheet" href="/styles/components.css?v=20261207">
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <!-- CWASA's stylesheet sets html, body { background-color: #eee }
-       which conflicts with our warm paper background. Load it *before*
+       which conflicts with our white page. Load it *before*
        contribute.css so the page-specific rules (body bg, avatar
        stage, etc.) win. -->
   <link rel="stylesheet" href="/cwa/cwasa.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -31,7 +29,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/fonts/HamNoSysUnicode.woff2" crossorigin>
   <link rel="preload" as="font" type="font/ttf" href="/fonts/HamNoSysUnicode.ttf" crossorigin>
 
-  <link rel="stylesheet" href="/contribute.css">
+  <link rel="stylesheet" href="/contribute.css?v=20261207">
   <script>
     // Detect whether the HamNoSys font actually shapes PUA codepoints.
     // The .no-hamnosys-font fallback class is set on <html> first so
@@ -74,7 +72,7 @@
       }
     })();
   </script>
-  <script defer src="/i18n.js"></script>
+  <script defer src="/i18n.js?v=20261207"></script>
   <script>
     // CWASA avatar bundle is ~4.6 MB — inject it on first user interaction
     // or after a brief idle window so mobile LCP isn't dragged down by the
@@ -105,14 +103,14 @@
   <a href="#main-content" class="skip-link kz-skip-link" data-i18n="common.skip_to_main">Skip to main content</a>
 
   <header class="kz-header" aria-label="Main navigation">
-    <a href="/" class="kz-header__logo">Koz<span>ha</span></a>
-    <ul class="kz-header__nav">
+    <a href="/" class="kz-header__logo">Kozha</a>
+    <ul class="kz-header__nav" id="kzPrimaryNav">
       <li><a href="/app.html" class="kz-header__link" data-i18n="common.nav_translate">Translate</a></li>
       <li><a href="/contribute.html" class="kz-header__link is-active" aria-current="page" data-i18n="common.nav_contribute">Contribute</a></li>
       <li><a href="/progress" class="kz-header__link" data-i18n="common.nav_progress">Progress</a></li>
       <li><a href="/credits" class="kz-header__link" data-i18n="common.nav_about">About</a></li>
     </ul>
-    <button class="kz-header__hamburger" type="button" aria-label="Menu" aria-expanded="false">
+    <button class="kz-header__hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="kzPrimaryNav">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
     </button>
   </header>
@@ -125,38 +123,33 @@
 
     <header class="c2-hero" aria-labelledby="c2-hero-title">
       <div class="c2-hero__text">
-        <p class="c2-hero__eyebrow">
-          <span class="c2-hero__eyebrow-dot" aria-hidden="true"></span>
-          Open dictionary · Deaf-led
-        </p>
-        <h1 class="c2-hero__title contribute-h1" id="c2-hero-title">
-          Add a sign.<br>
-          <em>Close a gap in the dictionary.</em>
-        </h1>
+        <h1 class="c2-hero__title contribute-h1" id="c2-hero-title">Contribute a sign</h1>
         <p class="c2-hero__lede contribute-lede">
-          Most sign-language vocabularies online cover only a few hundred everyday words.
-          Every sign you contribute unblocks a real translation, and becomes open data
-          that researchers, teachers, and learners can build on <strong>free, forever</strong>.
+          Kozha can only sign a word if that sign is in its dictionary. Most sign
+          language vocabularies online cover only a few hundred everyday words, so
+          many words still come back blank.
+        </p>
+        <p class="c2-hero__lede contribute-lede">
+          You describe a sign in plain language. You do not need to know any notation.
+          Kozha drafts the HamNoSys for you, and a Deaf native signer of the language
+          reviews it before it goes live.
+        </p>
+        <p class="c2-hero__lede contribute-lede">
+          Every approved sign becomes open data under a Creative Commons license.
+          Researchers, teachers and learners can use it, and it stays free forever.
         </p>
         <div class="c2-hero__actions">
-          <a href="#c2-quickstart" class="btn btn-primary c2-hero__cta" id="contributeOpenBtn">
-            <span class="c2-hero__cta-icon" aria-hidden="true">→</span>
-            Pick a language to start
-          </a>
-          <span class="c2-hero__actions-note">1–3 min per sign · save and return any time</span>
+          <a href="#c2-quickstart" class="btn btn-primary c2-hero__cta" id="contributeOpenBtn">Pick a language</a>
+          <span class="c2-hero__actions-note">A sign takes 1 to 3 minutes. You can save a draft and come back later.</span>
         </div>
-        <ul class="c2-hero__stats" aria-label="At a glance">
-          <li><strong>12</strong><span>sign languages</span></li>
-          <li><strong>Plain language</strong><span>no notation expertise</span></li>
-          <li><strong>Deaf-reviewed</strong><span>before it goes live</span></li>
-        </ul>
       </div>
       <!-- Conversation snapshot card (Pattern B). The card narrates a
            real chat2hamnosys session — bubbles, HamNoSys, and SiGML are
            sourced verbatim from backend/chat2hamnosys/examples/house.json
-           (no invented dialogue, no fake silhouette). HOUSE has zero
-           qualifying deaf-reviewer approvals — the badge reads "Demo ·
-           fixture" rather than a reviewer count. The avatar plays in a
+           (no invented dialogue, no fake silhouette; only the dashes in
+           the two author bubbles are written as commas here). HOUSE has zero
+           qualifying deaf-reviewer approvals — the badge reads "Example
+           session" rather than a reviewer count. The avatar plays in a
            fullscreen replay modal (#heroReplayModal) on explicit click;
            no auto-play. See contribute-walkthrough.js. -->
       <aside class="c2-hero__card c2-snapshot-card c2-conversation-card"
@@ -166,14 +159,14 @@
         <div class="c2-hero__card-head">
           <span class="c2-hero__card-chip">ASL</span>
           <span class="c2-hero__card-gloss" id="c2-hero-card-gloss">HOUSE</span>
-          <span class="c2-conversation-card__badge">Demo · fixture</span>
+          <span class="c2-conversation-card__badge">Example session</span>
         </div>
 
         <ol class="c2-conversation-card__trail" id="c2-hero-card-trail"
             aria-label="Recorded chat2hamnosys session for HOUSE">
           <li class="c2-conversation-card__bubble c2-conversation-card__bubble--author">
             <span class="c2-conversation-card__author">You</span>
-            <p class="c2-conversation-card__text">HOUSE is like sketching a little house in the air with both flat hands. They meet up at the peak — like a roof — then sweep down and out for the slanted sides, and finally drop straight down to draw the walls.</p>
+            <p class="c2-conversation-card__text">HOUSE is like sketching a little house in the air with both flat hands. They meet up at the peak, like a roof, then sweep down and out for the slanted sides, and finally drop straight down to draw the walls.</p>
           </li>
           <li class="c2-conversation-card__bubble c2-conversation-card__bubble--system">
             <span class="c2-conversation-card__author">Kozha</span>
@@ -181,11 +174,11 @@
           </li>
           <li class="c2-conversation-card__bubble c2-conversation-card__bubble--author">
             <span class="c2-conversation-card__author">You</span>
-            <p class="c2-conversation-card__text">Yeah — they pivot outward as the hands separate and head down.</p>
+            <p class="c2-conversation-card__text">Yeah, they pivot outward as the hands separate and head down.</p>
           </li>
           <li class="c2-conversation-card__bubble c2-conversation-card__bubble--system">
             <span class="c2-conversation-card__author">Kozha</span>
-            <p class="c2-conversation-card__text">Generated · confidence 0.91</p>
+            <p class="c2-conversation-card__text">Sign generated. Confidence 0.91.</p>
           </li>
         </ol>
 
@@ -198,10 +191,10 @@
              data-demo-card="hero"
              data-gloss="HOUSE"
              data-corpus="backend/chat2hamnosys/examples/house.json">
-          <p class="c2-snapshot-card__rubric c2-conversation-card__rubric">HamNoSys · ASL · HOUSE</p>
+          <p class="c2-snapshot-card__rubric c2-conversation-card__rubric">HamNoSys for HOUSE (ASL)</p>
           <span class="hamnosys c2-snapshot-card__glyphs c2-conversation-card__glyphs" lang="zxx" aria-hidden="true">&#xE0E9;&#xE001;&#xE031;&#xE03D;&#xE0ED;&#xE0D1;&#xE051;&#xE0E2;&#xE083;&#xE0AA;&#xE029;&#xE0E3;&#xE084;</span>
           <details class="c2-conversation-card__sigml-details">
-            <summary class="c2-conversation-card__sigml-summary">show SiGML</summary>
+            <summary class="c2-conversation-card__sigml-summary">Show SiGML</summary>
             <pre class="c2-snapshot-card__sigml c2-conversation-card__sigml" aria-hidden="true"><code>&lt;hns_sign gloss="HOUSE"&gt;
   &lt;hamnosys_manual&gt;
     &lt;hamsymmlr/&gt;&lt;hamflathand/&gt;
@@ -219,7 +212,7 @@
 
         <div class="c2-conversation-card__footer">
           <span class="c2-snapshot-card__attribution c2-conversation-card__attribution">
-            Fixture · session <code>00000000…h06</code>
+            Recorded example, session <code>00000000…h06</code>
           </span>
           <button type="button"
                   class="c2-snapshot-card__play c2-conversation-card__replay"
@@ -227,68 +220,45 @@
                   aria-haspopup="dialog"
                   aria-controls="heroReplayModal"
                   data-demo-play="hero">
-            <span class="c2-snapshot-card__play-icon" aria-hidden="true">▶</span>
-            <span class="c2-snapshot-card__play-label">Replay in avatar</span>
+            <span class="c2-snapshot-card__play-label">Play on the avatar</span>
           </button>
         </div>
       </aside>
     </header>
-
-    <!-- Why it matters — 3 scannable callouts. -->
-    <section class="c2-why" aria-label="Why this matters">
-      <ul class="c2-why__row">
-        <li class="c2-why__item">
-          <span class="c2-why__num" aria-hidden="true">01</span>
-          <h2 class="c2-why__title">Unblock a translation</h2>
-          <p class="c2-why__body">Kozha can only animate signs that exist in the dictionary. The word you add might be the one that stops coming back blank.</p>
-        </li>
-        <li class="c2-why__item">
-          <span class="c2-why__num" aria-hidden="true">02</span>
-          <h2 class="c2-why__title">No expertise required</h2>
-          <p class="c2-why__body">Describe a sign in plain language. Kozha drafts the HamNoSys for you, and a Deaf native signer reviews it before it goes live.</p>
-        </li>
-        <li class="c2-why__item">
-          <span class="c2-why__num" aria-hidden="true">03</span>
-          <h2 class="c2-why__title">Open data, forever</h2>
-          <p class="c2-why__body">Every approved sign becomes CC-licensed open data that researchers, teachers, and learners can build on. It stays free, always.</p>
-        </li>
-      </ul>
-    </section>
 
     <!-- Interactive 5-step walkthrough. Tabs on the left, visual + copy
          on the right. Click a tab, use arrow keys, or press Prev/Next.
          One step rendered at a time so the page isn't a wall of text. -->
     <section class="c2-walk" aria-labelledby="c2-walk-heading">
       <header class="c2-walk__head">
-        <p class="c2-walk__kicker">The flow</p>
-        <h2 class="c2-walk__heading" id="c2-walk-heading">How a contribution <em>actually works.</em></h2>
-        <p class="c2-walk__sub">Step through the full flow before you start. Use the numbers below, arrow keys, or the next/prev controls.</p>
+        <h2 class="c2-walk__heading" id="c2-walk-heading">How a contribution works</h2>
+        <p class="c2-walk__sub">A contribution has five steps. Select a step to read about it, or use the arrow keys and the Previous and Next buttons.</p>
       </header>
 
       <div class="c2-walk__frame">
         <nav class="c2-walk__tabs" role="tablist" aria-label="Contribution workflow steps">
           <button type="button" class="c2-walk__tab is-active" role="tab" data-step="1" id="c2-tab-1" aria-selected="true" aria-controls="c2-panel-1" tabindex="0">
-            <span class="c2-walk__tab-num">01</span>
-            <span class="c2-walk__tab-name">Pick a language &amp; word</span>
+            <span class="c2-walk__tab-num">1</span>
+            <span class="c2-walk__tab-name">Pick a language and a word</span>
             <span class="c2-walk__tab-dur">30 s</span>
           </button>
           <button type="button" class="c2-walk__tab" role="tab" data-step="2" id="c2-tab-2" aria-selected="false" aria-controls="c2-panel-2" tabindex="-1">
-            <span class="c2-walk__tab-num">02</span>
+            <span class="c2-walk__tab-num">2</span>
             <span class="c2-walk__tab-name">Describe the sign</span>
-            <span class="c2-walk__tab-dur">~1 min</span>
+            <span class="c2-walk__tab-dur">About 1 min</span>
           </button>
           <button type="button" class="c2-walk__tab" role="tab" data-step="3" id="c2-tab-3" aria-selected="false" aria-controls="c2-panel-3" tabindex="-1">
-            <span class="c2-walk__tab-num">03</span>
-            <span class="c2-walk__tab-name">Refine through chat</span>
-            <span class="c2-walk__tab-dur">~1 min</span>
+            <span class="c2-walk__tab-num">3</span>
+            <span class="c2-walk__tab-name">Answer questions</span>
+            <span class="c2-walk__tab-dur">About 1 min</span>
           </button>
           <button type="button" class="c2-walk__tab" role="tab" data-step="4" id="c2-tab-4" aria-selected="false" aria-controls="c2-panel-4" tabindex="-1">
-            <span class="c2-walk__tab-num">04</span>
-            <span class="c2-walk__tab-name">Preview the avatar</span>
-            <span class="c2-walk__tab-dur">instant</span>
+            <span class="c2-walk__tab-num">4</span>
+            <span class="c2-walk__tab-name">Preview on the avatar</span>
+            <span class="c2-walk__tab-dur">Instant</span>
           </button>
           <button type="button" class="c2-walk__tab" role="tab" data-step="5" id="c2-tab-5" aria-selected="false" aria-controls="c2-panel-5" tabindex="-1">
-            <span class="c2-walk__tab-num">05</span>
+            <span class="c2-walk__tab-num">5</span>
             <span class="c2-walk__tab-name">Submit for review</span>
             <span class="c2-walk__tab-dur">1 click</span>
           </button>
@@ -297,51 +267,43 @@
 
         <div class="c2-walk__panels">
           <!-- Step 1 -->
-          <article class="c2-walk__panel is-active" role="tabpanel" id="c2-panel-1" data-step="1" aria-labelledby="c2-tab-1">
+          <div class="c2-walk__panel is-active" role="tabpanel" id="c2-panel-1" data-step="1" aria-labelledby="c2-tab-1">
             <div class="c2-walk__copy">
-              <span class="c2-walk__step-label">Step 1 of 5</span>
-              <h3 class="c2-walk__copy-title">Pick a language. Pick a word.</h3>
-              <p class="c2-walk__copy-body">Choose the sign language you sign in (BSL, ASL, DGS, LSF — and more coming), then type the English gloss you want to add. One word, one sign.</p>
+              <h3 class="c2-walk__copy-title">Pick a language and a word</h3>
+              <p class="c2-walk__copy-body">Choose the sign language you sign in (BSL, ASL, DGS, LSF and more), then type the English gloss for the sign you want to add. Each contribution is one word and one sign.</p>
               <ul class="c2-walk__bullets">
-                <li>Uppercase gloss works best: <code>ELECTRON</code>, <code>RAIN</code>, <code>HELLO</code>.</li>
-                <li>If your language isn't listed yet, email us and we'll stand up a reviewer pool.</li>
+                <li>A gloss works best in capitals, for example <code>ELECTRON</code>, <code>RAIN</code> or <code>HELLO</code>.</li>
+                <li>If your language is not listed yet, email us and we will set up a group of reviewers for it.</li>
               </ul>
             </div>
             <figure class="c2-walk__viz c2-viz-1" aria-hidden="true">
               <div class="c2-viz-1__picker">
-                <span class="c2-viz-1__label">SIGN LANGUAGE</span>
-                <span class="c2-viz-1__value">
-                  <span class="c2-viz-1__flag">🇬🇧</span>
-                  BSL — British Sign Language
-                </span>
+                <span class="c2-viz-1__label">Sign language</span>
+                <span class="c2-viz-1__value">BSL: British Sign Language</span>
               </div>
               <div class="c2-viz-1__gloss">
-                <span class="c2-viz-1__label">GLOSS</span>
+                <span class="c2-viz-1__label">Gloss</span>
                 <div class="c2-viz-1__typer">
                   <span class="c2-viz-1__typed">ELECTRON</span>
-                  <span class="c2-viz-1__caret" aria-hidden="true"></span>
                 </div>
               </div>
             </figure>
-          </article>
+          </div>
 
           <!-- Step 2 -->
-          <article class="c2-walk__panel" role="tabpanel" id="c2-panel-2" data-step="2" aria-labelledby="c2-tab-2" hidden>
+          <div class="c2-walk__panel" role="tabpanel" id="c2-panel-2" data-step="2" aria-labelledby="c2-tab-2" hidden>
             <div class="c2-walk__copy">
-              <span class="c2-walk__step-label">Step 2 of 5</span>
-              <h3 class="c2-walk__copy-title">Describe it in plain language.</h3>
-              <p class="c2-walk__copy-body">Say how you'd describe the sign to a friend on the phone. Where does the hand sit? What shape is it in? How does it move? The more detail you give, the better the first draft.</p>
+              <h3 class="c2-walk__copy-title">Describe the sign in plain language</h3>
+              <p class="c2-walk__copy-body">Describe the sign as you would to a friend on the phone: where the hand is, what shape it makes and how it moves. More detail gives a better first draft.</p>
               <ul class="c2-walk__bullets">
-                <li>No jargon required. Write like you speak.</li>
-                <li>Kozha drafts the HamNoSys for you. You can read along if you want; you don't have to write it.</li>
+                <li>You do not need technical terms. Write the way you speak.</li>
+                <li>Kozha drafts the HamNoSys for you. You can read it if you want, but you do not have to write it.</li>
               </ul>
             </div>
             <figure class="c2-walk__viz c2-viz-2" aria-hidden="true">
               <blockquote class="c2-viz-2__quote">
-                <span class="c2-viz-2__mark">&ldquo;</span>
-                Index finger circles at the temple,
-                palm facing the head. Small, tight loops — <em>like a thought spinning</em>.
-                <span class="c2-viz-2__mark c2-viz-2__mark--end">&rdquo;</span>
+                Index finger circles at the temple, palm facing the head.
+                Small, tight loops, like a thought spinning.
               </blockquote>
               <div class="c2-viz-2__tags">
                 <span class="c2-viz-2__tag">handshape: index</span>
@@ -349,17 +311,16 @@
                 <span class="c2-viz-2__tag">movement: circle</span>
               </div>
             </figure>
-          </article>
+          </div>
 
           <!-- Step 3 -->
-          <article class="c2-walk__panel" role="tabpanel" id="c2-panel-3" data-step="3" aria-labelledby="c2-tab-3" hidden>
+          <div class="c2-walk__panel" role="tabpanel" id="c2-panel-3" data-step="3" aria-labelledby="c2-tab-3" hidden>
             <div class="c2-walk__copy">
-              <span class="c2-walk__step-label">Step 3 of 5</span>
-              <h3 class="c2-walk__copy-title">Fill the gaps through chat.</h3>
-              <p class="c2-walk__copy-body">If something's ambiguous — palm direction, finger orientation, which hand — Kozha asks one question at a time. Answer in a sentence or tap a suggestion chip.</p>
+              <h3 class="c2-walk__copy-title">Answer clarifying questions</h3>
+              <p class="c2-walk__copy-body">If something is unclear, such as the palm direction, the finger orientation or which hand is used, Kozha asks one question at a time. Answer in a sentence or select one of the suggested answers.</p>
               <ul class="c2-walk__bullets">
-                <li>Three to five questions, max. Usually fewer.</li>
-                <li>You can always say &ldquo;submit as-is&rdquo; and let a reviewer finish it.</li>
+                <li>Kozha asks three to five questions at most, and usually fewer.</li>
+                <li>You can always choose &ldquo;Submit as-is&rdquo; and leave the rest to a reviewer.</li>
               </ul>
             </div>
             <figure class="c2-walk__viz c2-viz-3" aria-hidden="true">
@@ -377,20 +338,15 @@
                   <span class="c2-viz-3__who">You</span>
                   Toward the head.
                 </p>
-                <p class="c2-viz-3__msg c2-viz-3__msg--bot c2-viz-3__msg--thinking">
-                  <span class="c2-viz-3__who">Kozha</span>
-                  <span class="c2-viz-3__dots"><span></span><span></span><span></span></span>
-                </p>
               </div>
             </figure>
-          </article>
+          </div>
 
           <!-- Step 4 -->
-          <article class="c2-walk__panel" role="tabpanel" id="c2-panel-4" data-step="4" aria-labelledby="c2-tab-4" hidden>
+          <div class="c2-walk__panel" role="tabpanel" id="c2-panel-4" data-step="4" aria-labelledby="c2-tab-4" hidden>
             <div class="c2-walk__copy">
-              <span class="c2-walk__step-label">Step 4 of 5</span>
-              <h3 class="c2-walk__copy-title">Watch the avatar perform it.</h3>
-              <p class="c2-walk__copy-body">Tap Play to watch the sign. Click any chip to see what it controls, or tell the chat what to change.</p>
+              <h3 class="c2-walk__copy-title">Watch the avatar sign it</h3>
+              <p class="c2-walk__copy-body">Select Play to watch the sign. Select a tag to see what it controls, or tell the chat what to change.</p>
             </div>
             <figure class="c2-walk__viz c2-viz-4">
               <!-- Compact Step 4 snapshot card. The full SiGML excerpt
@@ -409,19 +365,18 @@
                    role="region"
                    aria-label="HamNoSys notation for the DGS sign for HAMBURG1^">
                 <div class="c2-viz-4__snapshot-row">
-                  <p class="c2-snapshot-card__rubric c2-viz-4__snapshot-rubric">HamNoSys · DGS · HAMBURG1^</p>
+                  <p class="c2-snapshot-card__rubric c2-viz-4__snapshot-rubric">HamNoSys for HAMBURG1^ (DGS)</p>
                   <button type="button"
                           class="c2-snapshot-card__play c2-viz-4__snapshot-play"
                           id="walkPlayBtn"
                           aria-haspopup="dialog"
                           aria-controls="walkReplayModal"
                           data-demo-play="walk">
-                    <span class="c2-snapshot-card__play-icon" aria-hidden="true">&#9654;</span>
                     <span class="c2-snapshot-card__play-label">Play</span>
                   </button>
                 </div>
                 <span class="hamnosys c2-snapshot-card__glyphs c2-viz-4__snapshot-glyphs" lang="zxx" aria-hidden="true">&#xE009;&#xE010;&#xE00E;&#xE027;&#xE03D;&#xE042;&#xE059;&#xE0D0;&#xE0E2;&#xE082;&#xE0AA;&#xE006;&#xE010;&#xE0E3;</span>
-                <span class="c2-viz-4__snapshot-gloss-fallback" aria-hidden="true">HAMBURG1^ · DGS</span>
+                <span class="c2-viz-4__snapshot-gloss-fallback" aria-hidden="true">HAMBURG1^ (DGS)</span>
                 <!-- SiGML payload played when the modal opens. The smoke
                      test asserts the <ham*-/> tag list here matches the
                      <hns_sign gloss="HAMBURG1^"> entry in
@@ -441,30 +396,29 @@
                 <button type="button"
                         class="c2-viz-4__inspector-close"
                         data-walk-inspector-close
-                        aria-label="Close inspector">×</button>
+                        aria-label="Close inspector">Close</button>
                 <p class="c2-viz-4__inspector-tag"  data-walk-inspector-tag></p>
                 <p class="c2-viz-4__inspector-cat"  data-walk-inspector-cat></p>
                 <p class="c2-viz-4__inspector-role" data-walk-inspector-role></p>
               </aside>
             </figure>
-          </article>
+          </div>
 
           <!-- Step 5 -->
-          <article class="c2-walk__panel" role="tabpanel" id="c2-panel-5" data-step="5" aria-labelledby="c2-tab-5" hidden>
+          <div class="c2-walk__panel" role="tabpanel" id="c2-panel-5" data-step="5" aria-labelledby="c2-tab-5" hidden>
             <div class="c2-walk__copy">
-              <span class="c2-walk__step-label">Step 5 of 5</span>
-              <h3 class="c2-walk__copy-title">Submit for Deaf review.</h3>
-              <p class="c2-walk__copy-body">A Deaf native signer of the language reviews and validates. Once two reviewers approve, the sign goes live in the translator — and stays there, free, forever.</p>
+              <h3 class="c2-walk__copy-title">Submit for review</h3>
+              <p class="c2-walk__copy-body">A Deaf native signer of the language reviews and validates the sign. When two reviewers approve it, the sign goes live in the translator. It stays there and stays free forever.</p>
               <ul class="c2-walk__bullets">
-                <li>Your submission gets a permanent link you can share.</li>
-                <li>Approved signs land in <a href="/progress" class="kz-link">/progress</a> so everyone can see the growing coverage.</li>
+                <li>Your submission gets a permanent link that you can share.</li>
+                <li>Approved signs appear on the <a href="/progress" class="kz-link">Progress</a> page, so anyone can see how coverage grows.</li>
               </ul>
             </div>
             <figure class="c2-walk__viz c2-viz-5" aria-hidden="true">
               <div class="c2-viz-5__card">
                 <div class="c2-viz-5__head">
-                  <span class="c2-viz-5__title">ELECTRON <span>· BSL</span></span>
-                  <span class="c2-viz-5__state c2-viz-5__state--ok">submitted</span>
+                  <span class="c2-viz-5__title">ELECTRON <span>(BSL)</span></span>
+                  <span class="c2-viz-5__state c2-viz-5__state--ok">Submitted</span>
                 </div>
                 <!-- Status names mirror backend/chat2hamnosys/models.py
                      SignStatus + the post-validation "exported" event in
@@ -477,18 +431,18 @@
                   <li data-status="exported"><span>exported</span></li>
                 </ol>
                 <p class="c2-viz-5__perma">
-                  <span class="c2-viz-5__perma-label">permanent link</span>
+                  <span class="c2-viz-5__perma-label">Permanent link</span>
                   <span class="c2-viz-5__perma-url">kozha.dev/contribute/s/x7Q&hellip;</span>
                 </p>
               </div>
             </figure>
-          </article>
+          </div>
         </div>
 
         <footer class="c2-walk__controls">
-          <button type="button" class="c2-walk__nav c2-walk__nav--prev" id="c2-walk-prev" aria-label="Previous step">← Previous</button>
-          <span class="c2-walk__counter" aria-live="polite"><span id="c2-walk-current">1</span> / 5</span>
-          <button type="button" class="c2-walk__nav c2-walk__nav--next" id="c2-walk-next" aria-label="Next step">Next →</button>
+          <button type="button" class="c2-walk__nav c2-walk__nav--prev" id="c2-walk-prev" aria-label="Previous step">Previous</button>
+          <span class="c2-walk__counter" aria-live="polite">Step <span id="c2-walk-current">1</span> of 5</span>
+          <button type="button" class="c2-walk__nav c2-walk__nav--next" id="c2-walk-next" aria-label="Next step">Next</button>
         </footer>
       </div>
     </section>
@@ -502,11 +456,10 @@
          section is hidden. -->
     <section class="contribute-paused card kz-card" id="contributePaused" aria-labelledby="pausedHeading" hidden>
       <h2 class="card-title" id="pausedHeading" data-i18n="contribute.paused.heading">Contributions are paused</h2>
-      <p class="contribute-paused-body" id="contributePausedBody" data-i18n="contribute.paused.body">Contributions are paused while we seat reviewers. Email the governance address below to be notified when the queue opens.</p>
+      <p class="contribute-paused-body" id="contributePausedBody" data-i18n="contribute.paused.body">Contributions are paused while reviewers are being appointed. Email the governance address below to be told when the queue opens.</p>
       <p class="contribute-paused-email"><a id="contributePausedEmail" href="mailto:deaf-feedback@kozha.dev">deaf-feedback@kozha.dev</a></p>
       <p class="contribute-paused-links">
         <a href="/governance.html" data-i18n="contribute.paused.governance_link">How review works</a>
-        <span aria-hidden="true"> · </span>
         <a href="/contribute/me" data-i18n="contribute.paused.me_link">Your prior submissions</a>
       </p>
     </section>
@@ -515,7 +468,7 @@
          returns non-OK on load. Drafts are kept in localStorage and submit
          is disabled until the backend returns. -->
     <section class="contribute-offline card kz-card" id="contributeOffline" role="status" aria-live="polite" hidden>
-      <p class="contribute-offline-body">Contribution backend is currently offline. You can save a draft locally, and we'll upload it when the backend is available.</p>
+      <p class="contribute-offline-body"><strong>Offline.</strong> The contribution server cannot be reached. You can save a draft in this browser, and it will be uploaded when the server is available again.</p>
     </section>
 
     <!-- Workspace wrapper. Hidden by default; the hero CTA reveals it,
@@ -537,42 +490,33 @@
          contribute.js / contribute-byokey.js keep working unchanged. -->
     <section class="qs" id="c2-quickstart" aria-labelledby="qs-heading">
       <div class="qs__inner">
-        <p class="qs__kicker">Pick a language to begin</p>
-        <h2 class="qs__heading" id="qs-heading">Which sign language<br>are you contributing to?</h2>
-        <p class="qs__lede">Tap a language — we'll take you straight into drafting.</p>
+        <h2 class="qs__heading" id="qs-heading">Which sign language are you contributing to?</h2>
+        <p class="qs__lede">Select a language to open the form for a new sign.</p>
 
         <div class="qs__chips" role="group" aria-label="Choose a sign language">
           <button type="button" class="qs__chip" data-lang="bsl">
-            <span class="qs__chip-flag" aria-hidden="true">🇬🇧</span>
             <span class="qs__chip-body">
               <span class="qs__chip-code">BSL</span>
               <span class="qs__chip-name">British Sign Language</span>
             </span>
-            <span class="qs__chip-arrow" aria-hidden="true">→</span>
           </button>
           <button type="button" class="qs__chip" data-lang="asl">
-            <span class="qs__chip-flag" aria-hidden="true">🇺🇸</span>
             <span class="qs__chip-body">
               <span class="qs__chip-code">ASL</span>
               <span class="qs__chip-name">American Sign Language</span>
             </span>
-            <span class="qs__chip-arrow" aria-hidden="true">→</span>
           </button>
           <button type="button" class="qs__chip" data-lang="dgs">
-            <span class="qs__chip-flag" aria-hidden="true">🇩🇪</span>
             <span class="qs__chip-body">
               <span class="qs__chip-code">DGS</span>
               <span class="qs__chip-name">Deutsche Gebärdensprache</span>
             </span>
-            <span class="qs__chip-arrow" aria-hidden="true">→</span>
           </button>
           <button type="button" class="qs__chip" data-lang="lsf">
-            <span class="qs__chip-flag" aria-hidden="true">🇫🇷</span>
             <span class="qs__chip-body">
               <span class="qs__chip-code">LSF</span>
               <span class="qs__chip-name">Langue des Signes Française</span>
             </span>
-            <span class="qs__chip-arrow" aria-hidden="true">→</span>
           </button>
         </div>
 
@@ -582,15 +526,13 @@
 
         <div class="qs__footer">
           <button type="button" class="qs__more" id="qsMoreBtn" aria-expanded="false" aria-controls="qsChipsMore">
-            <span class="qs__more-plus" aria-hidden="true">+</span>
             <span class="qs__more-label">More languages</span>
             <span class="qs__more-count" id="qsMoreCount"></span>
           </button>
           <button type="button" class="qs__suggest" id="qsSuggestBtn" aria-expanded="false" aria-controls="suggestLanguageForm">
-            <span class="qs__suggest-plus" aria-hidden="true">＋</span>
-            <span class="qs__suggest-label">Don't see your sign language? Suggest one →</span>
+            <span class="qs__suggest-label">Suggest a sign language</span>
           </button>
-          <a href="/progress" class="qs__coverage-link" data-i18n="contribute.language_picker.see_all_languages">See coverage →</a>
+          <a href="/progress" class="qs__coverage-link" data-i18n="contribute.language_picker.see_all_languages">Coverage by language</a>
         </div>
 
         <!-- Inline proposal form (Prompt 02). Hidden until the user
@@ -605,29 +547,29 @@
           hidden>
           <h3 class="card-title" id="suggestLanguageHeading">Suggest a sign language</h3>
           <p class="suggest-language-lede field-hint">
-            Tell us which sign language is missing — a maintainer will review your suggestion. We don't auto-add languages because every corpus needs a license and a Deaf reviewer.
+            Tell us which sign language is missing. A maintainer will review your suggestion. Languages are not added automatically, because every corpus needs a license and a Deaf reviewer.
           </p>
           <form id="suggestLanguageForm" class="suggest-language-form" novalidate>
             <div class="suggest-language-row">
               <label class="field-label" for="suggestNameInput">Sign language name</label>
               <input id="suggestNameInput" name="name" class="field-input" type="text" required autocomplete="off" maxlength="200" aria-describedby="suggestNameHint">
-              <p id="suggestNameHint" class="field-hint">English name, e.g. "Vietnamese Sign Language".</p>
+              <p id="suggestNameHint" class="field-hint">The English name, for example "Vietnamese Sign Language".</p>
             </div>
             <div class="suggest-language-row">
-              <label class="field-label" for="suggestEndonymInput">Native / endonym <span class="field-label-optional">(optional)</span></label>
+              <label class="field-label" for="suggestEndonymInput">Name in the language itself (endonym) <span class="field-label-optional">(optional)</span></label>
               <input id="suggestEndonymInput" name="endonym" class="field-input" type="text" autocomplete="off" maxlength="200">
             </div>
             <div class="suggest-language-row">
               <label class="field-label" for="suggestIsoInput">ISO 639-3 code of the base spoken language</label>
               <input id="suggestIsoInput" name="iso_639_3" class="field-input" type="text" required autocomplete="off" maxlength="3" pattern="[a-zA-Z]{3}" aria-describedby="suggestIsoHint">
-              <p id="suggestIsoHint" class="field-hint">3 lowercase letters, e.g. <code>vie</code> for Vietnamese, <code>kaz</code> for Kazakh.</p>
+              <p id="suggestIsoHint" class="field-hint">3 lowercase letters, for example <code>vie</code> for Vietnamese or <code>kaz</code> for Kazakh.</p>
             </div>
             <div class="suggest-language-row">
-              <label class="field-label" for="suggestRegionInput">Region / country <span class="field-label-optional">(optional)</span></label>
+              <label class="field-label" for="suggestRegionInput">Region or country <span class="field-label-optional">(optional)</span></label>
               <input id="suggestRegionInput" name="region" class="field-input" type="text" autocomplete="off" maxlength="200">
             </div>
             <div class="suggest-language-row">
-              <label class="field-label" for="suggestCorpusInput">Existing corpus / dataset URL <span class="field-label-optional">(optional)</span></label>
+              <label class="field-label" for="suggestCorpusInput">URL of an existing corpus or dataset <span class="field-label-optional">(optional)</span></label>
               <input id="suggestCorpusInput" name="corpus_url" class="field-input" type="url" autocomplete="off" maxlength="600" placeholder="https://...">
             </div>
             <fieldset class="suggest-language-row suggest-language-deaf">
@@ -639,7 +581,7 @@
             <div class="suggest-language-row">
               <label class="field-label" for="suggestMotivationInput">Why this language?</label>
               <textarea id="suggestMotivationInput" name="motivation" class="field-input" required maxlength="1000" rows="3" aria-describedby="suggestMotivationHint"></textarea>
-              <p id="suggestMotivationHint" class="field-hint">One line is fine — what gap does this fill?</p>
+              <p id="suggestMotivationHint" class="field-hint">One line is enough. Say what gap this language would fill.</p>
             </div>
             <!-- Honeypot — hidden from real users, populated only by bots.
                  Backend matches the captcha-failed envelope so a scraper
@@ -656,8 +598,8 @@
             </div>
           </form>
           <div class="suggest-language-thanks" id="suggestLanguageThanks" role="status" aria-live="polite" hidden>
-            <p><strong>Thanks — a maintainer will review your suggestion.</strong></p>
-            <p>We don't auto-add languages because every corpus needs a license and a Deaf reviewer. We'll reach out if we need more detail.</p>
+            <p><strong>Thanks. A maintainer will review your suggestion.</strong></p>
+            <p>Languages are not added automatically, because every corpus needs a license and a Deaf reviewer. We will contact you if we need more detail.</p>
           </div>
         </section>
 
@@ -685,7 +627,7 @@
           </summary>
           <div class="byo-key-body">
             <p class="byo-key-lede">
-              If the shared project key is unavailable or rate-limited, paste your own OpenAI key here. It stays in this browser and is sent directly to the Kozha backend on your requests only.
+              If the shared project key is unavailable or rate-limited, paste your own OpenAI key here. It stays in this browser and is sent directly to the Kozha server, only with your own requests.
             </p>
             <form class="byo-key-form" id="byoKeyForm" novalidate>
               <label class="field-label" for="byoKeyInput">OpenAI API key</label>
@@ -716,7 +658,7 @@
     <section class="lang-masthead card kz-card" id="langMasthead" aria-label="Active language and session" hidden>
       <div class="language-header">
         <span class="language-badge" id="languageBadge">
-          <span class="language-badge-code" id="languageBadgeCode"></span><span class="language-badge-sep" aria-hidden="true"> · </span><span class="language-badge-name" id="languageBadgeName"></span>
+          <span class="language-badge-code" id="languageBadgeCode"></span> <span class="language-badge-name" id="languageBadgeName"></span>
         </span>
         <button type="button" class="kz-link change-btn" id="changeLanguageBtn" data-i18n="contribute.masthead.change_button" aria-label="Change sign language">Change</button>
       </div>
@@ -724,8 +666,8 @@
         <span class="context-gloss" id="contextGloss" data-i18n="contribute.masthead.context_gloss_empty">No sign selected</span>
         <span class="context-state" id="contextState" data-i18n="contribute.context_state.draft">Draft</span>
         <span class="context-session">
-          <span class="context-session-id" id="contextSessionId" title="Session ID">—</span>
-          <button type="button" class="kz-link context-copy-btn" id="contextCopyBtn" data-i18n="contribute.masthead.context_copy_button" hidden>copy</button>
+          <span class="context-session-id" id="contextSessionId" title="Session ID">No session yet</span>
+          <button type="button" class="kz-link context-copy-btn" id="contextCopyBtn" data-i18n="contribute.masthead.context_copy_button" hidden>Copy</button>
         </span>
       </div>
     </section>
@@ -741,7 +683,7 @@
       <p class="resume-banner-body" id="resumeBannerBody"></p>
       <div class="resume-banner-actions">
         <button type="button" class="btn btn-primary" id="resumeBannerResumeBtn">Resume previous draft</button>
-        <button type="button" class="kz-link" id="resumeBannerStartFreshBtn">Start fresh</button>
+        <button type="button" class="kz-link" id="resumeBannerStartFreshBtn">Start a new draft</button>
       </div>
     </section>
 
@@ -795,19 +737,18 @@
       <!-- Pre-session form card. Holds gloss + description + Deaf-native
            checkbox + "Start authoring" submit. -->
       <div class="authoring-card card kz-card">
-        <p class="restored-notice field-hint" id="restoredNotice" role="status" data-i18n="contribute.authoring.restored_notice" hidden>restored from your last visit</p>
+        <p class="restored-notice field-hint" id="restoredNotice" role="status" data-i18n="contribute.authoring.restored_notice" hidden>Restored from your last visit.</p>
 
         <!-- Read-only summary — visible once a session exists. -->
         <div class="authoring-summary" id="authoringSummary" hidden>
           <p class="authoring-summary-line">
-            <span class="authoring-summary-lead" data-i18n="contribute.authoring.summary_lead">Authoring:</span>
+            <span class="authoring-summary-lead" data-i18n="contribute.authoring.summary_lead">Authoring</span>
             <span class="authoring-summary-gloss" id="summaryGloss"></span>
             <span class="authoring-summary-in" data-i18n="contribute.authoring.summary_in"> in </span>
-            <span class="authoring-summary-lang" id="summaryLang"></span>
-            <span class="authoring-summary-sep" id="summarySep" data-i18n="contribute.authoring.summary_separator" hidden> — </span>
+            <span class="authoring-summary-lang" id="summaryLang"></span><span class="authoring-summary-sep" id="summarySep" data-i18n="contribute.authoring.summary_separator" hidden>: </span>
             <span class="authoring-summary-desc" id="summaryDesc"></span>
           </p>
-          <button type="button" class="kz-link authoring-summary-edit" id="summaryEditBtn" data-i18n="contribute.authoring.summary_edit">edit</button>
+          <button type="button" class="kz-link authoring-summary-edit" id="summaryEditBtn" data-i18n="contribute.authoring.summary_edit">Edit</button>
         </div>
 
         <form class="authoring-form" id="authoringForm" novalidate>
@@ -839,7 +780,7 @@
               placeholder=""
               aria-describedby="descriptionHint descriptionError descriptionCount"></textarea>
             <div class="field-meta">
-              <p class="field-hint" id="descriptionHint" data-i18n="contribute.authoring.description_hint_more_detail" hidden>a bit more detail helps</p>
+              <p class="field-hint" id="descriptionHint" data-i18n="contribute.authoring.description_hint_more_detail" hidden>More detail gives a better draft.</p>
               <p class="field-count" id="descriptionCount" aria-live="off">0</p>
             </div>
             <p class="field-error" id="descriptionError" role="alert" hidden></p>
@@ -861,7 +802,7 @@
       <!-- Chat panel. Mounts once a session exists. Hidden until then
            (progressive disclosure — prompt 5 step 10). -->
       <section class="chat-panel card kz-card" id="chatPanel" aria-label="Clarification chat" hidden>
-        <h2 class="card-title" data-i18n="contribute.chat.section_label">Clarification</h2>
+        <h2 class="card-title" data-i18n="contribute.chat.section_label">Clarification chat</h2>
         <div
           class="chat-log"
           id="chatLog"
@@ -880,7 +821,7 @@
             type="button"
             class="chat-target-pill-clear"
             id="chatTargetPillClear"
-            aria-label="Clear correction target">&times;</button>
+            aria-label="Clear correction target">Clear</button>
         </div>
         <div class="chat-input-row">
           <label class="visually-hidden" for="chatInput" id="chatInputLabel" data-i18n="contribute.chat.input_label_answer">Your answer</label>
@@ -907,7 +848,7 @@
       <!-- Avatar preview. Mounts via CWASA; plain-text fallback if WebGL
            or the bundle is unavailable. -->
       <section class="avatar-preview card kz-card" id="avatarPreview" aria-label="Sign preview" hidden>
-        <h2 class="card-title" data-i18n="contribute.preview.section_label">Preview</h2>
+        <h2 class="card-title" data-i18n="contribute.preview.section_label">Sign preview</h2>
         <div class="avatar-stage" id="avatarStage">
           <div class="avatar-backdrop" id="avatarBackdrop"></div>
           <div class="CWASAAvatar av0" id="avatarCanvas"></div>
@@ -982,7 +923,7 @@
            progress; before generation it shows placeholder dashes,
            after generation it shows the live HamNoSys + SiGML. -->
       <section class="notation-panel card kz-card" id="notationPanel" aria-label="Generated notation">
-        <h2 class="card-title" data-i18n="contribute.notation.section_label">Notation</h2>
+        <h2 class="card-title" data-i18n="contribute.notation.section_label">Generated notation</h2>
         <!-- Prompt-polish 6: review-status notice. Plain language, no
              legalese. Shows while the draft is pre-review and names the
              target sign language so the contributor knows which native
@@ -1015,7 +956,7 @@
             aria-controls="notationPanelHamnosys"
             data-tab="hamnosys"
             tabindex="-1"
-            data-i18n="contribute.notation.tab_hamnosys">HamNoSys (raw)</button>
+            data-i18n="contribute.notation.tab_hamnosys">HamNoSys</button>
         </nav>
 
         <div
@@ -1040,7 +981,7 @@
             </div>
             <div class="notation-legend" id="notationLegend" role="group" aria-label="Symbol legend">
               <p class="notation-legend-title field-label" data-i18n="contribute.notation.legend_title">Symbol</p>
-              <p class="notation-legend-code" id="legendCode">—</p>
+              <p class="notation-legend-code" id="legendCode"></p>
               <p class="notation-legend-class" id="legendClass" data-i18n="contribute.notation.legend_default_class">Hover or tap a glyph</p>
               <p class="notation-legend-name" id="legendName"></p>
             </div>
@@ -1049,25 +990,25 @@
           <dl class="notation-breakdown" id="notationBreakdown">
             <div class="notation-breakdown-row">
               <dt data-i18n="contribute.notation.breakdown_handshape">Handshape</dt>
-              <dd id="breakdownHandshape">—</dd>
+              <dd id="breakdownHandshape" class="is-blank">Not set</dd>
             </div>
             <div class="notation-breakdown-row">
               <dt data-i18n="contribute.notation.breakdown_orientation">Orientation</dt>
-              <dd id="breakdownOrientation">—</dd>
+              <dd id="breakdownOrientation" class="is-blank">Not set</dd>
             </div>
             <div class="notation-breakdown-row">
               <dt data-i18n="contribute.notation.breakdown_location">Location</dt>
-              <dd id="breakdownLocation">—</dd>
+              <dd id="breakdownLocation" class="is-blank">Not set</dd>
             </div>
             <div class="notation-breakdown-row">
               <dt data-i18n="contribute.notation.breakdown_movement">Movement</dt>
-              <dd id="breakdownMovement">—</dd>
+              <dd id="breakdownMovement" class="is-blank">Not set</dd>
             </div>
           </dl>
 
           <div class="notation-actions">
             <button type="button" class="btn btn-secondary notation-copy-btn" id="copyHamnosysBtn" data-i18n="contribute.notation.copy_hamnosys" disabled>Copy HamNoSys</button>
-            <span class="notation-copy-confirm field-hint" id="copyHamnosysConfirm" role="status" aria-live="polite" data-i18n="common.copied" hidden>copied</span>
+            <span class="notation-copy-confirm field-hint" id="copyHamnosysConfirm" role="status" aria-live="polite" data-i18n="common.copied" hidden>Copied</span>
           </div>
         </div>
 
@@ -1079,7 +1020,7 @@
           <p class="notation-sigml-help field-hint">
             Each tag below is one phonological slot of the sign. Click any
             tag to see its meaning and pick a different option from the
-            same category, and the preview will re-render with your choice.
+            same category. The preview then plays again with your choice.
           </p>
           <!-- Annotated SiGML: structured view of the current SiGML where
                every <ham*/> tag is a click-to-swap chip. Populated by
@@ -1102,7 +1043,7 @@
             hidden>
             <header class="sigml-picker-header">
               <h3 class="sigml-picker-title" id="sigmlPickerTitle">Pick a tag</h3>
-              <button type="button" class="kz-link sigml-picker-close" id="sigmlPickerCloseBtn" aria-label="Close picker">close</button>
+              <button type="button" class="kz-link sigml-picker-close" id="sigmlPickerCloseBtn" aria-label="Close picker">Close</button>
             </header>
             <p class="sigml-picker-current" id="sigmlPickerCurrent"></p>
             <input
@@ -1145,7 +1086,7 @@
           <p class="notation-sigml-edit-error field-error" id="sigmlEditError" role="alert" hidden></p>
           <div class="notation-actions">
             <button type="button" class="btn btn-secondary notation-copy-btn" id="copySigmlBtn" data-i18n="contribute.notation.copy_sigml" disabled>Copy SiGML</button>
-            <span class="notation-copy-confirm field-hint" id="copySigmlConfirm" role="status" aria-live="polite" data-i18n="common.copied" hidden>copied</span>
+            <span class="notation-copy-confirm field-hint" id="copySigmlConfirm" role="status" aria-live="polite" data-i18n="common.copied" hidden>Copied</span>
             <button type="button" class="btn btn-secondary notation-download-btn" id="downloadSigmlBtn" data-i18n="contribute.notation.download_sigml" disabled>Download .sigml</button>
             <button type="button" class="btn btn-secondary notation-edit-btn" id="sigmlEditBtn" data-i18n="contribute.notation.edit_sigml" disabled>Edit raw XML</button>
             <button type="button" class="btn btn-primary notation-apply-btn" id="sigmlApplyBtn" hidden>Apply</button>
@@ -1175,17 +1116,17 @@
           <li class="submission-item" data-key="sign">
             <span class="submission-mark" aria-hidden="true"></span>
             <span class="submission-text" data-i18n="contribute.submission.checklist_sign">Sign generated and valid</span>
-            <span class="submission-gate-note" aria-hidden="true" data-i18n="contribute.submission.checklist_sign_required_tag">required</span>
+            <span class="submission-gate-note" aria-hidden="true" data-i18n="contribute.submission.checklist_sign_required_tag">Required</span>
           </li>
           <li class="submission-item submission-item-optional" data-key="deafNative">
             <span class="submission-mark" aria-hidden="true"></span>
             <span class="submission-text" data-i18n="contribute.submission.checklist_deaf_native">Deaf native signer self-identification</span>
-            <span class="submission-optional-note" aria-hidden="true" data-i18n="contribute.submission.checklist_optional_tag">optional</span>
+            <span class="submission-optional-note" aria-hidden="true" data-i18n="contribute.submission.checklist_optional_tag">Optional</span>
           </li>
           <li class="submission-item submission-item-optional" data-key="correction">
             <span class="submission-mark" aria-hidden="true"></span>
             <span class="submission-text" data-i18n="contribute.submission.checklist_correction">At least one correction applied</span>
-            <span class="submission-optional-note" aria-hidden="true" data-i18n="contribute.submission.checklist_optional_tag">optional</span>
+            <span class="submission-optional-note" aria-hidden="true" data-i18n="contribute.submission.checklist_optional_tag">Optional</span>
           </li>
         </ul>
 
@@ -1228,7 +1169,7 @@
             readonly>
           <button type="button" class="btn btn-secondary confirmation-copy-btn" id="confirmationCopyBtn" data-i18n="contribute.confirmation.copy_link">Copy link</button>
         </div>
-        <p class="confirmation-copy-confirm field-hint" id="confirmationCopyConfirm" role="status" aria-live="polite" data-i18n="contribute.confirmation.copy_confirm" hidden>copied</p>
+        <p class="confirmation-copy-confirm field-hint" id="confirmationCopyConfirm" role="status" aria-live="polite" data-i18n="contribute.confirmation.copy_confirm" hidden>Copied</p>
       </div>
       <nav class="confirmation-nav" aria-label="What next">
         <button type="button" class="btn btn-secondary confirmation-link-action" id="confirmationAnotherBtn" data-i18n="contribute.confirmation.another_sign">Contribute another sign</button>
@@ -1245,7 +1186,7 @@
          X-Reviewer-Token, matching the auth on /admin/dashboard. -->
     <section class="proposals-admin card kz-card" id="proposalsAdmin" aria-labelledby="proposalsAdminHeading" hidden>
       <h2 class="card-title" id="proposalsAdminHeading">Inbound language proposals</h2>
-      <p class="field-hint">Maintainers only. Accepting prints a seed-file snippet — it does not modify any file under <code>data/</code>.</p>
+      <p class="field-hint">For maintainers only. Accepting a proposal prints a seed-file snippet. It does not change any file under <code>data/</code>.</p>
       <form id="proposalsAdminAuthForm" class="proposals-admin-auth">
         <label class="field-label" for="proposalsAdminToken">Board reviewer token</label>
         <input id="proposalsAdminToken" class="field-input" type="password" autocomplete="off" spellcheck="false">
@@ -1303,7 +1244,7 @@
         <button type="button"
                 class="c2-replay-modal__close"
                 id="heroReplayModalClose"
-                aria-label="Close avatar replay">&times;</button>
+                aria-label="Close avatar replay">Close</button>
       </header>
       <!-- The av0 class lives ONLY on #avatarCanvas (live preview).
            CWASA's _cwasaInitialise scans every .CWASAAvatar element
@@ -1316,8 +1257,8 @@
            still lets walkthrough.js find/reparent the canvas here. -->
       <div class="c2-replay-modal__stage CWASAAvatar" id="heroAvatarMount"></div>
       <p class="c2-replay-modal__caption">
-        Plays the SiGML the chat2hamnosys pipeline produced for the
-        <code>house</code> fixture session.
+        Plays the SiGML that the chat2hamnosys pipeline produced in the
+        recorded <code>house</code> example session.
       </p>
     </div>
   </div>
@@ -1338,7 +1279,7 @@
         <button type="button"
                 class="c2-replay-modal__close"
                 id="walkReplayModalClose"
-                aria-label="Close avatar replay">&times;</button>
+                aria-label="Close avatar replay">Close</button>
       </header>
       <!-- See note on heroAvatarMount above re: dropping av0 here. -->
       <div class="c2-replay-modal__stage CWASAAvatar" id="walkReplayMount"></div>
@@ -1353,36 +1294,37 @@
   <!-- One-time keyboard hint. localStorage flag suppresses it after dismissal. -->
   <div class="hint-strip" id="hintStrip" role="status" hidden>
     <span class="hint-strip-body">
-      <kbd>Ctrl</kbd><kbd>K</kbd> <span data-i18n="contribute.hint_strip.body_change_lang">change language</span> &middot; <kbd>Ctrl</kbd><kbd>L</kbd> <span data-i18n="contribute.hint_strip.body_copy_link">copy session link</span>
+      <span class="hint-strip-item"><kbd>Ctrl</kbd><kbd>K</kbd> <span data-i18n="contribute.hint_strip.body_change_lang">Change language</span></span>
+      <span class="hint-strip-item"><kbd>Ctrl</kbd><kbd>L</kbd> <span data-i18n="contribute.hint_strip.body_copy_link">Copy session link</span></span>
     </span>
-    <button type="button" class="hint-close" id="hintClose" aria-label="Dismiss hint">&times;</button>
+    <button type="button" class="hint-close" id="hintClose" aria-label="Dismiss hint">Dismiss</button>
   </div>
 
   <footer class="kz-footer" role="contentinfo">
     <div class="kz-footer__inner">
       <div class="kz-footer__brand">
-        <a href="/" class="kz-footer__logo">Koz<span>ha</span></a>
-        <p class="kz-footer__mission" data-i18n="common.footer_mission">Open-source translator from text and speech into sign language. Built with the Deaf community.</p>
+        <a href="/" class="kz-footer__logo">Kozha</a>
+        <p class="kz-footer__mission" data-i18n="common.footer_mission">Open-source translator from text and speech into sign language.</p>
       </div>
       <nav class="kz-footer__cols" aria-label="Footer">
         <div class="kz-footer__col">
-          <h2  class="kz-footer__col-title" data-i18n="common.footer_col_use">Use</h2>
+          <h2 class="kz-footer__col-title" data-i18n="common.footer_col_use">Use</h2>
           <ul>
             <li><a href="/app.html" data-i18n="common.nav_translate">Translate</a></li>
             <li><a href="/contribute.html" data-i18n="common.nav_contribute">Contribute</a></li>
           </ul>
         </div>
         <div class="kz-footer__col">
-          <h2  class="kz-footer__col-title" data-i18n="common.footer_col_project">Project</h2>
+          <h2 class="kz-footer__col-title" data-i18n="common.footer_col_project">Project</h2>
           <ul>
             <li><a href="/progress" data-i18n="common.nav_progress">Progress</a></li>
             <li><a href="/credits" data-i18n="common.nav_credits">Credits</a></li>
             <li><a href="/governance.html" data-i18n="common.nav_governance">Governance</a></li>
-            <li><a href="/whats-new.html" data-i18n="common.nav_whats_new">What&rsquo;s new</a></li>
+            <li><a href="/whats-new.html" data-i18n="common.nav_whats_new">What's new</a></li>
           </ul>
         </div>
         <div class="kz-footer__col">
-          <h2  class="kz-footer__col-title" data-i18n="common.footer_col_community">Community</h2>
+          <h2 class="kz-footer__col-title" data-i18n="common.footer_col_community">Community</h2>
           <ul>
             <li><a href="https://github.com/zhan-a/Kozha" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             <li><a href="mailto:deaf-feedback@kozha.dev">deaf-feedback@kozha.dev</a></li>
@@ -1390,7 +1332,7 @@
         </div>
       </nav>
       <div class="kz-footer__meta">
-        <p class="kz-footer__copy" data-i18n="landing.footer_copyright">© 2025–2026 Kozha. Open-source research project.</p>
+        <p class="kz-footer__copy" data-i18n="landing.footer_copyright">© 2025 to 2026 Kozha. Open-source research project.</p>
         <p class="kz-footer__os"><span data-i18n="common.footer_open_source">Open source on</span> <a href="https://github.com/zhan-a/Kozha" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
       </div>
     </div>
@@ -1398,18 +1340,18 @@
 
   <!-- byokey.js must load first: it monkey-patches window.fetch to
        inject X-OpenAI-Api-Key before any pipeline module fires a call. -->
-  <script src="/contribute-debug.js"></script>
-  <script src="/contribute-byokey.js"></script>
-  <script src="/contribute-context.js"></script>
-  <script src="/contribute-chat.js"></script>
-  <script src="/contribute-notation.js"></script>
-  <script src="/contribute-sigml-edit.js"></script>
-  <script src="/contribute-preview.js"></script>
-  <script src="/contribute-walkthrough.js"></script>
-  <script src="/contribute-submit.js"></script>
-  <script src="/contribute.js"></script>
+  <script src="/contribute-debug.js?v=20261207"></script>
+  <script src="/contribute-byokey.js?v=20261207"></script>
+  <script src="/contribute-context.js?v=20261207"></script>
+  <script src="/contribute-chat.js?v=20261207"></script>
+  <script src="/contribute-notation.js?v=20261207"></script>
+  <script src="/contribute-sigml-edit.js?v=20261207"></script>
+  <script src="/contribute-preview.js?v=20261207"></script>
+  <script src="/contribute-walkthrough.js?v=20261207"></script>
+  <script src="/contribute-submit.js?v=20261207"></script>
+  <script src="/contribute.js?v=20261207"></script>
 
-  <script src="/nav.js"></script>
+  <script src="/nav.js?v=20261207"></script>
 
   <!-- Graceful-degradation probe. Hits the chat2hamnosys liveness route
        once on load; if the backend is not reachable (network error, 404
@@ -1511,13 +1453,6 @@
     // and renders a secondary "More languages" chip row, replacing the
     // old <select>-only UI.
     (function () {
-      var FLAGS = {
-        bsl:'🇬🇧', asl:'🇺🇸', dgs:'🇩🇪', lsf:'🇫🇷', lse:'🇪🇸',
-        pjm:'🇵🇱', gsl:'🇬🇷', rsl:'🇷🇺', ngt:'🇳🇱', fsl:'🇵🇭',
-        isl:'🇮🇳', vsl:'🇻🇳', algerian:'🇩🇿', bangla:'🇧🇩', kurdish:'🇮🇶',
-        ksl:'🇰🇿', usl:'🇺🇦', tid:'🇹🇷', jsl:'🇯🇵', kvk:'🇰🇷',
-        csl:'🇨🇳', arsl:'🌍', msl:'🇲🇳', zei:'🇮🇷'
-      };
       var primaryCodes = ['bsl','asl','dgs','lsf'];
 
       function allChips() {
@@ -1616,10 +1551,9 @@
             if (lang.group === 'rare') btn.classList.add('qs__chip--rare');
             btn.dataset.lang = lang.code;
             var seedTag = lang.data_completeness === 'seed'
-              ? '<span class="qs__chip-tag" aria-label="Seed language — first contributors welcome">seed</span>'
+              ? '<span class="qs__chip-tag" aria-label="Seed language, open to first contributions">Seed</span>'
               : '';
             btn.innerHTML =
-              '<span class="qs__chip-flag" aria-hidden="true">' + (FLAGS[lang.code] || '🏳️') + '</span>' +
               '<span class="qs__chip-body">' +
                 '<span class="qs__chip-code">' + lang.code.toUpperCase() + '</span>' +
                 '<span class="qs__chip-name">' + (lang.english_name || lang.name || lang.code) + '</span>' +
@@ -1637,7 +1571,7 @@
           if (groups.rare.length) {
             var heading = document.createElement('p');
             heading.className = 'qs__chips-heading';
-            heading.textContent = 'Rare / emerging — first contributors welcome';
+            heading.textContent = 'Rare and emerging sign languages, open to first contributions';
             moreHost.appendChild(heading);
             groups.rare.forEach(function (lang) {
               var btn = renderChip(lang);
@@ -1728,13 +1662,13 @@
           motivation: (data.get('motivation') || '').toString().trim(),
           website: (data.get('website') || '').toString()
         };
-        if (!payload.name) { setError('Please enter the sign language name.'); return; }
+        if (!payload.name) { setError('Enter the name of the sign language.'); return; }
         if (!/^[a-z]{3}$/.test(payload.iso_639_3)) {
           setError('ISO code must be 3 lowercase letters.');
           return;
         }
         if (!payload.motivation) {
-          setError('Please share a one-line reason.');
+          setError('Add a one-line reason for this language.');
           return;
         }
         if (submit) submit.disabled = true;
@@ -1757,13 +1691,13 @@
           }
           var msg = (res.body && res.body.error && res.body.error.message)
             ? res.body.error.message
-            : 'Submission failed. Please try again.';
+            : 'The suggestion could not be sent. Try again.';
           if (res.status === 429) {
-            msg = "You've sent a few suggestions already — please try again in a minute.";
+            msg = 'You have sent several suggestions. Wait a minute and try again.';
           }
           setError(msg);
         }).catch(function () {
-          setError('Network error. Please try again.');
+          setError('Network error. Check your connection and try again.');
         }).finally(function () {
           if (submit) submit.disabled = false;
         });
@@ -1811,7 +1745,7 @@
         if (!rows || !rows.length) {
           var empty = document.createElement('li');
           empty.className = 'proposals-admin-empty';
-          empty.textContent = '(no proposals)';
+          empty.textContent = 'No proposals.';
           rowsEl.appendChild(empty);
           return;
         }
@@ -1820,7 +1754,7 @@
           li.className = 'proposals-admin-row';
           var triage = p.triage_unknown_iso ? ' <span class="proposals-admin-triage">unknown ISO</span>' : '';
           var deaf = p.submitter_is_deaf === true
-            ? 'Deaf / hard-of-hearing'
+            ? 'Deaf or hard of hearing'
             : (p.submitter_is_deaf === false ? 'hearing' : 'unspecified');
           li.innerHTML =
             '<div class="proposals-admin-head">' +
@@ -1829,12 +1763,12 @@
               triage +
               ' <span class="proposals-admin-status">[' + escapeHtml(p.status) + ']</span>' +
             '</div>' +
-            (p.endonym ? '<div>endonym: ' + escapeHtml(p.endonym) + '</div>' : '') +
-            (p.region ? '<div>region: ' + escapeHtml(p.region) + '</div>' : '') +
-            (p.corpus_url ? '<div>corpus: <a href="' + escapeHtml(p.corpus_url) + '" rel="noopener" target="_blank">' + escapeHtml(p.corpus_url) + '</a></div>' : '') +
-            '<div>submitter: ' + escapeHtml(deaf) + '</div>' +
-            '<div>motivation: ' + escapeHtml(p.motivation) + '</div>' +
-            (p.notes ? '<div>notes: ' + escapeHtml(p.notes) + '</div>' : '') +
+            (p.endonym ? '<div>Endonym: ' + escapeHtml(p.endonym) + '</div>' : '') +
+            (p.region ? '<div>Region: ' + escapeHtml(p.region) + '</div>' : '') +
+            (p.corpus_url ? '<div>Corpus: <a href="' + escapeHtml(p.corpus_url) + '" rel="noopener" target="_blank">' + escapeHtml(p.corpus_url) + '</a></div>' : '') +
+            '<div>Submitter: ' + escapeHtml(deaf) + '</div>' +
+            '<div>Motivation: ' + escapeHtml(p.motivation) + '</div>' +
+            (p.notes ? '<div>Notes: ' + escapeHtml(p.notes) + '</div>' : '') +
             '<div class="proposals-admin-actions">' +
               '<button type="button" data-action="accept" data-id="' + escapeHtml(p.id) + '">Accept</button>' +
               '<button type="button" data-action="reject" data-id="' + escapeHtml(p.id) + '">Reject</button>' +
@@ -1857,7 +1791,7 @@
           })
           .then(function (res) {
             if (!res.ok) {
-              setError((res.body && res.body.error && res.body.error.message) || 'Failed to load.');
+              setError((res.body && res.body.error && res.body.error.message) || 'The queue could not be loaded.');
               listEl.hidden = true;
               return;
             }
@@ -1885,7 +1819,7 @@
         if (!action || !id) return;
         var notes = '';
         if (action !== 'accept') {
-          notes = window.prompt('Notes (optional, maintainer-only):') || '';
+          notes = window.prompt('Notes (optional, seen only by maintainers):') || '';
         }
         var url = '/api/chat2hamnosys/admin/language-proposals/' + encodeURIComponent(id) + '/' + action;
         fetch(url, {
@@ -1896,7 +1830,7 @@
           return r.json().then(function (body) { return { ok: r.ok, status: r.status, body: body }; });
         }).then(function (res) {
           if (!res.ok) {
-            setError((res.body && res.body.error && res.body.error.message) || 'Action failed.');
+            setError((res.body && res.body.error && res.body.error.message) || 'The action could not be completed.');
             return;
           }
           if (action === 'accept' && res.body && res.body.seed_snippet) {

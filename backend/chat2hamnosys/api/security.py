@@ -237,7 +237,7 @@ def moderate_user_facing_text(
         return text
     if blocked:
         logger.warning("moderation blocked user-facing text (len=%d)", len(text))
-        return "Sorry — I couldn't generate a suitable response. Please try again."
+        return "I could not generate a suitable response. Try again."
     return text
 
 

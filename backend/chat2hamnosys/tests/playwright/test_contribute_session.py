@@ -66,9 +66,9 @@ def test_language_header_and_session_url(c2h_server: str) -> None:
             )
             expect(page.locator("#contextGloss")).to_have_text("No sign selected")
             expect(page.locator("#contextState")).to_have_text("Draft")
-            # No session yet — short id shows the placeholder em-dash, copy
-            # affordance is hidden.
-            expect(page.locator("#contextSessionId")).to_have_text("—")
+            # No session yet: the short id shows the "No session yet"
+            # placeholder, copy affordance is hidden.
+            expect(page.locator("#contextSessionId")).to_have_text("No session yet")
             expect(page.locator("#contextCopyBtn")).to_be_hidden()
 
             # ---- (c) Dummy description submission populates session id ----

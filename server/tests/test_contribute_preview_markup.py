@@ -125,7 +125,8 @@ def test_preview_css_declares_stage_aspect_ratio_and_backdrop(client: TestClient
     assert 'aspect-ratio: 16 / 9' in css
     assert '.avatar-backdrop' in css
     # Backdrop color must be a light tone (not the CWASA default blue).
-    assert '#e9e6df' in css
+    # The value lives in tokens.css (--kozha-color-surface-avatar, #e6e9ed).
+    assert 'var(--kozha-color-surface-avatar)' in css
     # Fallback + pulse styles the controller toggles via hidden.
     assert '.avatar-fallback' in css
     assert '.avatar-pulse' in css

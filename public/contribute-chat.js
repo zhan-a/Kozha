@@ -58,7 +58,7 @@
   }
 
   var COPY = {
-    get CLARIFICATION_LABEL()          { return tr('contribute.chat.clarification_label', 'Sign wizard'); },
+    get CLARIFICATION_LABEL()          { return tr('contribute.chat.clarification_label', 'Kozha'); },
     get ERROR_LABEL()                  { return tr('contribute.chat.error_label', 'Error:'); },
     get NOTICE_LABEL()                 { return tr('contribute.chat.notice_label', 'Notice:'); },
     get INPUT_LABEL_ANSWER()           { return tr('contribute.chat.input_label_answer', 'Your answer'); },
@@ -66,24 +66,24 @@
     get INPUT_PLACEHOLDER_ANSWER()     { return tr('contribute.chat.input_placeholder_answer', 'Type your answer…'); },
     get INPUT_PLACEHOLDER_CORRECTION() { return tr('contribute.chat.input_placeholder_correction', 'Type a correction…'); },
     get INPUT_PLACEHOLDER_GENERATING() { return tr('contribute.chat.input_placeholder_generating', 'Generating sign…'); },
-    get CORRECTION_HINT()              { return tr('contribute.chat.correction_hint', 'Just describe what should change. Clicking a body region is optional.'); },
-    get REPLY_USER_QUESTION()          { return tr('contribute.chat.reply_user_question', "I can only ask about this sign. If you'd like to learn HamNoSys, see the docs link below."); },
+    get CORRECTION_HINT()              { return tr('contribute.chat.correction_hint', 'Describe what should change. Selecting a body region on the preview is optional.'); },
+    get REPLY_USER_QUESTION()          { return tr('contribute.chat.reply_user_question', 'This chat only asks questions about the sign you are adding. To learn HamNoSys, see the documentation link below.'); },
     get GENERATING_MSG()               { return tr('contribute.chat.generating_msg', 'Enough information to draft the sign. Preparing preview.'); },
-    get READY_MSG()                    { return tr('contribute.chat.ready_msg', 'Draft is ready. Review the preview below and either submit or describe a correction.'); },
-    get ERROR_MSG()                    { return tr('contribute.chat.error_msg', 'The AI had trouble generating a follow-up. Your answer was saved — try rephrasing, or submit the draft as-is and let the reviewer fill any gaps.'); },
+    get READY_MSG()                    { return tr('contribute.chat.ready_msg', 'The draft is ready. Check the preview below, then submit it or describe a correction.'); },
+    get ERROR_MSG()                    { return tr('contribute.chat.error_msg', 'The model could not write a follow-up question. Your answer was saved. Rephrase it and send it again, or submit the draft as-is and let a reviewer fill any gaps.'); },
     get GENERATION_FAILED_DEBUG()      { return tr('contribute.chat.generation_failed_debug', 'Generator detail: '); },
     get RETRY_BUTTON()                 { return tr('contribute.chat.retry', 'Try again'); },
-    get CORRECTION_WORKING()           { return tr('contribute.chat.correction_working', 'Working on your correction — the avatar will update once the new sign is ready.'); },
-    get GATEWAY_TIMEOUT_PATIENCE()     { return tr('contribute.chat.gateway_timeout_patience', 'The model is still thinking — the request took longer than the proxy allows. The new sign will appear here automatically when it lands. You can keep using the page.'); },
-    get DESCRIBE_THINKING()            { return tr('contribute.chat.describe_thinking', 'Reading your description and preparing the first clarification — reasoning models take ~20–60 s on the first call.'); },
+    get CORRECTION_WORKING()           { return tr('contribute.chat.correction_working', 'Working on your correction. The avatar will update when the new sign is ready.'); },
+    get GATEWAY_TIMEOUT_PATIENCE()     { return tr('contribute.chat.gateway_timeout_patience', 'The model is still working. The request took longer than the proxy allows. The new sign will appear here when it is ready. You can keep using the page.'); },
+    get DESCRIBE_THINKING()            { return tr('contribute.chat.describe_thinking', 'Reading your description and preparing the first question. Reasoning models take about 20 to 60 seconds on the first request.'); },
     get GENERATION_CANDIDATE_LABEL()   { return tr('contribute.chat.generation_candidate_label', 'Tried candidate: '); },
     get GENERATION_PATH_LABEL()        { return tr('contribute.chat.generation_path_label', 'Generation path: '); },
-    get ERROR_RATE_LIMITED()           { return tr('contribute.chat.error_rate_limited', "You're sending requests faster than the server can process. Wait a moment and try again."); },
-    get ERROR_INJECTION_REJECTED()     { return tr('contribute.chat.error_injection_rejected', "We didn't interpret this as a sign description. Please describe only the sign itself."); },
-    get ERROR_BUDGET()                 { return tr('contribute.chat.error_budget', "Today's shared AI quota is used up. Your draft is saved — you can submit it as-is, or come back tomorrow to continue."); },
-    get ERROR_MODEL_UNAVAILABLE()      { return tr('contribute.chat.error_model_unavailable', "The AI model is temporarily unavailable. Your draft is saved — please retry in a minute."); },
-    get PROGRESS_THINKING()            { return tr('contribute.chat.progress_thinking', 'Thinking…'); },
-    get PROGRESS_CONTACTING()          { return tr('contribute.chat.progress_contacting', 'Contacting the AI…'); },
+    get ERROR_RATE_LIMITED()           { return tr('contribute.chat.error_rate_limited', 'You are sending requests faster than the server can process them. Wait a moment and try again.'); },
+    get ERROR_INJECTION_REJECTED()     { return tr('contribute.chat.error_injection_rejected', 'This text was not read as a description of a sign. Describe only the sign itself.'); },
+    get ERROR_BUDGET()                 { return tr('contribute.chat.error_budget', "Today's shared AI quota is used up. Your draft is saved. You can submit it as-is, or come back tomorrow to continue."); },
+    get ERROR_MODEL_UNAVAILABLE()      { return tr('contribute.chat.error_model_unavailable', 'The AI model is temporarily unavailable. Your draft is saved. Try again in a minute.'); },
+    get PROGRESS_THINKING()            { return tr('contribute.chat.progress_thinking', 'Working…'); },
+    get PROGRESS_CONTACTING()          { return tr('contribute.chat.progress_contacting', 'Waiting for the model…'); },
   };
 
   var TERMINAL_STATES = { finalized: true, abandoned: true };
@@ -541,7 +541,7 @@
     // a patient notice instead of a hard error, and let the
     // background completion light up the preview when it's ready.
     if (status === 504) {
-      DEBUG.log('chat: 504 from proxy — likely still generating server-side, awaiting SSE');
+      DEBUG.log('chat: 504 from proxy: likely still generating server-side, awaiting SSE');
       appendMessage({ kind: 'system', text: COPY.GATEWAY_TIMEOUT_PATIENCE });
       // Don't surface the hard error and don't fire the auto-retry
       // (which would just re-time-out at the proxy). Keep the chat
@@ -594,7 +594,7 @@
         !chat.autoRetriedGen &&
         chat.lastAction) {
       chat.autoRetriedGen = true;
-      DEBUG.log('chat: /answer or /correct failed — auto-retrying via /generate', {
+      DEBUG.log('chat: /answer or /correct failed: auto-retrying via /generate', {
         kind: chat.lastAction.kind,
         code: code,
       });
@@ -690,7 +690,7 @@
       var lastSystemText = lastSystemMessageText();
       var nextText = (nextQ.text || '').trim();
       if (nextText && nextText === lastSystemText) {
-        DEBUG.log('chat: dedupe — pending question already in log', { field: nextField });
+        DEBUG.log('chat: dedupe: pending question already in log', { field: nextField });
       } else {
         appendMessage({ kind: 'system', text: nextQ.text });
       }
@@ -937,7 +937,7 @@
     if (chat.correctionTarget.label) {
       parts.push(chat.correctionTarget.label);
     }
-    els.targetText.textContent = parts.join(tr('contribute.chat.target_pill_separator', ' • '));
+    els.targetText.textContent = parts.join(tr('contribute.chat.target_pill_separator', ', '));
     els.targetPill.hidden = false;
     // Focus the input so the contributor can start typing the
     // correction right away. The pill stays visible above the

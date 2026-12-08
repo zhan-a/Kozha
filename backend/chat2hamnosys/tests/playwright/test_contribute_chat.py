@@ -194,11 +194,12 @@ def test_chat_panel_renders_two_questions_then_generating(c2h_server: str) -> No
             # First real question is the second system message
             # (index 1); index 0 is the describe-thinking placeholder.
             # The label was renamed from "Clarification:" to "Sign
-            # wizard"; the ::after CSS appends a visual colon that's
-            # not part of textContent, so assert the text form here.
+            # wizard" and then to "Kozha" (the speaker name used in the
+            # walkthrough demo); the ::after CSS appends a visual colon
+            # that's not part of textContent, so assert the text form here.
             first_question_msg = page.locator("#chatLog .chat-msg-system").nth(1)
             expect(first_question_msg.locator(".chat-msg-text")).to_have_text(q1["text"])
-            expect(first_question_msg.locator(".chat-msg-label")).to_have_text("Sign wizard")
+            expect(first_question_msg.locator(".chat-msg-label")).to_have_text("Kozha")
             options_now = page.locator("#chatOptions .chat-option-btn")
             expect(options_now).to_have_count(3)
             expect(options_now.nth(0)).to_have_text("Up")

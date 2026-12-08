@@ -1,6 +1,6 @@
 {
-  "documentTitle": "Progress — Kozha",
-  "pageUrl": "http://127.0.0.1:53446/progress.html",
+  "documentTitle": "Progress | Kozha",
+  "pageUrl": "http://127.0.0.1:63618/progress.html",
   "issues": [
     {
       "code": "WCAG2AA.Principle1.Guideline1_4.1_4_10.C32,C31,C33,C38,SCR34,G206",
@@ -9,76 +9,6 @@
       "message": "This element has \"position: fixed\". This may require scrolling in two dimensions, which is considered a failure of this Success Criterion.",
       "context": "<header class=\"kz-header\" aria-label=\"Main navigation\">\n    <a href=\"/\" class=\"kz-head...</header>",
       "selector": "html > body > header",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 4.5:1.",
-      "context": "<a href=\"/\" class=\"kz-header__logo\">Koz<span>ha</span></a>",
-      "selector": "html > body > header > a",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 4.5:1.",
-      "context": "<span>ha</span>",
-      "selector": "html > body > header > a > span",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 4.5:1.",
-      "context": "<a href=\"/app.html\" class=\"kz-header__link\">Translate</a>",
-      "selector": "html > body > header > ul > li:nth-child(1) > a",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 4.5:1.",
-      "context": "<a href=\"/contribute.html\" class=\"kz-header__link\">Contribute</a>",
-      "selector": "html > body > header > ul > li:nth-child(2) > a",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 4.5:1.",
-      "context": "<a href=\"/progress\" class=\"kz-header__link is-active\" aria-current=\"page\">Progress</a>",
-      "selector": "html > body > header > ul > li:nth-child(3) > a",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 4.5:1.",
-      "context": "<a href=\"/credits\" class=\"kz-header__link\">About</a>",
-      "selector": "html > body > header > ul > li:nth-child(4) > a",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_3.1_3_1.H39.3.NoCaption",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "If this table is a data table, consider using a caption element to the table element to identify this table.",
-      "context": "<table class=\"progress-table\" id=\"progressTable\">\n          <thead>\n            ...</table>",
-      "selector": "#progressTable",
       "runner": "htmlcs",
       "runnerExtras": {}
     },
@@ -197,7 +127,7 @@
       "type": "warning",
       "typeCode": 2,
       "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<a class=\"progress-source-link\" href=\"/credits#bsl\" aria-label=\"Open full citation and license for American Sign Language\">ASL manual alphabet (community-...</a>",
+      "context": "<a class=\"progress-source-link\" href=\"/credits#bsl\" aria-label=\"Open full citation and license for American Sign Language\">ASL-LEX 2.0 phonological coding...</a>",
       "selector": "#progressTableBody > tr:nth-child(11) > td:nth-child(2) > a",
       "runner": "htmlcs",
       "runnerExtras": {}
@@ -217,7 +147,7 @@
       "type": "warning",
       "typeCode": 2,
       "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Arabic Sign Languages (multiple variants)\">seed — pending contributor rese...</a>",
+      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Arabic Sign Languages (multiple variants)\">seed, pending contributor resea...</a>",
       "selector": "#progressTableBody > tr:nth-child(13) > td:nth-child(2) > a",
       "runner": "htmlcs",
       "runnerExtras": {}
@@ -227,7 +157,7 @@
       "type": "warning",
       "typeCode": 2,
       "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Chinese Sign Language\">seed — pending contributor rese...</a>",
+      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Chinese Sign Language\">seed, pending contributor resea...</a>",
       "selector": "#progressTableBody > tr:nth-child(14) > td:nth-child(2) > a",
       "runner": "htmlcs",
       "runnerExtras": {}
@@ -247,7 +177,7 @@
       "type": "warning",
       "typeCode": 2,
       "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Japanese Sign Language\">seed — pending contributor rese...</a>",
+      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Japanese Sign Language\">seed, pending contributor resea...</a>",
       "selector": "#progressTableBody > tr:nth-child(16) > td:nth-child(2) > a",
       "runner": "htmlcs",
       "runnerExtras": {}
@@ -257,7 +187,7 @@
       "type": "warning",
       "typeCode": 2,
       "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Kazakh Sign Language\">seed — pending contributor rese...</a>",
+      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Kazakh Sign Language\">seed, pending contributor resea...</a>",
       "selector": "#progressTableBody > tr:nth-child(17) > td:nth-child(2) > a",
       "runner": "htmlcs",
       "runnerExtras": {}
@@ -267,7 +197,7 @@
       "type": "warning",
       "typeCode": 2,
       "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Korean Sign Language\">seed — pending contributor rese...</a>",
+      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Korean Sign Language\">seed, pending contributor resea...</a>",
       "selector": "#progressTableBody > tr:nth-child(18) > td:nth-child(2) > a",
       "runner": "htmlcs",
       "runnerExtras": {}
@@ -277,7 +207,7 @@
       "type": "warning",
       "typeCode": 2,
       "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Mongolian Sign Language\">seed — pending contributor rese...</a>",
+      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Mongolian Sign Language\">seed, pending contributor resea...</a>",
       "selector": "#progressTableBody > tr:nth-child(19) > td:nth-child(2) > a",
       "runner": "htmlcs",
       "runnerExtras": {}
@@ -287,7 +217,7 @@
       "type": "warning",
       "typeCode": 2,
       "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Persian Sign Language (ZEI)\">seed — pending contributor rese...</a>",
+      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Persian Sign Language (ZEI)\">seed, pending contributor resea...</a>",
       "selector": "#progressTableBody > tr:nth-child(20) > td:nth-child(2) > a",
       "runner": "htmlcs",
       "runnerExtras": {}
@@ -297,7 +227,7 @@
       "type": "warning",
       "typeCode": 2,
       "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Russian Sign Language\">seed — pending contributor rese...</a>",
+      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Russian Sign Language\">seed, pending contributor resea...</a>",
       "selector": "#progressTableBody > tr:nth-child(21) > td:nth-child(2) > a",
       "runner": "htmlcs",
       "runnerExtras": {}
@@ -307,7 +237,7 @@
       "type": "warning",
       "typeCode": 2,
       "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Turkish Sign Language\">seed — pending contributor rese...</a>",
+      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Turkish Sign Language\">seed, pending contributor resea...</a>",
       "selector": "#progressTableBody > tr:nth-child(22) > td:nth-child(2) > a",
       "runner": "htmlcs",
       "runnerExtras": {}
@@ -317,7 +247,7 @@
       "type": "warning",
       "typeCode": 2,
       "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Ukrainian Sign Language\">seed — pending contributor rese...</a>",
+      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Ukrainian Sign Language\">seed, pending contributor resea...</a>",
       "selector": "#progressTableBody > tr:nth-child(23) > td:nth-child(2) > a",
       "runner": "htmlcs",
       "runnerExtras": {}
@@ -427,7 +357,7 @@
       "type": "warning",
       "typeCode": 2,
       "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<a class=\"progress-source-link\" href=\"/credits#bsl\" aria-label=\"Open full citation and license for American Sign Language\">ASL manual alphabet (community-...</a>",
+      "context": "<a class=\"progress-source-link\" href=\"/credits#bsl\" aria-label=\"Open full citation and license for American Sign Language\">ASL-LEX 2.0 phonological coding...</a>",
       "selector": "#progressCards > article:nth-child(11) > div:nth-child(2) > div:nth-child(7) > a",
       "runner": "htmlcs",
       "runnerExtras": {}
@@ -447,7 +377,7 @@
       "type": "warning",
       "typeCode": 2,
       "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Arabic Sign Languages (multiple variants)\">seed — pending contributor rese...</a>",
+      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Arabic Sign Languages (multiple variants)\">seed, pending contributor resea...</a>",
       "selector": "#progressCards > article:nth-child(13) > div:nth-child(2) > div:nth-child(7) > a",
       "runner": "htmlcs",
       "runnerExtras": {}
@@ -457,7 +387,7 @@
       "type": "warning",
       "typeCode": 2,
       "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Chinese Sign Language\">seed — pending contributor rese...</a>",
+      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Chinese Sign Language\">seed, pending contributor resea...</a>",
       "selector": "#progressCards > article:nth-child(14) > div:nth-child(2) > div:nth-child(7) > a",
       "runner": "htmlcs",
       "runnerExtras": {}
@@ -477,7 +407,7 @@
       "type": "warning",
       "typeCode": 2,
       "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Japanese Sign Language\">seed — pending contributor rese...</a>",
+      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Japanese Sign Language\">seed, pending contributor resea...</a>",
       "selector": "#progressCards > article:nth-child(16) > div:nth-child(2) > div:nth-child(7) > a",
       "runner": "htmlcs",
       "runnerExtras": {}
@@ -487,7 +417,7 @@
       "type": "warning",
       "typeCode": 2,
       "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Kazakh Sign Language\">seed — pending contributor rese...</a>",
+      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Kazakh Sign Language\">seed, pending contributor resea...</a>",
       "selector": "#progressCards > article:nth-child(17) > div:nth-child(2) > div:nth-child(7) > a",
       "runner": "htmlcs",
       "runnerExtras": {}
@@ -497,7 +427,7 @@
       "type": "warning",
       "typeCode": 2,
       "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Korean Sign Language\">seed — pending contributor rese...</a>",
+      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Korean Sign Language\">seed, pending contributor resea...</a>",
       "selector": "#progressCards > article:nth-child(18) > div:nth-child(2) > div:nth-child(7) > a",
       "runner": "htmlcs",
       "runnerExtras": {}
@@ -507,7 +437,7 @@
       "type": "warning",
       "typeCode": 2,
       "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Mongolian Sign Language\">seed — pending contributor rese...</a>",
+      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Mongolian Sign Language\">seed, pending contributor resea...</a>",
       "selector": "#progressCards > article:nth-child(19) > div:nth-child(2) > div:nth-child(7) > a",
       "runner": "htmlcs",
       "runnerExtras": {}
@@ -517,7 +447,7 @@
       "type": "warning",
       "typeCode": 2,
       "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Persian Sign Language (ZEI)\">seed — pending contributor rese...</a>",
+      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Persian Sign Language (ZEI)\">seed, pending contributor resea...</a>",
       "selector": "#progressCards > article:nth-child(20) > div:nth-child(2) > div:nth-child(7) > a",
       "runner": "htmlcs",
       "runnerExtras": {}
@@ -527,7 +457,7 @@
       "type": "warning",
       "typeCode": 2,
       "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Russian Sign Language\">seed — pending contributor rese...</a>",
+      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Russian Sign Language\">seed, pending contributor resea...</a>",
       "selector": "#progressCards > article:nth-child(21) > div:nth-child(2) > div:nth-child(7) > a",
       "runner": "htmlcs",
       "runnerExtras": {}
@@ -537,7 +467,7 @@
       "type": "warning",
       "typeCode": 2,
       "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Turkish Sign Language\">seed — pending contributor rese...</a>",
+      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Turkish Sign Language\">seed, pending contributor resea...</a>",
       "selector": "#progressCards > article:nth-child(22) > div:nth-child(2) > div:nth-child(7) > a",
       "runner": "htmlcs",
       "runnerExtras": {}
@@ -547,7 +477,7 @@
       "type": "warning",
       "typeCode": 2,
       "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Ukrainian Sign Language\">seed — pending contributor rese...</a>",
+      "context": "<a class=\"progress-source-link\" href=\"/credits\" aria-label=\"Open full citation and license for Ukrainian Sign Language\">seed, pending contributor resea...</a>",
       "selector": "#progressCards > article:nth-child(23) > div:nth-child(2) > div:nth-child(7) > a",
       "runner": "htmlcs",
       "runnerExtras": {}
