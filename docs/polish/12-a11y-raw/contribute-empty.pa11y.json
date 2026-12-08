@@ -1,6 +1,6 @@
 {
-  "documentTitle": "Contribute a sign — Kozha",
-  "pageUrl": "http://127.0.0.1:53446/contribute.html",
+  "documentTitle": "Contribute a sign | Kozha",
+  "pageUrl": "http://127.0.0.1:63618/contribute.html",
   "issues": [
     {
       "code": "WCAG2AA.Principle1.Guideline1_4.1_4_10.C32,C31,C33,C38,SCR34,G206",
@@ -9,286 +9,6 @@
       "message": "This element has \"position: fixed\". This may require scrolling in two dimensions, which is considered a failure of this Success Criterion.",
       "context": "<header class=\"kz-header\" aria-label=\"Main navigation\">\n    <a href=\"/\" class=\"kz-head...</header>",
       "selector": "html > body > header",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 4.5:1.",
-      "context": "<a href=\"/\" class=\"kz-header__logo\">Koz<span>ha</span></a>",
-      "selector": "html > body > header > a",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 4.5:1.",
-      "context": "<span>ha</span>",
-      "selector": "html > body > header > a > span",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 4.5:1.",
-      "context": "<a href=\"/app.html\" class=\"kz-header__link\" data-i18n=\"common.nav_translate\">Translate</a>",
-      "selector": "html > body > header > ul > li:nth-child(1) > a",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 4.5:1.",
-      "context": "<a href=\"/contribute.html\" class=\"kz-header__link is-active\" aria-current=\"page\" data-i18n=\"common.nav_contribute\">Contribute</a>",
-      "selector": "html > body > header > ul > li:nth-child(2) > a",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 4.5:1.",
-      "context": "<a href=\"/progress\" class=\"kz-header__link\" data-i18n=\"common.nav_progress\">Progress</a>",
-      "selector": "html > body > header > ul > li:nth-child(3) > a",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 4.5:1.",
-      "context": "<a href=\"/credits\" class=\"kz-header__link\" data-i18n=\"common.nav_about\">About</a>",
-      "selector": "html > body > header > ul > li:nth-child(4) > a",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.BgImage",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 4.5:1.",
-      "context": "<span class=\"c2-hero__card-gloss\" id=\"c2-hero-card-gloss\">NAME</span>",
-      "selector": "#c2-hero-card-gloss",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.BgImage",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 4.5:1.",
-      "context": "<p class=\"c2-snapshot-card__rubric\">HamNoSys · BSL · name(v)#1</p>",
-      "selector": "#heroSnapshot > p",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.BgImage",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 4.5:1.",
-      "context": "<span>Reviewed by Deaf signers</span>",
-      "selector": "#main-content > header > aside > div:nth-child(4) > span:nth-child(2)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.BgImage",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 4.5:1.",
-      "context": "<p class=\"c2-walk__kicker\">The flow</p>",
-      "selector": "#main-content > section:nth-child(3) > header > p:nth-child(1)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G145.BgImage",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 3:1.",
-      "context": "<h2 class=\"c2-walk__heading\" id=\"c2-walk-heading\">How a contribution <em>actually...</h2>",
-      "selector": "#c2-walk-heading",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G145.BgImage",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 3:1.",
-      "context": "<em>actually works.</em>",
-      "selector": "#c2-walk-heading > em",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.BgImage",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 4.5:1.",
-      "context": "<p class=\"c2-walk__sub\">Step through the full flow befo...</p>",
-      "selector": "#main-content > section:nth-child(3) > header > p:nth-child(3)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 4.5:1.",
-      "context": "<span class=\"c2-walk__tab-dur\">30 s</span>",
-      "selector": "#c2-tab-1 > span:nth-child(3)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle2.Guideline2_5.2_5_3.F96",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<button type=\"button\" class=\"c2-viz-4__chip\" tabindex=\"0\" data-tag=\"hamceeall\" data-role=\"C-shape using all fingers\" data-category=\"handshape\" aria-label=\"<hamceeall/>: C-shape using all fingers (handshape). Press Enter to inspect.\"><span class=\"c2-v...",
-      "selector": "#walkChipStrip > button:nth-child(1)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle2.Guideline2_5.2_5_3.F96",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<button type=\"button\" class=\"c2-viz-4__chip\" tabindex=\"0\" data-tag=\"hamthumbopenmod\" data-role=\"Thumb away from fingers (open)\" data-category=\"modifier\" aria-label=\"<hamthumbopenmod/>: Thumb away from fingers (open) (modifier). Press Enter to inspect...",
-      "selector": "#walkChipStrip > button:nth-child(2)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle2.Guideline2_5.2_5_3.F96",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<button type=\"button\" class=\"c2-viz-4__chip\" tabindex=\"0\" data-tag=\"hamfingerstraightmod\" data-role=\"Fingers fully straight\" data-category=\"modifier\" aria-label=\"<hamfingerstraightmod/>: Fingers fully straight (modifier). Press Enter to inspect.\"><sp...",
-      "selector": "#walkChipStrip > button:nth-child(3)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle2.Guideline2_5.2_5_3.F96",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<button type=\"button\" class=\"c2-viz-4__chip\" tabindex=\"0\" data-tag=\"hamextfingerul\" data-role=\"Fingers point up-left\" data-category=\"finger dir.\" aria-label=\"<hamextfingerul/>: Fingers point up-left (finger dir.). Press Enter to inspect.\"><span class...",
-      "selector": "#walkChipStrip > button:nth-child(4)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle2.Guideline2_5.2_5_3.F96",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<button type=\"button\" class=\"c2-viz-4__chip\" tabindex=\"0\" data-tag=\"hamlrat\" data-role=\"Locative qualifier (proximity: at the location)\" data-category=\"location mod.\" aria-label=\"<hamlrat/>: Locative qualifier (proximity: at the location) (location m...",
-      "selector": "#walkChipStrip > button:nth-child(7)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle2.Guideline2_5.2_5_3.F96",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<button type=\"button\" class=\"c2-viz-4__chip\" tabindex=\"0\" data-tag=\"hamclose\" data-role=\"Contact: close to the locative surface\" data-category=\"movement mod.\" aria-label=\"<hamclose/>: Contact: close to the locative surface (movement mod.). Press Ente...",
-      "selector": "#walkChipStrip > button:nth-child(8)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle2.Guideline2_5.2_5_3.F96",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<button type=\"button\" class=\"c2-viz-4__chip\" tabindex=\"0\" data-tag=\"hamparbegin\" data-role=\"Parallel-action group: begin\" data-category=\"movement\" aria-label=\"<hamparbegin/>: Parallel-action group: begin (movement). Press Enter to inspect.\"><span cla...",
-      "selector": "#walkChipStrip > button:nth-child(9)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle2.Guideline2_5.2_5_3.F96",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<button type=\"button\" class=\"c2-viz-4__chip\" tabindex=\"0\" data-tag=\"hamreplace\" data-role=\"Replace handshape mid-sign\" data-category=\"movement\" aria-label=\"<hamreplace/>: Replace handshape mid-sign (movement). Press Enter to inspect.\"><span class=\"c2...",
-      "selector": "#walkChipStrip > button:nth-child(11)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle2.Guideline2_5.2_5_3.F96",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<button type=\"button\" class=\"c2-viz-4__chip\" tabindex=\"0\" data-tag=\"hampinchall\" data-role=\"All fingers pinched together with thumb\" data-category=\"handshape\" aria-label=\"<hampinchall/>: All fingers pinched together with thumb (handshape). Press Ente...",
-      "selector": "#walkChipStrip > button:nth-child(12)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle2.Guideline2_5.2_5_3.F96",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<button type=\"button\" class=\"c2-viz-4__chip\" tabindex=\"0\" data-tag=\"hamfingerstraightmod\" data-role=\"Fingers fully straight\" data-category=\"modifier\" aria-label=\"<hamfingerstraightmod/>: Fingers fully straight (modifier). Press Enter to inspect.\"><sp...",
-      "selector": "#walkChipStrip > button:nth-child(13)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle2.Guideline2_5.2_5_3.F96",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "Accessible name for this element does not contain the visible label text. Check that for user interface components with labels that include text or images of text, the name contains the text that is presented visually.",
-      "context": "<button type=\"button\" class=\"c2-viz-4__chip\" tabindex=\"0\" data-tag=\"hamparend\" data-role=\"Parallel-action group: end\" data-category=\"movement\" aria-label=\"<hamparend/>: Parallel-action group: end (movement). Press Enter to inspect.\"><span class=\"c2-v...",
-      "selector": "#walkChipStrip > button:nth-child(14)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.BgImage",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 4.5:1.",
-      "context": "<span class=\"c2-walk__counter\" aria-live=\"polite\"><span id=\"c2-walk-current\">1</s...</span>",
-      "selector": "#main-content > section:nth-child(3) > div > footer > span",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.BgImage",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 4.5:1.",
-      "context": "<span id=\"c2-walk-current\">1</span>",
-      "selector": "#c2-walk-current",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.BgImage",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 4.5:1.",
-      "context": "<button type=\"button\" class=\"c2-walk__nav c2-walk__nav--next\" id=\"c2-walk-next\" aria-label=\"Next step\">Next →</button>",
-      "selector": "#c2-walk-next",
       "runner": "htmlcs",
       "runnerExtras": {}
     },
@@ -303,161 +23,11 @@
       "runnerExtras": {}
     },
     {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 4.5:1.",
-      "context": "<p class=\"qs__kicker\">Pick a language to begin</p>",
-      "selector": "#c2-quickstart > div > p:nth-child(1)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G145.BgImage",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 3:1.",
-      "context": "<h2 class=\"qs__heading\" id=\"qs-heading\">Which sign language<br>are you ...</h2>",
-      "selector": "#qs-heading",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 4.5:1.",
-      "context": "<p class=\"qs__lede\">Tap a language — we'll take you...</p>",
-      "selector": "#c2-quickstart > div > p:nth-child(3)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G145.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 3:1.",
-      "context": "<span class=\"qs__chip-code\">BSL</span>",
-      "selector": "#c2-quickstart > div > div:nth-child(4) > button:nth-child(1) > span:nth-child(2) > span:nth-child(1)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 4.5:1.",
-      "context": "<span class=\"qs__chip-name\">British Sign Language</span>",
-      "selector": "#c2-quickstart > div > div:nth-child(4) > button:nth-child(1) > span:nth-child(2) > span:nth-child(2)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G145.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 3:1.",
-      "context": "<span class=\"qs__chip-code\">ASL</span>",
-      "selector": "#c2-quickstart > div > div:nth-child(4) > button:nth-child(2) > span:nth-child(2) > span:nth-child(1)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 4.5:1.",
-      "context": "<span class=\"qs__chip-name\">American Sign Language</span>",
-      "selector": "#c2-quickstart > div > div:nth-child(4) > button:nth-child(2) > span:nth-child(2) > span:nth-child(2)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G145.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 3:1.",
-      "context": "<span class=\"qs__chip-code\">DGS</span>",
-      "selector": "#c2-quickstart > div > div:nth-child(4) > button:nth-child(3) > span:nth-child(2) > span:nth-child(1)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 4.5:1.",
-      "context": "<span class=\"qs__chip-name\">Deutsche Gebärdensprache</span>",
-      "selector": "#c2-quickstart > div > div:nth-child(4) > button:nth-child(3) > span:nth-child(2) > span:nth-child(2)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G145.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 3:1.",
-      "context": "<span class=\"qs__chip-code\">LSF</span>",
-      "selector": "#c2-quickstart > div > div:nth-child(4) > button:nth-child(4) > span:nth-child(2) > span:nth-child(1)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 4.5:1.",
-      "context": "<span class=\"qs__chip-name\">Langue des Signes Française</span>",
-      "selector": "#c2-quickstart > div > div:nth-child(4) > button:nth-child(4) > span:nth-child(2) > span:nth-child(2)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 4.5:1.",
-      "context": "<span class=\"qs__more-label\">More languages</span>",
-      "selector": "#qsMoreBtn > span:nth-child(2)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 4.5:1.",
-      "context": "<span class=\"qs__more-count\" id=\"qsMoreCount\">(14)</span>",
-      "selector": "#qsMoreCount",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 4.5:1.",
-      "context": "<span class=\"qs__suggest-label\">Don't see your sign language? S...</span>",
-      "selector": "#qsSuggestBtn > span:nth-child(2)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.BgImage",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 4.5:1.",
-      "context": "<a href=\"/progress\" class=\"qs__coverage-link\" data-i18n=\"contribute.language_picker.see_all_languages\">See coverage →</a>",
-      "selector": "#c2-quickstart > div > div:nth-child(6) > a",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
       "code": "WCAG2AA.Principle1.Guideline1_3.1_3_1.H42",
       "type": "warning",
       "typeCode": 2,
       "message": "Heading markup should be used if this content is intended as a heading.",
-      "context": "<p><strong>Thanks — a maintainer w...</p>",
+      "context": "<p><strong>Thanks. A maintainer wi...</p>",
       "selector": "#suggestLanguageThanks > p:nth-child(1)",
       "runner": "htmlcs",
       "runnerExtras": {}
@@ -479,46 +49,6 @@
       "message": "If this selection list contains groups of related options, they should be grouped with optgroup.",
       "context": "<select id=\"pickerSelect\" class=\"field-input\" aria-describedby=\"pickerNote\"><option value=\"\" disabled=\"\">Ch...</select>",
       "selector": "#pickerSelect",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 4.5:1.",
-      "context": "<span class=\"byo-key-summary-text\">Advanced: use your own OpenAI A...</span>",
-      "selector": "#c2-quickstart > div > details > summary > span",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 4.5:1.",
-      "context": "<p class=\"byo-key-lede\">\n              If the shared pr...</p>",
-      "selector": "#c2-quickstart > div > details > div > p",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 4.5:1.",
-      "context": "<label class=\"field-label\" for=\"byoKeyInput\">OpenAI API key</label>",
-      "selector": "#byoKeyForm > label",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 4.5:1.",
-      "context": "<p class=\"byo-key-status field-hint\" id=\"byoKeyStatus\" role=\"status\" aria-live=\"polite\">Using the project key on the se...</p>",
-      "selector": "#byoKeyStatus",
       "runner": "htmlcs",
       "runnerExtras": {}
     },
@@ -577,6 +107,26 @@
       "type": "warning",
       "typeCode": 2,
       "message": "This element has \"position: fixed\". This may require scrolling in two dimensions, which is considered a failure of this Success Criterion.",
+      "context": "<div class=\"c2-replay-modal\" id=\"heroReplayModal\" hidden=\"\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"heroReplayTitle\">\n    <div class=\"c2-replay-moda...</div>",
+      "selector": "#heroReplayModal",
+      "runner": "htmlcs",
+      "runnerExtras": {}
+    },
+    {
+      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_10.C32,C31,C33,C38,SCR34,G206",
+      "type": "warning",
+      "typeCode": 2,
+      "message": "This element has \"position: fixed\". This may require scrolling in two dimensions, which is considered a failure of this Success Criterion.",
+      "context": "<div class=\"c2-replay-modal\" id=\"walkReplayModal\" hidden=\"\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"walkReplayTitle\">\n    <div class=\"c2-replay-moda...</div>",
+      "selector": "#walkReplayModal",
+      "runner": "htmlcs",
+      "runnerExtras": {}
+    },
+    {
+      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_10.C32,C31,C33,C38,SCR34,G206",
+      "type": "warning",
+      "typeCode": 2,
+      "message": "This element has \"position: fixed\". This may require scrolling in two dimensions, which is considered a failure of this Success Criterion.",
       "context": "<div class=\"hint-strip\" id=\"hintStrip\" role=\"status\" hidden=\"\">\n    <span class=\"hint-strip-bo...</div>",
       "selector": "#hintStrip",
       "runner": "htmlcs",
@@ -599,126 +149,6 @@
       "message": "This element has \"position: fixed\". This may require scrolling in two dimensions, which is considered a failure of this Success Criterion.",
       "context": "<aside class=\"kz-debug-panel\" aria-label=\"Debug log\" role=\"log\" aria-live=\"polite\" hidden=\"\"><header class=\"kz-debug-head\"><...</aside>",
       "selector": "html > body > aside",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 4.5:1.",
-      "context": "<span class=\"c2-hero__cta-icon\" aria-hidden=\"true\">→</span>",
-      "selector": "#contributeOpenBtn > span",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G145.BgImage",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 3:1.",
-      "context": "<span class=\"hamnosys c2-snapshot-card__glyphs\" lang=\"zxx\" aria-hidden=\"true\"></span>",
-      "selector": "#heroSnapshot > span",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G145.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 3:1.",
-      "context": "<span class=\"qs__chip-flag\" aria-hidden=\"true\">🇬🇧</span>",
-      "selector": "#c2-quickstart > div > div:nth-child(4) > button:nth-child(1) > span:nth-child(1)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G145.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 3:1.",
-      "context": "<span class=\"qs__chip-arrow\" aria-hidden=\"true\">→</span>",
-      "selector": "#c2-quickstart > div > div:nth-child(4) > button:nth-child(1) > span:nth-child(3)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G145.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 3:1.",
-      "context": "<span class=\"qs__chip-flag\" aria-hidden=\"true\">🇺🇸</span>",
-      "selector": "#c2-quickstart > div > div:nth-child(4) > button:nth-child(2) > span:nth-child(1)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G145.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 3:1.",
-      "context": "<span class=\"qs__chip-arrow\" aria-hidden=\"true\">→</span>",
-      "selector": "#c2-quickstart > div > div:nth-child(4) > button:nth-child(2) > span:nth-child(3)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G145.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 3:1.",
-      "context": "<span class=\"qs__chip-flag\" aria-hidden=\"true\">🇩🇪</span>",
-      "selector": "#c2-quickstart > div > div:nth-child(4) > button:nth-child(3) > span:nth-child(1)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G145.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 3:1.",
-      "context": "<span class=\"qs__chip-arrow\" aria-hidden=\"true\">→</span>",
-      "selector": "#c2-quickstart > div > div:nth-child(4) > button:nth-child(3) > span:nth-child(3)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G145.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 3:1.",
-      "context": "<span class=\"qs__chip-flag\" aria-hidden=\"true\">🇫🇷</span>",
-      "selector": "#c2-quickstart > div > div:nth-child(4) > button:nth-child(4) > span:nth-child(1)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G145.Alpha",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text or background contains transparency. Ensure the contrast ratio between the text and background are at least 3:1.",
-      "context": "<span class=\"qs__chip-arrow\" aria-hidden=\"true\">→</span>",
-      "selector": "#c2-quickstart > div > div:nth-child(4) > button:nth-child(4) > span:nth-child(3)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.BgImage",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 4.5:1.",
-      "context": "<span class=\"qs__more-plus\" aria-hidden=\"true\">+</span>",
-      "selector": "#qsMoreBtn > span:nth-child(1)",
-      "runner": "htmlcs",
-      "runnerExtras": {}
-    },
-    {
-      "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.BgImage",
-      "type": "warning",
-      "typeCode": 2,
-      "message": "This element's text is placed on a background image. Ensure the contrast ratio between the text and all covered parts of the image are at least 4.5:1.",
-      "context": "<span class=\"qs__suggest-plus\" aria-hidden=\"true\">＋</span>",
-      "selector": "#qsSuggestBtn > span:nth-child(1)",
       "runner": "htmlcs",
       "runnerExtras": {}
     }

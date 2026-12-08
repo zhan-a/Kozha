@@ -13,8 +13,8 @@
     "orientationAngle": 0,
     "orientationType": "portrait-primary"
   },
-  "timestamp": "2026-04-26T02:24:55.894Z",
-  "url": "http://127.0.0.1:53446/404.html",
+  "timestamp": "2026-12-08T03:20:10.072Z",
+  "url": "http://127.0.0.1:63618/404.html",
   "toolOptions": {
     "runOnly": {
       "type": "tag",
@@ -368,23 +368,6 @@
       "description": "Ensure <dt> and <dd> elements are contained by a <dl>",
       "help": "<dt> and <dd> elements must be contained by a <dl>",
       "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/dlitem?application=axe-puppeteer",
-      "nodes": []
-    },
-    {
-      "id": "duplicate-id-aria",
-      "impact": null,
-      "tags": [
-        "cat.parsing",
-        "wcag2a",
-        "wcag412",
-        "EN-301-549",
-        "EN-9.4.1.2",
-        "RGAAv4",
-        "RGAA-8.2.1"
-      ],
-      "description": "Ensure every id attribute value used in ARIA and in labels is unique",
-      "help": "IDs used in ARIA and labels must be unique",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/duplicate-id-aria?application=axe-puppeteer",
       "nodes": []
     },
     {
@@ -1102,7 +1085,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<main class=\"not-found\" id=\"main\" role=\"main\">\n    <p class=\"not-found__eyebrow\">404</p>\n    <h1 class=\"not-found__h1\">Page not found.</h1>\n    <p class=\"not-found__body\">That page doesn't exist.</p>\n    <a href=\"/\" class=\"kz-btn-primary\">Return to Kozha</a>\n  </main>",
+          "html": "<main class=\"not-found\" id=\"main\" role=\"main\">",
           "target": [
             "#main"
           ]
@@ -1210,7 +1193,7 @@
             }
           ],
           "impact": null,
-          "html": "<main class=\"not-found\" id=\"main\" role=\"main\">\n    <p class=\"not-found__eyebrow\">404</p>\n    <h1 class=\"not-found__h1\">Page not found.</h1>\n    <p class=\"not-found__body\">That page doesn't exist.</p>\n    <a href=\"/\" class=\"kz-btn-primary\">Return to Kozha</a>\n  </main>",
+          "html": "<main class=\"not-found\" id=\"main\" role=\"main\">",
           "target": [
             "#main"
           ]
@@ -1408,7 +1391,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<main class=\"not-found\" id=\"main\" role=\"main\">\n    <p class=\"not-found__eyebrow\">404</p>\n    <h1 class=\"not-found__h1\">Page not found.</h1>\n    <p class=\"not-found__body\">That page doesn't exist.</p>\n    <a href=\"/\" class=\"kz-btn-primary\">Return to Kozha</a>\n  </main>",
+          "html": "<main class=\"not-found\" id=\"main\" role=\"main\">",
           "target": [
             "#main"
           ]
@@ -1476,7 +1459,7 @@
             }
           ],
           "impact": null,
-          "html": "<main class=\"not-found\" id=\"main\" role=\"main\">\n    <p class=\"not-found__eyebrow\">404</p>\n    <h1 class=\"not-found__h1\">Page not found.</h1>\n    <p class=\"not-found__body\">That page doesn't exist.</p>\n    <a href=\"/\" class=\"kz-btn-primary\">Return to Kozha</a>\n  </main>",
+          "html": "<main class=\"not-found\" id=\"main\" role=\"main\">",
           "target": [
             "#main"
           ]
@@ -1685,27 +1668,27 @@
               "data": null,
               "relatedNodes": [
                 {
-                  "html": "<h1 class=\"not-found__h1\">Page not found.</h1>",
+                  "html": "<h1 class=\"not-found__h1\">Page not found</h1>",
                   "target": [
                     "h1"
                   ]
                 },
                 {
-                  "html": "<h2 class=\"kz-footer__col-title\">Use</h2>",
+                  "html": "<h2 class=\"kz-footer__col-title\" data-i18n=\"common.footer_col_use\">Use</h2>",
                   "target": [
-                    ".kz-footer__col:nth-child(1) > h2"
+                    "h2[data-i18n=\"common.footer_col_use\"]"
                   ]
                 },
                 {
-                  "html": "<h2 class=\"kz-footer__col-title\">Project</h2>",
+                  "html": "<h2 class=\"kz-footer__col-title\" data-i18n=\"common.footer_col_project\">Project</h2>",
                   "target": [
-                    ".kz-footer__col:nth-child(2) > h2"
+                    "h2[data-i18n=\"common.footer_col_project\"]"
                   ]
                 },
                 {
-                  "html": "<h2 class=\"kz-footer__col-title\">Community</h2>",
+                  "html": "<h2 class=\"kz-footer__col-title\" data-i18n=\"common.footer_col_community\">Community</h2>",
                   "target": [
-                    ".kz-footer__col:nth-child(3) > h2"
+                    "h2[data-i18n=\"common.footer_col_community\"]"
                   ]
                 }
               ],
@@ -1717,7 +1700,7 @@
               "data": null,
               "relatedNodes": [
                 {
-                  "html": "<main class=\"not-found\" id=\"main\" role=\"main\">\n    <p class=\"not-found__eyebrow\">404</p>\n    <h1 class=\"not-found__h1\">Page not found.</h1>\n    <p class=\"not-found__body\">That page doesn't exist.</p>\n    <a href=\"/\" class=\"kz-btn-primary\">Return to Kozha</a>\n  </main>",
+                  "html": "<main class=\"not-found\" id=\"main\" role=\"main\">",
                   "target": [
                     "#main"
                   ]
@@ -1761,22 +1744,22 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#1a1612",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 15.98,
-                "fontSize": "16.5pt (22px)",
+                "fgColor": "#101820",
+                "bgColor": "#ffffff",
+                "contrastRatio": 17.89,
+                "fontSize": "13.5pt (18px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.98"
+              "message": "Element has sufficient color contrast of 17.89"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/\" class=\"kz-header__logo\">Koz<span>ha</span></a>",
+          "html": "<a href=\"/\" class=\"kz-header__logo\">Kozha</a>",
           "target": [
             ".kz-header__logo"
           ]
@@ -1786,49 +1769,24 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#b3441b",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 4.96,
-                "fontSize": "16.5pt (22px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 4.96"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<span>ha</span>",
-          "target": [
-            ".kz-header__logo > span"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#36414d",
+                "bgColor": "#ffffff",
+                "contrastRatio": 10.39,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 10.39"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/app.html\" class=\"kz-header__link\">Translate</a>",
+          "html": "<a href=\"/app.html\" class=\"kz-header__link\" data-i18n=\"common.nav_translate\">Translate</a>",
           "target": [
-            ".kz-header__link[href$=\"app.html\"]"
+            ".kz-header__link[data-i18n=\"common.nav_translate\"][href$=\"app.html\"]"
           ]
         },
         {
@@ -1836,24 +1794,24 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#36414d",
+                "bgColor": "#ffffff",
+                "contrastRatio": 10.39,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 10.39"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/contribute.html\" class=\"kz-header__link\">Contribute</a>",
+          "html": "<a href=\"/contribute.html\" class=\"kz-header__link\" data-i18n=\"common.nav_contribute\">Contribute</a>",
           "target": [
-            ".kz-header__link[href$=\"contribute.html\"]"
+            ".kz-header__link[href$=\"contribute.html\"][data-i18n=\"common.nav_contribute\"]"
           ]
         },
         {
@@ -1861,24 +1819,24 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#36414d",
+                "bgColor": "#ffffff",
+                "contrastRatio": 10.39,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 10.39"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/progress\" class=\"kz-header__link\">Progress</a>",
+          "html": "<a href=\"/progress\" class=\"kz-header__link\" data-i18n=\"common.nav_progress\">Progress</a>",
           "target": [
-            ".kz-header__link[href$=\"progress\"]"
+            ".kz-header__link[href$=\"progress\"][data-i18n=\"common.nav_progress\"]"
           ]
         },
         {
@@ -1886,24 +1844,24 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#36414d",
+                "bgColor": "#ffffff",
+                "contrastRatio": 10.39,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 10.39"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/credits\" class=\"kz-header__link\">About</a>",
+          "html": "<a href=\"/credits\" class=\"kz-header__link\" data-i18n=\"common.nav_about\">About</a>",
           "target": [
-            ".kz-header__link[href$=\"credits\"]"
+            "a[data-i18n=\"common.nav_about\"]"
           ]
         },
         {
@@ -1911,47 +1869,22 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#b3441b",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 4.96,
-                "fontSize": "9.0pt (12px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 4.96"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<p class=\"not-found__eyebrow\">404</p>",
-          "target": [
-            ".not-found__eyebrow"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#1a1612",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 15.98,
-                "fontSize": "54.0pt (72px)",
+                "fgColor": "#101820",
+                "bgColor": "#ffffff",
+                "contrastRatio": 17.89,
+                "fontSize": "34.5pt (46px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "3:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.98"
+              "message": "Element has sufficient color contrast of 17.89"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h1 class=\"not-found__h1\">Page not found.</h1>",
+          "html": "<h1 class=\"not-found__h1\">Page not found</h1>",
           "target": [
             "h1"
           ]
@@ -1961,22 +1894,22 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
-                "fontSize": "13.5pt (18px)",
+                "fgColor": "#36414d",
+                "bgColor": "#ffffff",
+                "contrastRatio": 10.39,
+                "fontSize": "12.8pt (17px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 10.39"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"not-found__body\">That page doesn't exist.</p>",
+          "html": "<p class=\"not-found__body\">There is no page at this address (error 404).</p>",
           "target": [
             ".not-found__body"
           ]
@@ -1987,21 +1920,21 @@
               "id": "color-contrast",
               "data": {
                 "fgColor": "#ffffff",
-                "bgColor": "#b3441b",
-                "contrastRatio": 5.58,
-                "fontSize": "12.0pt (16px)",
+                "bgColor": "#0a6a72",
+                "contrastRatio": 6.33,
+                "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 5.58"
+              "message": "Element has sufficient color contrast of 6.33"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/\" class=\"kz-btn-primary\">Return to Kozha</a>",
+          "html": "<a href=\"/\" class=\"kz-btn-primary\">Go to the home page</a>",
           "target": [
             ".kz-btn-primary"
           ]
@@ -2011,22 +1944,47 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#1a1612",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 15.98,
-                "fontSize": "16.5pt (22px)",
+                "fgColor": "#101820",
+                "bgColor": "#ffffff",
+                "contrastRatio": 17.89,
+                "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.98"
+              "message": "Element has sufficient color contrast of 17.89"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/\" class=\"kz-footer__logo\">Koz<span>ha</span></a>",
+          "html": "<a href=\"/app.html\" class=\"kz-btn-secondary\">Open translator</a>",
+          "target": [
+            ".kz-btn-secondary"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#101820",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 16.51,
+                "fontSize": "12.0pt (16px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 16.51"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<a href=\"/\" class=\"kz-footer__logo\">Kozha</a>",
           "target": [
             ".kz-footer__logo"
           ]
@@ -2036,47 +1994,22 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#b3441b",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 4.96,
-                "fontSize": "16.5pt (22px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 4.96"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<span>ha</span>",
-          "target": [
-            ".kz-footer__logo > span"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#5e5c57",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 5.93,
+                "fgColor": "#5a6572",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 5.47,
                 "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 5.93"
+              "message": "Element has sufficient color contrast of 5.47"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"kz-footer__mission\">Open-source translator from text and speech into sign language. Built with the Deaf community.</p>",
+          "html": "<p class=\"kz-footer__mission\" data-i18n=\"common.footer_mission\">Open-source translator from text and speech into sign language.</p>",
           "target": [
             ".kz-footer__mission"
           ]
@@ -2086,49 +2019,24 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#1a1612",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 15.98,
-                "fontSize": "9.0pt (12px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.98"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<h2 class=\"kz-footer__col-title\">Use</h2>",
-          "target": [
-            ".kz-footer__col:nth-child(1) > h2"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#101820",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 16.51,
                 "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 16.51"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/app.html\">Translate</a>",
+          "html": "<h2 class=\"kz-footer__col-title\" data-i18n=\"common.footer_col_use\">Use</h2>",
           "target": [
-            ".kz-footer__col:nth-child(1) > ul > li:nth-child(1) > a[href$=\"app.html\"]"
+            "h2[data-i18n=\"common.footer_col_use\"]"
           ]
         },
         {
@@ -2136,24 +2044,24 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#36414d",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 9.59,
                 "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 9.59"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/contribute.html\">Contribute</a>",
+          "html": "<a href=\"/app.html\" data-i18n=\"common.nav_translate\">Translate</a>",
           "target": [
-            ".kz-footer__col:nth-child(1) > ul > li:nth-child(2) > a[href$=\"contribute.html\"]"
+            ".kz-footer__col:nth-child(1) > ul > li:nth-child(1) > a[data-i18n=\"common.nav_translate\"][href$=\"app.html\"]"
           ]
         },
         {
@@ -2161,49 +2069,24 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#1a1612",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 15.98,
-                "fontSize": "9.0pt (12px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.98"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<h2 class=\"kz-footer__col-title\">Project</h2>",
-          "target": [
-            ".kz-footer__col:nth-child(2) > h2"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#36414d",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 9.59,
                 "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 9.59"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/progress\">Progress</a>",
+          "html": "<a href=\"/contribute.html\" data-i18n=\"common.nav_contribute\">Contribute</a>",
           "target": [
-            "li:nth-child(1) > a[href$=\"progress\"]"
+            ".kz-footer__col:nth-child(1) > ul > li:nth-child(2) > a[href$=\"contribute.html\"][data-i18n=\"common.nav_contribute\"]"
           ]
         },
         {
@@ -2211,24 +2094,24 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#101820",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 16.51,
                 "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 16.51"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/credits\">Credits</a>",
+          "html": "<h2 class=\"kz-footer__col-title\" data-i18n=\"common.footer_col_project\">Project</h2>",
           "target": [
-            "li:nth-child(2) > a[href$=\"credits\"]"
+            "h2[data-i18n=\"common.footer_col_project\"]"
           ]
         },
         {
@@ -2236,22 +2119,72 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#36414d",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 9.59,
                 "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 9.59"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/governance.html\">Governance</a>",
+          "html": "<a href=\"/progress\" data-i18n=\"common.nav_progress\">Progress</a>",
+          "target": [
+            "li:nth-child(1) > a[href$=\"progress\"][data-i18n=\"common.nav_progress\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#36414d",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 9.59,
+                "fontSize": "9.8pt (13px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 9.59"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<a href=\"/credits\" data-i18n=\"common.nav_credits\">Credits</a>",
+          "target": [
+            "a[data-i18n=\"common.nav_credits\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#36414d",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 9.59,
+                "fontSize": "9.8pt (13px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 9.59"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<a href=\"/governance.html\" data-i18n=\"common.nav_governance\">Governance</a>",
           "target": [
             "a[href$=\"governance.html\"]"
           ]
@@ -2261,22 +2194,22 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#36414d",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 9.59,
                 "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 9.59"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/whats-new.html\">What’s new</a>",
+          "html": "<a href=\"/whats-new.html\" data-i18n=\"common.nav_whats_new\">What's new</a>",
           "target": [
             "a[href$=\"whats-new.html\"]"
           ]
@@ -2286,24 +2219,24 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#1a1612",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 15.98,
-                "fontSize": "9.0pt (12px)",
+                "fgColor": "#101820",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 16.51,
+                "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.98"
+              "message": "Element has sufficient color contrast of 16.51"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h2 class=\"kz-footer__col-title\">Community</h2>",
+          "html": "<h2 class=\"kz-footer__col-title\" data-i18n=\"common.footer_col_community\">Community</h2>",
           "target": [
-            ".kz-footer__col:nth-child(3) > h2"
+            "h2[data-i18n=\"common.footer_col_community\"]"
           ]
         },
         {
@@ -2311,16 +2244,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#36414d",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 9.59,
                 "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 9.59"
             }
           ],
           "all": [],
@@ -2336,16 +2269,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
+                "fgColor": "#36414d",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 9.59,
                 "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 9.59"
             }
           ],
           "all": [],
@@ -2361,22 +2294,22 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#5e5c57",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 5.93,
+                "fgColor": "#5a6572",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 5.47,
                 "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 5.93"
+              "message": "Element has sufficient color contrast of 5.47"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"kz-footer__copy\">© 2025–2026 Kozha. Open-source research project.</p>",
+          "html": "<p class=\"kz-footer__copy\" data-i18n=\"landing.footer_copyright\">© 2025 to 2026 Kozha. Open-source research project.</p>",
           "target": [
             ".kz-footer__copy"
           ]
@@ -2386,24 +2319,24 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#5e5c57",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 5.93,
-                "fontSize": "9.0pt (12px)",
+                "fgColor": "#5a6572",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 5.47,
+                "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 5.93"
+              "message": "Element has sufficient color contrast of 5.47"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"kz-footer__os\">Open source on <a href=\"https://github.com/zhan-a/Kozha\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a>.</p>",
+          "html": "<span data-i18n=\"common.footer_open_source\">Open source on</span>",
           "target": [
-            ".kz-footer__os"
+            "span"
           ]
         },
         {
@@ -2411,16 +2344,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3d3630",
-                "bgColor": "#f5f1eb",
-                "contrastRatio": 10.55,
-                "fontSize": "9.0pt (12px)",
+                "fgColor": "#36414d",
+                "bgColor": "#f4f6f8",
+                "contrastRatio": 9.59,
+                "fontSize": "9.8pt (13px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.55"
+              "message": "Element has sufficient color contrast of 9.59"
             }
           ],
           "all": [],
@@ -2473,6 +2406,42 @@
       ]
     },
     {
+      "id": "duplicate-id-aria",
+      "impact": null,
+      "tags": [
+        "cat.parsing",
+        "wcag2a",
+        "wcag412",
+        "EN-301-549",
+        "EN-9.4.1.2",
+        "RGAAv4",
+        "RGAA-8.2.1"
+      ],
+      "description": "Ensure every id attribute value used in ARIA and in labels is unique",
+      "help": "IDs used in ARIA and labels must be unique",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/duplicate-id-aria?application=axe-puppeteer",
+      "nodes": [
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "kzPrimaryNav",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<ul class=\"kz-header__nav\" id=\"kzPrimaryNav\">",
+          "target": [
+            "#kzPrimaryNav"
+          ]
+        }
+      ]
+    },
+    {
       "id": "empty-heading",
       "impact": null,
       "tags": [
@@ -2496,7 +2465,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h1 class=\"not-found__h1\">Page not found.</h1>",
+          "html": "<h1 class=\"not-found__h1\">Page not found</h1>",
           "target": [
             "h1"
           ]
@@ -2514,9 +2483,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h2 class=\"kz-footer__col-title\">Use</h2>",
+          "html": "<h2 class=\"kz-footer__col-title\" data-i18n=\"common.footer_col_use\">Use</h2>",
           "target": [
-            ".kz-footer__col:nth-child(1) > h2"
+            "h2[data-i18n=\"common.footer_col_use\"]"
           ]
         },
         {
@@ -2532,9 +2501,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h2 class=\"kz-footer__col-title\">Project</h2>",
+          "html": "<h2 class=\"kz-footer__col-title\" data-i18n=\"common.footer_col_project\">Project</h2>",
           "target": [
-            ".kz-footer__col:nth-child(2) > h2"
+            "h2[data-i18n=\"common.footer_col_project\"]"
           ]
         },
         {
@@ -2550,9 +2519,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h2 class=\"kz-footer__col-title\">Community</h2>",
+          "html": "<h2 class=\"kz-footer__col-title\" data-i18n=\"common.footer_col_community\">Community</h2>",
           "target": [
-            ".kz-footer__col:nth-child(3) > h2"
+            "h2[data-i18n=\"common.footer_col_community\"]"
           ]
         }
       ]
@@ -2576,7 +2545,7 @@
                 "headingOrder": [
                   {
                     "ancestry": [
-                      "html > body > main:nth-child(3) > h1:nth-child(2)"
+                      "html > body > main:nth-child(3) > h1:nth-child(1)"
                     ],
                     "level": 1
                   },
@@ -2608,7 +2577,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h1 class=\"not-found__h1\">Page not found.</h1>",
+          "html": "<h1 class=\"not-found__h1\">Page not found</h1>",
           "target": [
             "h1"
           ]
@@ -2626,9 +2595,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h2 class=\"kz-footer__col-title\">Use</h2>",
+          "html": "<h2 class=\"kz-footer__col-title\" data-i18n=\"common.footer_col_use\">Use</h2>",
           "target": [
-            ".kz-footer__col:nth-child(1) > h2"
+            "h2[data-i18n=\"common.footer_col_use\"]"
           ]
         },
         {
@@ -2644,9 +2613,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h2 class=\"kz-footer__col-title\">Project</h2>",
+          "html": "<h2 class=\"kz-footer__col-title\" data-i18n=\"common.footer_col_project\">Project</h2>",
           "target": [
-            ".kz-footer__col:nth-child(2) > h2"
+            "h2[data-i18n=\"common.footer_col_project\"]"
           ]
         },
         {
@@ -2662,9 +2631,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h2 class=\"kz-footer__col-title\">Community</h2>",
+          "html": "<h2 class=\"kz-footer__col-title\" data-i18n=\"common.footer_col_community\">Community</h2>",
           "target": [
-            ".kz-footer__col:nth-child(3) > h2"
+            "h2[data-i18n=\"common.footer_col_community\"]"
           ]
         }
       ]
@@ -2839,7 +2808,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<main class=\"not-found\" id=\"main\" role=\"main\">\n    <p class=\"not-found__eyebrow\">404</p>\n    <h1 class=\"not-found__h1\">Page not found.</h1>\n    <p class=\"not-found__body\">That page doesn't exist.</p>\n    <a href=\"/\" class=\"kz-btn-primary\">Return to Kozha</a>\n  </main>",
+          "html": "<main class=\"not-found\" id=\"main\" role=\"main\">",
           "target": [
             "#main"
           ]
@@ -2932,7 +2901,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<main class=\"not-found\" id=\"main\" role=\"main\">\n    <p class=\"not-found__eyebrow\">404</p>\n    <h1 class=\"not-found__h1\">Page not found.</h1>\n    <p class=\"not-found__body\">That page doesn't exist.</p>\n    <a href=\"/\" class=\"kz-btn-primary\">Return to Kozha</a>\n  </main>",
+          "html": "<main class=\"not-found\" id=\"main\" role=\"main\">",
           "target": [
             "#main"
           ]
@@ -2958,7 +2927,7 @@
               "data": null,
               "relatedNodes": [
                 {
-                  "html": "<main class=\"not-found\" id=\"main\" role=\"main\">\n    <p class=\"not-found__eyebrow\">404</p>\n    <h1 class=\"not-found__h1\">Page not found.</h1>\n    <p class=\"not-found__body\">That page doesn't exist.</p>\n    <a href=\"/\" class=\"kz-btn-primary\">Return to Kozha</a>\n  </main>",
+                  "html": "<main class=\"not-found\" id=\"main\" role=\"main\">",
                   "target": [
                     "#main"
                   ]
@@ -3025,7 +2994,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<main class=\"not-found\" id=\"main\" role=\"main\">\n    <p class=\"not-found__eyebrow\">404</p>\n    <h1 class=\"not-found__h1\">Page not found.</h1>\n    <p class=\"not-found__body\">That page doesn't exist.</p>\n    <a href=\"/\" class=\"kz-btn-primary\">Return to Kozha</a>\n  </main>",
+          "html": "<main class=\"not-found\" id=\"main\" role=\"main\">",
           "target": [
             "#main"
           ]
@@ -3099,7 +3068,7 @@
               "data": null,
               "relatedNodes": [
                 {
-                  "html": "<p class=\"kz-footer__os\">Open source on <a href=\"https://github.com/zhan-a/Kozha\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a>.</p>",
+                  "html": "<p class=\"kz-footer__os\"><span data-i18n=\"common.footer_open_source\">Open source on</span> <a href=\"https://github.com/zhan-a/Kozha\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a>.</p>",
                   "target": [
                     ".kz-footer__os"
                   ]
@@ -3189,7 +3158,7 @@
             }
           ],
           "impact": null,
-          "html": "<a href=\"/\" class=\"kz-header__logo\">Koz<span>ha</span></a>",
+          "html": "<a href=\"/\" class=\"kz-header__logo\">Kozha</a>",
           "target": [
             ".kz-header__logo"
           ]
@@ -3215,9 +3184,9 @@
             }
           ],
           "impact": null,
-          "html": "<a href=\"/app.html\" class=\"kz-header__link\">Translate</a>",
+          "html": "<a href=\"/app.html\" class=\"kz-header__link\" data-i18n=\"common.nav_translate\">Translate</a>",
           "target": [
-            ".kz-header__link[href$=\"app.html\"]"
+            ".kz-header__link[data-i18n=\"common.nav_translate\"][href$=\"app.html\"]"
           ]
         },
         {
@@ -3241,9 +3210,9 @@
             }
           ],
           "impact": null,
-          "html": "<a href=\"/contribute.html\" class=\"kz-header__link\">Contribute</a>",
+          "html": "<a href=\"/contribute.html\" class=\"kz-header__link\" data-i18n=\"common.nav_contribute\">Contribute</a>",
           "target": [
-            ".kz-header__link[href$=\"contribute.html\"]"
+            ".kz-header__link[href$=\"contribute.html\"][data-i18n=\"common.nav_contribute\"]"
           ]
         },
         {
@@ -3267,9 +3236,9 @@
             }
           ],
           "impact": null,
-          "html": "<a href=\"/progress\" class=\"kz-header__link\">Progress</a>",
+          "html": "<a href=\"/progress\" class=\"kz-header__link\" data-i18n=\"common.nav_progress\">Progress</a>",
           "target": [
-            ".kz-header__link[href$=\"progress\"]"
+            ".kz-header__link[href$=\"progress\"][data-i18n=\"common.nav_progress\"]"
           ]
         },
         {
@@ -3293,9 +3262,9 @@
             }
           ],
           "impact": null,
-          "html": "<a href=\"/credits\" class=\"kz-header__link\">About</a>",
+          "html": "<a href=\"/credits\" class=\"kz-header__link\" data-i18n=\"common.nav_about\">About</a>",
           "target": [
-            ".kz-header__link[href$=\"credits\"]"
+            "a[data-i18n=\"common.nav_about\"]"
           ]
         },
         {
@@ -3319,7 +3288,7 @@
             }
           ],
           "impact": null,
-          "html": "<a href=\"/\" class=\"kz-btn-primary\">Return to Kozha</a>",
+          "html": "<a href=\"/\" class=\"kz-btn-primary\">Go to the home page</a>",
           "target": [
             ".kz-btn-primary"
           ]
@@ -3345,7 +3314,33 @@
             }
           ],
           "impact": null,
-          "html": "<a href=\"/\" class=\"kz-footer__logo\">Koz<span>ha</span></a>",
+          "html": "<a href=\"/app.html\" class=\"kz-btn-secondary\">Open translator</a>",
+          "target": [
+            ".kz-btn-secondary"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "focusable-no-name",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is not in tab order or has accessible text"
+            }
+          ],
+          "impact": null,
+          "html": "<a href=\"/\" class=\"kz-footer__logo\">Kozha</a>",
           "target": [
             ".kz-footer__logo"
           ]
@@ -3371,9 +3366,9 @@
             }
           ],
           "impact": null,
-          "html": "<a href=\"/app.html\">Translate</a>",
+          "html": "<a href=\"/app.html\" data-i18n=\"common.nav_translate\">Translate</a>",
           "target": [
-            ".kz-footer__col:nth-child(1) > ul > li:nth-child(1) > a[href$=\"app.html\"]"
+            ".kz-footer__col:nth-child(1) > ul > li:nth-child(1) > a[data-i18n=\"common.nav_translate\"][href$=\"app.html\"]"
           ]
         },
         {
@@ -3397,9 +3392,9 @@
             }
           ],
           "impact": null,
-          "html": "<a href=\"/contribute.html\">Contribute</a>",
+          "html": "<a href=\"/contribute.html\" data-i18n=\"common.nav_contribute\">Contribute</a>",
           "target": [
-            ".kz-footer__col:nth-child(1) > ul > li:nth-child(2) > a[href$=\"contribute.html\"]"
+            ".kz-footer__col:nth-child(1) > ul > li:nth-child(2) > a[href$=\"contribute.html\"][data-i18n=\"common.nav_contribute\"]"
           ]
         },
         {
@@ -3423,9 +3418,9 @@
             }
           ],
           "impact": null,
-          "html": "<a href=\"/progress\">Progress</a>",
+          "html": "<a href=\"/progress\" data-i18n=\"common.nav_progress\">Progress</a>",
           "target": [
-            "li:nth-child(1) > a[href$=\"progress\"]"
+            "li:nth-child(1) > a[href$=\"progress\"][data-i18n=\"common.nav_progress\"]"
           ]
         },
         {
@@ -3449,9 +3444,9 @@
             }
           ],
           "impact": null,
-          "html": "<a href=\"/credits\">Credits</a>",
+          "html": "<a href=\"/credits\" data-i18n=\"common.nav_credits\">Credits</a>",
           "target": [
-            "li:nth-child(2) > a[href$=\"credits\"]"
+            "a[data-i18n=\"common.nav_credits\"]"
           ]
         },
         {
@@ -3475,7 +3470,7 @@
             }
           ],
           "impact": null,
-          "html": "<a href=\"/governance.html\">Governance</a>",
+          "html": "<a href=\"/governance.html\" data-i18n=\"common.nav_governance\">Governance</a>",
           "target": [
             "a[href$=\"governance.html\"]"
           ]
@@ -3501,7 +3496,7 @@
             }
           ],
           "impact": null,
-          "html": "<a href=\"/whats-new.html\">What’s new</a>",
+          "html": "<a href=\"/whats-new.html\" data-i18n=\"common.nav_whats_new\">What's new</a>",
           "target": [
             "a[href$=\"whats-new.html\"]"
           ]
@@ -3615,9 +3610,9 @@
             }
           ],
           "impact": null,
-          "html": "<ul class=\"kz-header__nav\">",
+          "html": "<ul class=\"kz-header__nav\" id=\"kzPrimaryNav\">",
           "target": [
-            ".kz-header__nav"
+            "#kzPrimaryNav"
           ]
         },
         {
@@ -3633,7 +3628,7 @@
             }
           ],
           "impact": null,
-          "html": "<ul>\n            <li><a href=\"/app.html\">Translate</a></li>\n            <li><a href=\"/contribute.html\">Contribute</a></li>\n          </ul>",
+          "html": "<ul>\n            <li><a href=\"/app.html\" data-i18n=\"common.nav_translate\">Translate</a></li>\n            <li><a href=\"/contribute.html\" data-i18n=\"common.nav_contribute\">Contribute</a></li>\n          </ul>",
           "target": [
             ".kz-footer__col:nth-child(1) > ul"
           ]
@@ -3651,7 +3646,7 @@
             }
           ],
           "impact": null,
-          "html": "<ul>\n            <li><a href=\"/progress\">Progress</a></li>\n            <li><a href=\"/credits\">Credits</a></li>\n            <li><a href=\"/governance.html\">Governance</a></li>\n            <li><a href=\"/whats-new.html\">What’s new</a></li>\n          </ul>",
+          "html": "<ul>",
           "target": [
             ".kz-footer__col:nth-child(2) > ul"
           ]
@@ -3705,9 +3700,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li><a href=\"/app.html\" class=\"kz-header__link\">Translate</a></li>",
+          "html": "<li><a href=\"/app.html\" class=\"kz-header__link\" data-i18n=\"common.nav_translate\">Translate</a></li>",
           "target": [
-            ".kz-header__nav > li:nth-child(1)"
+            "#kzPrimaryNav > li:nth-child(1)"
           ]
         },
         {
@@ -3723,9 +3718,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li><a href=\"/contribute.html\" class=\"kz-header__link\">Contribute</a></li>",
+          "html": "<li><a href=\"/contribute.html\" class=\"kz-header__link\" data-i18n=\"common.nav_contribute\">Contribute</a></li>",
           "target": [
-            ".kz-header__nav > li:nth-child(2)"
+            "#kzPrimaryNav > li:nth-child(2)"
           ]
         },
         {
@@ -3741,9 +3736,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li><a href=\"/progress\" class=\"kz-header__link\">Progress</a></li>",
+          "html": "<li><a href=\"/progress\" class=\"kz-header__link\" data-i18n=\"common.nav_progress\">Progress</a></li>",
           "target": [
-            ".kz-header__nav > li:nth-child(3)"
+            "#kzPrimaryNav > li:nth-child(3)"
           ]
         },
         {
@@ -3759,9 +3754,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li><a href=\"/credits\" class=\"kz-header__link\">About</a></li>",
+          "html": "<li><a href=\"/credits\" class=\"kz-header__link\" data-i18n=\"common.nav_about\">About</a></li>",
           "target": [
-            ".kz-header__nav > li:nth-child(4)"
+            "#kzPrimaryNav > li:nth-child(4)"
           ]
         },
         {
@@ -3777,7 +3772,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li><a href=\"/app.html\">Translate</a></li>",
+          "html": "<li><a href=\"/app.html\" data-i18n=\"common.nav_translate\">Translate</a></li>",
           "target": [
             ".kz-footer__col:nth-child(1) > ul > li:nth-child(1)"
           ]
@@ -3795,7 +3790,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li><a href=\"/contribute.html\">Contribute</a></li>",
+          "html": "<li><a href=\"/contribute.html\" data-i18n=\"common.nav_contribute\">Contribute</a></li>",
           "target": [
             ".kz-footer__col:nth-child(1) > ul > li:nth-child(2)"
           ]
@@ -3813,7 +3808,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li><a href=\"/progress\">Progress</a></li>",
+          "html": "<li><a href=\"/progress\" data-i18n=\"common.nav_progress\">Progress</a></li>",
           "target": [
             ".kz-footer__col:nth-child(2) > ul > li:nth-child(1)"
           ]
@@ -3831,7 +3826,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li><a href=\"/credits\">Credits</a></li>",
+          "html": "<li><a href=\"/credits\" data-i18n=\"common.nav_credits\">Credits</a></li>",
           "target": [
             ".kz-footer__col:nth-child(2) > ul > li:nth-child(2)"
           ]
@@ -3849,7 +3844,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li><a href=\"/governance.html\">Governance</a></li>",
+          "html": "<li><a href=\"/governance.html\" data-i18n=\"common.nav_governance\">Governance</a></li>",
           "target": [
             ".kz-footer__col:nth-child(2) > ul > li:nth-child(3)"
           ]
@@ -3867,7 +3862,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li><a href=\"/whats-new.html\">What’s new</a></li>",
+          "html": "<li><a href=\"/whats-new.html\" data-i18n=\"common.nav_whats_new\">What's new</a></li>",
           "target": [
             ".kz-footer__col:nth-child(2) > ul > li:nth-child(4)"
           ]
@@ -3997,7 +3992,7 @@
               "data": null,
               "relatedNodes": [
                 {
-                  "html": "<h1 class=\"not-found__h1\">Page not found.</h1>",
+                  "html": "<h1 class=\"not-found__h1\">Page not found</h1>",
                   "target": [
                     "h1"
                   ]
@@ -4084,7 +4079,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/\" class=\"kz-header__logo\">Koz<span>ha</span></a>",
+          "html": "<a href=\"/\" class=\"kz-header__logo\">Kozha</a>",
           "target": [
             ".kz-header__logo"
           ]
@@ -4104,9 +4099,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span>ha</span>",
+          "html": "<ul class=\"kz-header__nav\" id=\"kzPrimaryNav\">",
           "target": [
-            ".kz-header__logo > span"
+            "#kzPrimaryNav"
           ]
         },
         {
@@ -4124,9 +4119,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<ul class=\"kz-header__nav\">",
+          "html": "<li><a href=\"/app.html\" class=\"kz-header__link\" data-i18n=\"common.nav_translate\">Translate</a></li>",
           "target": [
-            ".kz-header__nav"
+            "#kzPrimaryNav > li:nth-child(1)"
           ]
         },
         {
@@ -4144,9 +4139,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li><a href=\"/app.html\" class=\"kz-header__link\">Translate</a></li>",
+          "html": "<a href=\"/app.html\" class=\"kz-header__link\" data-i18n=\"common.nav_translate\">Translate</a>",
           "target": [
-            ".kz-header__nav > li:nth-child(1)"
+            ".kz-header__link[data-i18n=\"common.nav_translate\"][href$=\"app.html\"]"
           ]
         },
         {
@@ -4164,9 +4159,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/app.html\" class=\"kz-header__link\">Translate</a>",
+          "html": "<li><a href=\"/contribute.html\" class=\"kz-header__link\" data-i18n=\"common.nav_contribute\">Contribute</a></li>",
           "target": [
-            ".kz-header__link[href$=\"app.html\"]"
+            "#kzPrimaryNav > li:nth-child(2)"
           ]
         },
         {
@@ -4184,9 +4179,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li><a href=\"/contribute.html\" class=\"kz-header__link\">Contribute</a></li>",
+          "html": "<a href=\"/contribute.html\" class=\"kz-header__link\" data-i18n=\"common.nav_contribute\">Contribute</a>",
           "target": [
-            ".kz-header__nav > li:nth-child(2)"
+            ".kz-header__link[href$=\"contribute.html\"][data-i18n=\"common.nav_contribute\"]"
           ]
         },
         {
@@ -4204,9 +4199,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/contribute.html\" class=\"kz-header__link\">Contribute</a>",
+          "html": "<li><a href=\"/progress\" class=\"kz-header__link\" data-i18n=\"common.nav_progress\">Progress</a></li>",
           "target": [
-            ".kz-header__link[href$=\"contribute.html\"]"
+            "#kzPrimaryNav > li:nth-child(3)"
           ]
         },
         {
@@ -4224,9 +4219,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li><a href=\"/progress\" class=\"kz-header__link\">Progress</a></li>",
+          "html": "<a href=\"/progress\" class=\"kz-header__link\" data-i18n=\"common.nav_progress\">Progress</a>",
           "target": [
-            ".kz-header__nav > li:nth-child(3)"
+            ".kz-header__link[href$=\"progress\"][data-i18n=\"common.nav_progress\"]"
           ]
         },
         {
@@ -4244,9 +4239,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/progress\" class=\"kz-header__link\">Progress</a>",
+          "html": "<li><a href=\"/credits\" class=\"kz-header__link\" data-i18n=\"common.nav_about\">About</a></li>",
           "target": [
-            ".kz-header__link[href$=\"progress\"]"
+            "#kzPrimaryNav > li:nth-child(4)"
           ]
         },
         {
@@ -4264,9 +4259,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li><a href=\"/credits\" class=\"kz-header__link\">About</a></li>",
+          "html": "<a href=\"/credits\" class=\"kz-header__link\" data-i18n=\"common.nav_about\">About</a>",
           "target": [
-            ".kz-header__nav > li:nth-child(4)"
+            "a[data-i18n=\"common.nav_about\"]"
           ]
         },
         {
@@ -4284,27 +4279,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/credits\" class=\"kz-header__link\">About</a>",
-          "target": [
-            ".kz-header__link[href$=\"credits\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "region",
-              "data": {
-                "isIframe": false
-              },
-              "relatedNodes": [],
-              "impact": "moderate",
-              "message": "All page content is contained by landmarks"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<main class=\"not-found\" id=\"main\" role=\"main\">\n    <p class=\"not-found__eyebrow\">404</p>\n    <h1 class=\"not-found__h1\">Page not found.</h1>\n    <p class=\"not-found__body\">That page doesn't exist.</p>\n    <a href=\"/\" class=\"kz-btn-primary\">Return to Kozha</a>\n  </main>",
+          "html": "<main class=\"not-found\" id=\"main\" role=\"main\">",
           "target": [
             "#main"
           ]
@@ -4324,27 +4299,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"not-found__eyebrow\">404</p>",
-          "target": [
-            ".not-found__eyebrow"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "region",
-              "data": {
-                "isIframe": false
-              },
-              "relatedNodes": [],
-              "impact": "moderate",
-              "message": "All page content is contained by landmarks"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<h1 class=\"not-found__h1\">Page not found.</h1>",
+          "html": "<h1 class=\"not-found__h1\">Page not found</h1>",
           "target": [
             "h1"
           ]
@@ -4364,7 +4319,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"not-found__body\">That page doesn't exist.</p>",
+          "html": "<p class=\"not-found__body\">There is no page at this address (error 404).</p>",
           "target": [
             ".not-found__body"
           ]
@@ -4384,9 +4339,49 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/\" class=\"kz-btn-primary\">Return to Kozha</a>",
+          "html": "<div class=\"not-found__links\">\n      <a href=\"/\" class=\"kz-btn-primary\">Go to the home page</a>\n      <a href=\"/app.html\" class=\"kz-btn-secondary\">Open translator</a>\n    </div>",
+          "target": [
+            ".not-found__links"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "region",
+              "data": {
+                "isIframe": false
+              },
+              "relatedNodes": [],
+              "impact": "moderate",
+              "message": "All page content is contained by landmarks"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<a href=\"/\" class=\"kz-btn-primary\">Go to the home page</a>",
           "target": [
             ".kz-btn-primary"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "region",
+              "data": {
+                "isIframe": false
+              },
+              "relatedNodes": [],
+              "impact": "moderate",
+              "message": "All page content is contained by landmarks"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<a href=\"/app.html\" class=\"kz-btn-secondary\">Open translator</a>",
+          "target": [
+            ".kz-btn-secondary"
           ]
         },
         {
@@ -4444,7 +4439,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div class=\"kz-footer__brand\">\n        <a href=\"/\" class=\"kz-footer__logo\">Koz<span>ha</span></a>\n        <p class=\"kz-footer__mission\">Open-source translator from text and speech into sign language. Built with the Deaf community.</p>\n      </div>",
+          "html": "<div class=\"kz-footer__brand\">\n        <a href=\"/\" class=\"kz-footer__logo\">Kozha</a>\n        <p class=\"kz-footer__mission\" data-i18n=\"common.footer_mission\">Open-source translator from text and speech into sign language.</p>\n      </div>",
           "target": [
             ".kz-footer__brand"
           ]
@@ -4464,7 +4459,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/\" class=\"kz-footer__logo\">Koz<span>ha</span></a>",
+          "html": "<a href=\"/\" class=\"kz-footer__logo\">Kozha</a>",
           "target": [
             ".kz-footer__logo"
           ]
@@ -4484,27 +4479,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span>ha</span>",
-          "target": [
-            ".kz-footer__logo > span"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "region",
-              "data": {
-                "isIframe": false
-              },
-              "relatedNodes": [],
-              "impact": "moderate",
-              "message": "All page content is contained by landmarks"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<p class=\"kz-footer__mission\">Open-source translator from text and speech into sign language. Built with the Deaf community.</p>",
+          "html": "<p class=\"kz-footer__mission\" data-i18n=\"common.footer_mission\">Open-source translator from text and speech into sign language.</p>",
           "target": [
             ".kz-footer__mission"
           ]
@@ -4544,7 +4519,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div class=\"kz-footer__col\">\n          <h2 class=\"kz-footer__col-title\">Use</h2>\n          <ul>\n            <li><a href=\"/app.html\">Translate</a></li>\n            <li><a href=\"/contribute.html\">Contribute</a></li>\n          </ul>\n        </div>",
+          "html": "<div class=\"kz-footer__col\">",
           "target": [
             ".kz-footer__col:nth-child(1)"
           ]
@@ -4564,9 +4539,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h2 class=\"kz-footer__col-title\">Use</h2>",
+          "html": "<h2 class=\"kz-footer__col-title\" data-i18n=\"common.footer_col_use\">Use</h2>",
           "target": [
-            ".kz-footer__col:nth-child(1) > h2"
+            "h2[data-i18n=\"common.footer_col_use\"]"
           ]
         },
         {
@@ -4584,7 +4559,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<ul>\n            <li><a href=\"/app.html\">Translate</a></li>\n            <li><a href=\"/contribute.html\">Contribute</a></li>\n          </ul>",
+          "html": "<ul>\n            <li><a href=\"/app.html\" data-i18n=\"common.nav_translate\">Translate</a></li>\n            <li><a href=\"/contribute.html\" data-i18n=\"common.nav_contribute\">Contribute</a></li>\n          </ul>",
           "target": [
             ".kz-footer__col:nth-child(1) > ul"
           ]
@@ -4604,7 +4579,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li><a href=\"/app.html\">Translate</a></li>",
+          "html": "<li><a href=\"/app.html\" data-i18n=\"common.nav_translate\">Translate</a></li>",
           "target": [
             ".kz-footer__col:nth-child(1) > ul > li:nth-child(1)"
           ]
@@ -4624,9 +4599,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/app.html\">Translate</a>",
+          "html": "<a href=\"/app.html\" data-i18n=\"common.nav_translate\">Translate</a>",
           "target": [
-            ".kz-footer__col:nth-child(1) > ul > li:nth-child(1) > a[href$=\"app.html\"]"
+            ".kz-footer__col:nth-child(1) > ul > li:nth-child(1) > a[data-i18n=\"common.nav_translate\"][href$=\"app.html\"]"
           ]
         },
         {
@@ -4644,7 +4619,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li><a href=\"/contribute.html\">Contribute</a></li>",
+          "html": "<li><a href=\"/contribute.html\" data-i18n=\"common.nav_contribute\">Contribute</a></li>",
           "target": [
             ".kz-footer__col:nth-child(1) > ul > li:nth-child(2)"
           ]
@@ -4664,9 +4639,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/contribute.html\">Contribute</a>",
+          "html": "<a href=\"/contribute.html\" data-i18n=\"common.nav_contribute\">Contribute</a>",
           "target": [
-            ".kz-footer__col:nth-child(1) > ul > li:nth-child(2) > a[href$=\"contribute.html\"]"
+            ".kz-footer__col:nth-child(1) > ul > li:nth-child(2) > a[href$=\"contribute.html\"][data-i18n=\"common.nav_contribute\"]"
           ]
         },
         {
@@ -4704,9 +4679,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h2 class=\"kz-footer__col-title\">Project</h2>",
+          "html": "<h2 class=\"kz-footer__col-title\" data-i18n=\"common.footer_col_project\">Project</h2>",
           "target": [
-            ".kz-footer__col:nth-child(2) > h2"
+            "h2[data-i18n=\"common.footer_col_project\"]"
           ]
         },
         {
@@ -4724,7 +4699,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<ul>\n            <li><a href=\"/progress\">Progress</a></li>\n            <li><a href=\"/credits\">Credits</a></li>\n            <li><a href=\"/governance.html\">Governance</a></li>\n            <li><a href=\"/whats-new.html\">What’s new</a></li>\n          </ul>",
+          "html": "<ul>",
           "target": [
             ".kz-footer__col:nth-child(2) > ul"
           ]
@@ -4744,7 +4719,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li><a href=\"/progress\">Progress</a></li>",
+          "html": "<li><a href=\"/progress\" data-i18n=\"common.nav_progress\">Progress</a></li>",
           "target": [
             ".kz-footer__col:nth-child(2) > ul > li:nth-child(1)"
           ]
@@ -4764,9 +4739,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/progress\">Progress</a>",
+          "html": "<a href=\"/progress\" data-i18n=\"common.nav_progress\">Progress</a>",
           "target": [
-            "li:nth-child(1) > a[href$=\"progress\"]"
+            "li:nth-child(1) > a[href$=\"progress\"][data-i18n=\"common.nav_progress\"]"
           ]
         },
         {
@@ -4784,7 +4759,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li><a href=\"/credits\">Credits</a></li>",
+          "html": "<li><a href=\"/credits\" data-i18n=\"common.nav_credits\">Credits</a></li>",
           "target": [
             ".kz-footer__col:nth-child(2) > ul > li:nth-child(2)"
           ]
@@ -4804,9 +4779,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/credits\">Credits</a>",
+          "html": "<a href=\"/credits\" data-i18n=\"common.nav_credits\">Credits</a>",
           "target": [
-            "li:nth-child(2) > a[href$=\"credits\"]"
+            "a[data-i18n=\"common.nav_credits\"]"
           ]
         },
         {
@@ -4824,7 +4799,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li><a href=\"/governance.html\">Governance</a></li>",
+          "html": "<li><a href=\"/governance.html\" data-i18n=\"common.nav_governance\">Governance</a></li>",
           "target": [
             ".kz-footer__col:nth-child(2) > ul > li:nth-child(3)"
           ]
@@ -4844,7 +4819,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/governance.html\">Governance</a>",
+          "html": "<a href=\"/governance.html\" data-i18n=\"common.nav_governance\">Governance</a>",
           "target": [
             "a[href$=\"governance.html\"]"
           ]
@@ -4864,7 +4839,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li><a href=\"/whats-new.html\">What’s new</a></li>",
+          "html": "<li><a href=\"/whats-new.html\" data-i18n=\"common.nav_whats_new\">What's new</a></li>",
           "target": [
             ".kz-footer__col:nth-child(2) > ul > li:nth-child(4)"
           ]
@@ -4884,7 +4859,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/whats-new.html\">What’s new</a>",
+          "html": "<a href=\"/whats-new.html\" data-i18n=\"common.nav_whats_new\">What's new</a>",
           "target": [
             "a[href$=\"whats-new.html\"]"
           ]
@@ -4924,9 +4899,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h2 class=\"kz-footer__col-title\">Community</h2>",
+          "html": "<h2 class=\"kz-footer__col-title\" data-i18n=\"common.footer_col_community\">Community</h2>",
           "target": [
-            ".kz-footer__col:nth-child(3) > h2"
+            "h2[data-i18n=\"common.footer_col_community\"]"
           ]
         },
         {
@@ -5044,7 +5019,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div class=\"kz-footer__meta\">\n        <p class=\"kz-footer__copy\">© 2025–2026 Kozha. Open-source research project.</p>\n        <p class=\"kz-footer__os\">Open source on <a href=\"https://github.com/zhan-a/Kozha\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a>.</p>\n      </div>",
+          "html": "<div class=\"kz-footer__meta\">",
           "target": [
             ".kz-footer__meta"
           ]
@@ -5064,7 +5039,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"kz-footer__copy\">© 2025–2026 Kozha. Open-source research project.</p>",
+          "html": "<p class=\"kz-footer__copy\" data-i18n=\"landing.footer_copyright\">© 2025 to 2026 Kozha. Open-source research project.</p>",
           "target": [
             ".kz-footer__copy"
           ]
@@ -5084,9 +5059,29 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"kz-footer__os\">Open source on <a href=\"https://github.com/zhan-a/Kozha\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a>.</p>",
+          "html": "<p class=\"kz-footer__os\"><span data-i18n=\"common.footer_open_source\">Open source on</span> <a href=\"https://github.com/zhan-a/Kozha\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a>.</p>",
           "target": [
             ".kz-footer__os"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "region",
+              "data": {
+                "isIframe": false
+              },
+              "relatedNodes": [],
+              "impact": "moderate",
+              "message": "All page content is contained by landmarks"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<span data-i18n=\"common.footer_open_source\">Open source on</span>",
+          "target": [
+            "span"
           ]
         },
         {
@@ -5162,12 +5157,12 @@
               "id": "target-size",
               "data": {
                 "minSize": 24,
-                "width": 172.1,
-                "height": 34.5
+                "width": 163.8,
+                "height": 37
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Control has sufficient size (172.1px by 34.5px, should be at least 24px by 24px)"
+              "message": "Control has sufficient size (163.8px by 37px, should be at least 24px by 24px)"
             },
             {
               "id": "target-offset",
@@ -5194,12 +5189,12 @@
               "id": "target-size",
               "data": {
                 "minSize": 24,
-                "width": 45.3,
-                "height": 29
+                "width": 51.4,
+                "height": 27
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Control has sufficient size (45.3px by 29px, should be at least 24px by 24px)"
+              "message": "Control has sufficient size (51.4px by 27px, should be at least 24px by 24px)"
             },
             {
               "id": "target-offset",
@@ -5215,7 +5210,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/\" class=\"kz-header__logo\">Koz<span>ha</span></a>",
+          "html": "<a href=\"/\" class=\"kz-header__logo\">Kozha</a>",
           "target": [
             ".kz-header__logo"
           ]
@@ -5226,12 +5221,12 @@
               "id": "target-size",
               "data": {
                 "minSize": 24,
-                "width": 60.3,
+                "width": 59.9,
                 "height": 34.5
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Control has sufficient size (60.3px by 34.5px, should be at least 24px by 24px)"
+              "message": "Control has sufficient size (59.9px by 34.5px, should be at least 24px by 24px)"
             },
             {
               "id": "target-offset",
@@ -5247,9 +5242,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/app.html\" class=\"kz-header__link\">Translate</a>",
+          "html": "<a href=\"/app.html\" class=\"kz-header__link\" data-i18n=\"common.nav_translate\">Translate</a>",
           "target": [
-            ".kz-header__link[href$=\"app.html\"]"
+            ".kz-header__link[data-i18n=\"common.nav_translate\"][href$=\"app.html\"]"
           ]
         },
         {
@@ -5258,12 +5253,12 @@
               "id": "target-size",
               "data": {
                 "minSize": 24,
-                "width": 71.9,
+                "width": 68.3,
                 "height": 34.5
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Control has sufficient size (71.9px by 34.5px, should be at least 24px by 24px)"
+              "message": "Control has sufficient size (68.3px by 34.5px, should be at least 24px by 24px)"
             },
             {
               "id": "target-offset",
@@ -5279,9 +5274,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/contribute.html\" class=\"kz-header__link\">Contribute</a>",
+          "html": "<a href=\"/contribute.html\" class=\"kz-header__link\" data-i18n=\"common.nav_contribute\">Contribute</a>",
           "target": [
-            ".kz-header__link[href$=\"contribute.html\"]"
+            ".kz-header__link[href$=\"contribute.html\"][data-i18n=\"common.nav_contribute\"]"
           ]
         },
         {
@@ -5290,12 +5285,12 @@
               "id": "target-size",
               "data": {
                 "minSize": 24,
-                "width": 57,
+                "width": 56.1,
                 "height": 34.5
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Control has sufficient size (57px by 34.5px, should be at least 24px by 24px)"
+              "message": "Control has sufficient size (56.1px by 34.5px, should be at least 24px by 24px)"
             },
             {
               "id": "target-offset",
@@ -5311,9 +5306,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/progress\" class=\"kz-header__link\">Progress</a>",
+          "html": "<a href=\"/progress\" class=\"kz-header__link\" data-i18n=\"common.nav_progress\">Progress</a>",
           "target": [
-            ".kz-header__link[href$=\"progress\"]"
+            ".kz-header__link[href$=\"progress\"][data-i18n=\"common.nav_progress\"]"
           ]
         },
         {
@@ -5322,12 +5317,12 @@
               "id": "target-size",
               "data": {
                 "minSize": 24,
-                "width": 40.7,
+                "width": 38.6,
                 "height": 34.5
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Control has sufficient size (40.7px by 34.5px, should be at least 24px by 24px)"
+              "message": "Control has sufficient size (38.6px by 34.5px, should be at least 24px by 24px)"
             },
             {
               "id": "target-offset",
@@ -5343,9 +5338,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/credits\" class=\"kz-header__link\">About</a>",
+          "html": "<a href=\"/credits\" class=\"kz-header__link\" data-i18n=\"common.nav_about\">About</a>",
           "target": [
-            ".kz-header__link[href$=\"credits\"]"
+            "a[data-i18n=\"common.nav_about\"]"
           ]
         },
         {
@@ -5354,12 +5349,12 @@
               "id": "target-size",
               "data": {
                 "minSize": 24,
-                "width": 176.8,
-                "height": 49
+                "width": 183.6,
+                "height": 44
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Control has sufficient size (176.8px by 49px, should be at least 24px by 24px)"
+              "message": "Control has sufficient size (183.6px by 44px, should be at least 24px by 24px)"
             },
             {
               "id": "target-offset",
@@ -5375,7 +5370,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/\" class=\"kz-btn-primary\">Return to Kozha</a>",
+          "html": "<a href=\"/\" class=\"kz-btn-primary\">Go to the home page</a>",
           "target": [
             ".kz-btn-primary"
           ]
@@ -5386,12 +5381,12 @@
               "id": "target-size",
               "data": {
                 "minSize": 24,
-                "width": 278.7,
-                "height": 29
+                "width": 149.6,
+                "height": 44
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Control has sufficient size (278.7px by 29px, should be at least 24px by 24px)"
+              "message": "Control has sufficient size (149.6px by 44px, should be at least 24px by 24px)"
             },
             {
               "id": "target-offset",
@@ -5407,7 +5402,39 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/\" class=\"kz-footer__logo\">Koz<span>ha</span></a>",
+          "html": "<a href=\"/app.html\" class=\"kz-btn-secondary\">Open translator</a>",
+          "target": [
+            ".kz-btn-secondary"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "target-size",
+              "data": {
+                "minSize": 24,
+                "width": 250.6,
+                "height": 24
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Control has sufficient size (250.6px by 24px, should be at least 24px by 24px)"
+            },
+            {
+              "id": "target-offset",
+              "data": {
+                "closestOffset": 24,
+                "minOffset": 24
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Target has sufficient space from its closest neighbors. Safe clickable space has a diameter of 24px which is at least 24px."
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<a href=\"/\" class=\"kz-footer__logo\">Kozha</a>",
           "target": [
             ".kz-footer__logo"
           ]
@@ -5428,9 +5455,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/app.html\">Translate</a>",
+          "html": "<a href=\"/app.html\" data-i18n=\"common.nav_translate\">Translate</a>",
           "target": [
-            ".kz-footer__col:nth-child(1) > ul > li:nth-child(1) > a[href$=\"app.html\"]"
+            ".kz-footer__col:nth-child(1) > ul > li:nth-child(1) > a[data-i18n=\"common.nav_translate\"][href$=\"app.html\"]"
           ]
         },
         {
@@ -5449,9 +5476,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/contribute.html\">Contribute</a>",
+          "html": "<a href=\"/contribute.html\" data-i18n=\"common.nav_contribute\">Contribute</a>",
           "target": [
-            ".kz-footer__col:nth-child(1) > ul > li:nth-child(2) > a[href$=\"contribute.html\"]"
+            ".kz-footer__col:nth-child(1) > ul > li:nth-child(2) > a[href$=\"contribute.html\"][data-i18n=\"common.nav_contribute\"]"
           ]
         },
         {
@@ -5470,9 +5497,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/progress\">Progress</a>",
+          "html": "<a href=\"/progress\" data-i18n=\"common.nav_progress\">Progress</a>",
           "target": [
-            "li:nth-child(1) > a[href$=\"progress\"]"
+            "li:nth-child(1) > a[href$=\"progress\"][data-i18n=\"common.nav_progress\"]"
           ]
         },
         {
@@ -5491,9 +5518,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/credits\">Credits</a>",
+          "html": "<a href=\"/credits\" data-i18n=\"common.nav_credits\">Credits</a>",
           "target": [
-            "li:nth-child(2) > a[href$=\"credits\"]"
+            "a[data-i18n=\"common.nav_credits\"]"
           ]
         },
         {
@@ -5512,7 +5539,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/governance.html\">Governance</a>",
+          "html": "<a href=\"/governance.html\" data-i18n=\"common.nav_governance\">Governance</a>",
           "target": [
             "a[href$=\"governance.html\"]"
           ]
@@ -5533,7 +5560,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a href=\"/whats-new.html\">What’s new</a>",
+          "html": "<a href=\"/whats-new.html\" data-i18n=\"common.nav_whats_new\">What's new</a>",
           "target": [
             "a[href$=\"whats-new.html\"]"
           ]
