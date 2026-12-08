@@ -125,12 +125,21 @@ async def _kozha_request_id_middleware(request: Request, call_next):
 # still allows caching but forces a conditional revalidation (a cheap
 # 304 when unchanged). Routes that set their own Cache-Control — e.g.
 # /progress_snapshot.json's 900 s window — are left untouched.
+#
+# Stylesheets and scripts get the same treatment. A page and its CSS
+# and JS ship together: fresh HTML over a stylesheet that the browser
+# cached months ago renders a page that never existed. Fonts and
+# images keep the default, since a given URL never changes content.
 @app.middleware("http")
 async def _kozha_no_stale_data_middleware(request: Request, call_next):
     response = await call_next(request)
     if "cache-control" not in response.headers:
         content_type = response.headers.get("content-type", "")
-        if request.url.path.startswith("/data/") or content_type.startswith("text/html"):
+        if (
+            request.url.path.startswith("/data/")
+            or content_type.startswith(("text/html", "text/css"))
+            or "javascript" in content_type
+        ):
             response.headers["Cache-Control"] = "no-cache"
     return response
 
