@@ -66,7 +66,7 @@ async function getPlayerResponse(retries) {
   var vid = getVideoId();
   for (var attempt = 0; attempt <= retries; attempt++) {
     if (attempt > 0) {
-      setStatus("Waiting for page data...");
+      setStatus("Waiting for page data…");
       await new Promise(function(r) { setTimeout(r, attempt * 800); });
     }
 
@@ -167,7 +167,7 @@ async function translateSegments(segs, sourceLang, videoId) {
     var chunk = segs.slice(i, i + BATCH_SIZE);
     var chunkEnd = Math.min(i + BATCH_SIZE, total);
     if (total > BATCH_SIZE) {
-      setStatus("Translating " + chunkEnd + "/" + total + "...");
+      setStatus("Translating " + chunkEnd + "/" + total + "…");
     }
 
     var chunkResult = await new Promise(function(resolve, reject) {
@@ -259,9 +259,9 @@ function updateSegmentCounter() {
   if (segments.length > 0 && currentSegmentIndex >= 0) {
     parts.push((currentSegmentIndex + 1) + "/" + segments.length);
   } else if (segments.length > 0) {
-    parts.push(segments.length + " segs");
+    parts.push(segments.length + " segments");
   }
-  Kozha.setStatusLang(parts.join(" \u00B7 "));
+  Kozha.setStatusLang(parts.join(", "));
 }
 
 function findSegmentIndex(time) {
@@ -448,7 +448,7 @@ function startVideoSync() {
 
     var cached = translationCache[idx];
     if (cached) {
-      console.log("[Kozha YT] segment", idx, "→ glosses:", cached.glosses);
+      console.log("[Kozha YT] segment", idx, "glosses:", cached.glosses);
       Kozha.sendToAvatar(cached.glosses);
     } else {
       console.log("[Kozha YT] segment", idx, "has no cached glosses yet");
@@ -540,14 +540,14 @@ async function init() {
   Kozha._settingsOpen = false;
 
   Kozha.injectPanel();
-  Kozha.setSubtitle("Loading captions...");
-  setStatus("Extracting captions...");
+  Kozha.setSubtitle("Loading captions…");
+  setStatus("Extracting captions…");
   observeTheaterAndFullscreen();
 
   var playerResponse = await getPlayerResponse(2);
 
   if (isLiveFromResponse(playerResponse)) {
-    setStatus("Live — not supported");
+    setStatus("Live streams not supported");
     Kozha.setSubtitle("Live streams are not supported");
     return;
   }
@@ -567,7 +567,7 @@ async function init() {
   var subtitleEl = document.getElementById("kozha-subtitle");
   if (subtitleEl) subtitleEl.dir = dir;
 
-  setStatus(isAutoCaption ? "Fetching captions (auto)..." : "Fetching captions...");
+  setStatus(isAutoCaption ? "Fetching captions (auto)…" : "Fetching captions…");
 
   try {
     segments = await fetchTranscript(track);
@@ -586,7 +586,7 @@ async function init() {
   }
 
   updateSegmentCounter();
-  setStatus("Translating...");
+  setStatus("Translating…");
 
   try {
     if (segments.length > SEGMENT_THRESHOLD) {
@@ -615,7 +615,7 @@ async function init() {
     console.log("[Kozha YT] translationCache has", Object.keys(translationCache).length, "entries");
     setStatus(Kozha.dbReady
       ? (isAutoCaption ? "Ready (auto captions)" : "Ready")
-      : "Loading signs...");
+      : "Loading signs…");
   } catch (e) {
     console.error("[Kozha YT] translation error:", e);
     if (isOfflineError(e.message)) {

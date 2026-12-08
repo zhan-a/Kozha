@@ -262,9 +262,9 @@
     var created = formatDate(envelope.created_at);
     var updated = formatDate(envelope.updated_at);
     var datePieces = [];
-    if (created) datePieces.push(tr('status.dates_submitted_prefix', 'Submitted {{date}}', { date: created }));
-    if (updated && updated !== created) datePieces.push(tr('status.dates_updated_prefix', 'Last update {{date}}', { date: updated }));
-    els.dates.textContent = datePieces.join(tr('status.dates_separator', ' · '));
+    if (created) datePieces.push(tr('status.dates_submitted_prefix', 'Submitted {{date}}.', { date: created }));
+    if (updated && updated !== created) datePieces.push(tr('status.dates_updated_prefix', 'Last updated {{date}}.', { date: updated }));
+    els.dates.textContent = datePieces.join(tr('status.dates_separator', ' '));
 
     // Validated HamNoSys/SiGML is public once status is validated; for
     // any other state it's author-only. The backend enforces this and
@@ -309,7 +309,7 @@
   function handleFailure(sessionId, result) {
     if (result.status === 404) {
       showError(
-        tr('status.error.heading_not_found', 'Not found'),
+        tr('status.error.heading_not_found', 'Submission not found'),
         tr('status.error.body_not_found', 'No submission matches this URL. It may have been discarded, or the link may be mistyped.')
       );
       return;
@@ -323,7 +323,7 @@
     }
     var detail = (result.body && result.body.detail) || '';
     showError(
-      tr('status.error.heading_something_wrong', 'Something went wrong'),
+      tr('status.error.heading_something_wrong', 'Status not available'),
       tr('status.error.body_http_prefix', 'Could not load this submission (HTTP {{status}}). ', { status: result.status }) + detail
     );
   }
@@ -387,7 +387,7 @@
       render(r.body);
     }).catch(function () {
       showError(
-        tr('status.error.heading_something_wrong', 'Something went wrong'),
+        tr('status.error.heading_something_wrong', 'Status not available'),
         tr('status.error.body_network', 'Could not reach the server. Check your connection and try again.')
       );
     });

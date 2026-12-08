@@ -137,7 +137,7 @@
         return;
       }
       if (!writeKey(value)) {
-        showError('This browser refused to save the key (private mode?). You can still paste it each visit.');
+        showError('This browser did not allow the key to be saved, possibly because of private browsing. You can still paste it on each visit.');
         return;
       }
       render();

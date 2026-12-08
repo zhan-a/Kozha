@@ -19,6 +19,12 @@ var isPaused = false;
 var lastGlosses = [];
 var MAX_HISTORY = 5;
 
+// Player icons: 1.5px stroke, no fill, hidden from assistive technology.
+// The button carries the name in aria-label.
+var ICON_OPEN = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">';
+var PAUSE_ICON = ICON_OPEN + '<path d="M5.5 3.5v9M10.5 3.5v9"/></svg>';
+var PLAY_ICON = ICON_OPEN + '<path d="M5 3.5l7 4.5-7 4.5z" stroke-linejoin="round"/></svg>';
+
 function renderHistory(items) {
   historyEl.innerHTML = "";
   items.forEach(function(phrase) {
@@ -68,7 +74,7 @@ inputLangEl.addEventListener("change", function() {
 signLangEl.addEventListener("change", function() {
   chrome.storage.local.set({ kozha_sign_lang: signLangEl.value });
   dbReady = false;
-  statusEl.textContent = "Loading sign language...";
+  statusEl.textContent = "Loading sign language…";
   avatarFrame.contentWindow.postMessage({
     type: "switch_language",
     lang: signLangEl.value
@@ -91,7 +97,7 @@ window.addEventListener("message", function(e) {
     if (!glossArea) {
       glossArea = document.createElement("div");
       glossArea.id = "popup-gloss-text";
-      glossArea.style.cssText = "padding:10px;font-size:15px;font-weight:600;color:#e8843e;background:#000;min-height:50px;text-align:center;line-height:1.6;word-spacing:4px;border-radius:6px;";
+      glossArea.style.cssText = "padding:10px;font-size:15px;font-weight:600;color:#e7ecf1;background:#18222d;border:1px solid rgba(255,255,255,0.14);min-height:50px;line-height:1.6;word-spacing:4px;border-radius:6px;";
       avatarFrame.parentNode.appendChild(glossArea);
     }
     statusEl.textContent = "Text mode";
@@ -108,7 +114,7 @@ signBtn.addEventListener("click", function() {
   if (!text) return;
 
   signBtn.disabled = true;
-  statusEl.textContent = "Signing...";
+  statusEl.textContent = "Signing…";
   glossDisplay.textContent = "";
   addToHistory(text);
 
@@ -134,7 +140,7 @@ signBtn.addEventListener("click", function() {
         lastGlosses = glosses;
         isPaused = false;
         updatePauseBtn();
-        glossDisplay.textContent = glosses.join(" \u00b7 ");
+        glossDisplay.textContent = glosses.join(" ");
         if (cwasaFailed) {
           var glossArea = document.getElementById("popup-gloss-text");
           if (glossArea) glossArea.textContent = glosses.join(" ");
@@ -144,14 +150,14 @@ signBtn.addEventListener("click", function() {
             type: "play_glosses",
             glosses: glosses
           }, "*");
-          statusEl.textContent = "Signing...";
+          statusEl.textContent = "Signing…";
         }
         signBtn.disabled = false;
       })
       .catch(function(err) {
         var msg = err.message;
         if (msg === "Failed to fetch" || msg.indexOf("NetworkError") >= 0) {
-          statusEl.textContent = "Cannot reach server — check connection";
+          statusEl.textContent = "Cannot reach the server. Check your connection.";
         } else {
           statusEl.textContent = "Error: " + msg;
         }
@@ -168,7 +174,7 @@ signBtn.addEventListener("click", function() {
       source_lang: inputLang
     }, function(resp) {
       if (chrome.runtime.lastError) {
-        statusEl.textContent = "Cannot reach server — check connection";
+        statusEl.textContent = "Cannot reach the server. Check your connection.";
         signBtn.disabled = false;
         return;
       }
@@ -177,7 +183,7 @@ signBtn.addEventListener("click", function() {
       } else {
         var errMsg = (resp && resp.error) || "Translation failed";
         if (errMsg === "Failed to fetch" || errMsg === "Request timed out") {
-          statusEl.textContent = "Cannot reach server — check connection";
+          statusEl.textContent = "Cannot reach the server. Check your connection.";
         } else {
           statusEl.textContent = "Translation failed";
         }
@@ -189,7 +195,7 @@ signBtn.addEventListener("click", function() {
 
 function updatePauseBtn() {
   if (!pauseBtn) return;
-  pauseBtn.textContent = isPaused ? "\u25b6" : "\u23f8";
+  pauseBtn.innerHTML = isPaused ? PLAY_ICON : PAUSE_ICON;
   pauseBtn.setAttribute("aria-pressed", isPaused ? "true" : "false");
   pauseBtn.setAttribute("aria-label", isPaused ? "Resume" : "Pause");
 }
@@ -207,7 +213,7 @@ if (pauseBtn) {
         glosses: lastGlosses
       }, "*");
       isPaused = false;
-      statusEl.textContent = "Signing...";
+      statusEl.textContent = "Signing…";
     }
     updatePauseBtn();
   });

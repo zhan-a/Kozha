@@ -102,7 +102,7 @@ def test_submit_creates_session_and_shows_summary(c2h_server: str) -> None:
             expect(page.locator("#glossInput")).to_have_value(GLOSS)
             expect(page.locator("#descriptionInput")).to_have_value(DESCRIPTION)
             # Session id is cleared from the context strip.
-            expect(page.locator("#contextSessionId")).to_have_text("—")
+            expect(page.locator("#contextSessionId")).to_have_text("No session yet")
             expect(page.locator("#contextCopyBtn")).to_be_hidden()
         finally:
             browser.close()

@@ -5,7 +5,7 @@
  * localStorage and is sent on every request as X-Reviewer-Token.
  *
  * Fatigue counter: a per-tab integer incremented every time a review
- * action lands. At 25 we surface a non-blocking nudge — the prompt
+ * action lands. At 25 we surface a non-blocking nudge. The prompt
  * spec calls for 25/session as the rough informed-consent default.
  */
 (() => {
@@ -147,9 +147,16 @@
     return `${Math.floor(hrs / 24)}d old`;
   }
 
+  // Sentence case for a status or verdict word: "pending_review" is
+  // shown as "Pending review".
+  function labelFor(word) {
+    const text = String(word || '').replace('_', ' ');
+    return text.charAt(0).toUpperCase() + text.slice(1);
+  }
+
   function setStatusPill(el, status) {
     el.className = 'status-pill s-' + status;
-    el.textContent = status.replace('_', ' ');
+    el.textContent = labelFor(status);
   }
 
   function showActionError(msg) {
@@ -183,9 +190,9 @@
     dom.fatigueMeter.hidden = false;
     dom.reviewerBadge.hidden = false;
     const flags = [];
-    if (state.me.is_deaf_native) flags.push('Deaf-native');
+    if (state.me.is_deaf_native) flags.push('Deaf native');
     if (state.me.is_board) flags.push('board');
-    const flagStr = flags.length ? ' · ' + flags.join(', ') : '';
+    const flagStr = flags.length ? ' (' + flags.join(', ') + ')' : '';
     dom.reviewerBadge.textContent = state.me.display_name + flagStr;
     dom.reviewerBadge.classList.toggle('is-board', state.me.is_board);
     if (!state.me.is_board) {
@@ -219,7 +226,7 @@
     );
     if (state.fatigueCount === FATIGUE_LIMIT) {
       announce(
-        `You have reviewed ${FATIGUE_LIMIT} signs in this session — please consider taking a break before continuing.`
+        `You have reviewed ${FATIGUE_LIMIT} signs in this session. Please consider taking a break before you continue.`
       );
     }
   }
@@ -259,7 +266,7 @@
       btn.querySelector('.qi-gloss').textContent = item.gloss;
       setStatusPill(btn.querySelector('.status-pill'), item.status);
       btn.querySelector('.qi-lang').textContent = item.sign_language;
-      btn.querySelector('.qi-region').textContent = item.regional_variant || '—';
+      btn.querySelector('.qi-region').textContent = item.regional_variant || 'No region';
       btn.querySelector('.qi-time').textContent = fmtAge(item.created_at);
       btn.querySelector('.qi-approvals').textContent =
         `Approvals: ${item.qualifying_approvals}/${item.min_approvals_required}`;
@@ -304,12 +311,12 @@
     dom.detailGloss.textContent = d.gloss;
     setStatusPill(dom.detailStatus, d.status);
     dom.detailLang.textContent = d.sign_language;
-    dom.detailRegion.textContent = d.regional_variant || '—';
-    dom.detailDomain.textContent = d.domain || '—';
+    dom.detailRegion.textContent = d.regional_variant || 'None';
+    dom.detailDomain.textContent = d.domain || 'None';
     dom.approvalsPresent.textContent = d.qualifying_approvals;
     dom.approvalsRequired.textContent = d.min_approvals_required;
-    dom.detailProse.textContent = d.description_prose || '(no description)';
-    dom.detailHns.textContent = d.hamnosys || '(no HamNoSys)';
+    dom.detailProse.textContent = d.description_prose || 'No description.';
+    dom.detailHns.textContent = d.hamnosys || 'No HamNoSys.';
     dom.detailSub.textContent = `Updated ${fmtTime(d.updated_at)}`;
     renderHistory(d.reviewers || []);
     renderActions();
@@ -327,7 +334,7 @@
     for (const r of records) {
       const node = dom.tplHistoryItem.content.firstElementChild.cloneNode(true);
       node.classList.add('v-' + r.verdict);
-      node.querySelector('.history-verdict').textContent = r.verdict.replace('_', ' ');
+      node.querySelector('.history-verdict').textContent = labelFor(r.verdict);
       node.querySelector('.history-time').textContent = fmtTime(r.reviewed_at);
       node.querySelector('.history-comment').textContent = r.comment || r.notes || '';
       const meta = [];
@@ -335,7 +342,7 @@
       if (r.regional_background) meta.push(r.regional_background);
       if (r.category) meta.push('category: ' + r.category);
       if (r.allow_non_native) meta.push('non-native override');
-      node.querySelector('.history-meta').textContent = meta.join(' · ');
+      node.querySelector('.history-meta').textContent = meta.join(', ');
       dom.detailHistory.appendChild(node);
     }
   }
@@ -463,7 +470,7 @@
       act: 'approve',
       title: 'Approve sign',
       sub: needsJustify
-        ? 'You are not registered as a native-Deaf reviewer; tick the override and add a justification to make your approval count.'
+        ? 'You are not registered as a Deaf native reviewer. Tick the override and add a justification to make your approval count.'
         : 'Optional comment for the audit trail.',
       commentLabel: 'Comment (optional)',
       justify: needsJustify,
@@ -473,7 +480,7 @@
     openDialog({
       act: 'reject',
       title: 'Reject sign',
-      sub: 'Rejection is terminal — pick the closest category and explain.',
+      sub: 'Rejection is final. Pick the closest category and explain your reason.',
       commentLabel: 'Reason',
       category: true,
     });
@@ -490,7 +497,7 @@
     openDialog({
       act: 'flag',
       title: 'Flag for quarantine',
-      sub: 'Quarantines work on any status. Use for cultural concerns or post-publication issues.',
+      sub: 'A sign can be quarantined in any status. Use this for cultural concerns or for problems found after publication.',
       commentLabel: 'Flag reason',
     });
   });
@@ -498,7 +505,7 @@
     openDialog({
       act: 'clear',
       title: 'Clear quarantine',
-      sub: 'Board only. Choose where the sign goes next.',
+      sub: 'Only board members can do this. Choose where the sign goes next.',
       commentLabel: 'Decision rationale',
       clearTarget: true,
     });
@@ -513,7 +520,7 @@
       await loadDetail(state.detail.id);
       await loadQueue();
     } catch (e) {
-      showActionError(`export failed (${e.code}): ${e.message}`);
+      showActionError(`Export failed (${e.code}): ${e.message}`);
     } finally {
       clearStatus();
     }

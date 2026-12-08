@@ -3,25 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>What's new — Kozha</title>
-  <meta name="description" content="Plain-language changelog of the April 2026 polish release: translator bug fixes, new progress dashboard, expanded credits, and a11y improvements.">
-  <meta property="og:title" content="What's new — Kozha">
-  <meta property="og:description" content="Plain-language changelog of the April 2026 polish release.">
+  <title>What's new | Kozha</title>
+  <meta name="description" content="Changelog of the April 2026 polish release: translator bug fixes, a new progress dashboard, expanded credits and accessibility improvements.">
+  <meta property="og:title" content="What's new | Kozha">
+  <meta property="og:description" content="Changelog of the April 2026 polish release.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kozha-translate.com/whats-new">
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://kozha-translate.com/whats-new">
   <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/components.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/contribute.css">
-  <script defer src="/i18n.js"></script>
-  <meta name="theme-color" content="#f5f1eb" />
+  <link rel="stylesheet" href="/styles/tokens.css?v=20261207">
+  <link rel="stylesheet" href="/styles/components.css?v=20261207">
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/contribute.css?v=20261207">
+  <script defer src="/i18n.js?v=20261207"></script>
+  <meta name="theme-color" content="#ffffff" />
   <style>
+    /* What's new: a changelog. One column, a heading per release
+       section, plain bulleted lists in the reading measure. */
     main.whats-new {
+      width: 100%;
       max-width: var(--kozha-layout-page-max);
       margin: 0 auto;
       padding: calc(var(--kozha-layout-nav-h) + var(--kozha-space-8))
@@ -29,9 +30,9 @@
                var(--kozha-space-16);
     }
     main.whats-new h1 {
-      font-family: var(--kozha-font-serif);
+      font-family: var(--kozha-font-sans);
       font-size: var(--kozha-text-hero-h1);
-      font-weight: var(--kozha-weight-regular);
+      font-weight: var(--kozha-weight-semibold);
       letter-spacing: var(--kozha-tracking-tightest);
       line-height: var(--kozha-leading-tight);
       color: var(--kozha-color-ink);
@@ -39,99 +40,77 @@
     }
     main.whats-new .lede {
       font-size: var(--kozha-text-hero-sub);
-      line-height: var(--kozha-leading-loose);
+      line-height: var(--kozha-leading-relaxed);
       color: var(--kozha-color-ink-2);
       margin: 0 0 var(--kozha-space-8);
-      max-width: 62ch;
+      max-width: var(--kozha-measure);
     }
-    /* Each release section is grouped into a card so the page reads as
-       a sequence of digestible sections rather than one long prose
-       column. The h2 sits flush at the top of each card with an
-       eyebrow-style underline for visual rhythm. */
+    /* Release sections are separated by a hairline, not boxed. */
     main.whats-new section.release-section {
-      background: var(--kozha-color-white);
-      border: 1px solid var(--kozha-color-border);
-      border-radius: var(--kozha-radius);
-      padding: var(--kozha-space-6) var(--kozha-space-8);
-      margin: var(--kozha-space-6) 0 0;
+      border-top: 1px solid var(--kozha-color-border);
+      padding: var(--kozha-space-6) 0 0;
+      margin: var(--kozha-space-8) 0 0;
     }
     main.whats-new h2 {
-      font-family: var(--kozha-font-serif);
-      font-size: var(--kozha-text-contribute-h2);
-      font-weight: var(--kozha-weight-regular);
-      letter-spacing: var(--kozha-tracking-tight);
+      font-family: var(--kozha-font-sans);
+      font-size: var(--kozha-text-section-title);
+      font-weight: var(--kozha-weight-semibold);
+      line-height: var(--kozha-leading-snug);
       color: var(--kozha-color-ink);
       margin: 0 0 var(--kozha-space-4);
-      padding-bottom: var(--kozha-space-3);
-      border-bottom: 1px solid var(--kozha-color-border);
     }
-    main.whats-new p,
-    main.whats-new li {
+    main.whats-new .release-section p,
+    main.whats-new .release-section li {
       font-size: var(--kozha-text-body-lg);
-      line-height: var(--kozha-leading-loose);
+      line-height: var(--kozha-leading-relaxed);
       color: var(--kozha-color-ink-2);
-      max-width: 62ch;
+      max-width: var(--kozha-measure);
     }
-    /* Scope bullet styling to release-section only. Targeting bare
-       ``main.whats-new ul`` leaked the accent dots into the breadcrumb
-       (``<ol class="kz-breadcrumbs">``) which lives inside
-       ``main.whats-new`` too — you'd see a stray orange dot before
-       "Home". */
+    /* Each entry is a title and a paragraph, separated by hairlines.
+       Scoped to the release sections so the breadcrumb list (an <ol>
+       inside main) keeps its own look. */
     main.whats-new .release-section ul {
       list-style: none;
-      padding-left: 0;
+      padding: 0;
       margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: var(--kozha-space-4);
+      max-width: var(--kozha-measure);
     }
     main.whats-new .release-section li {
-      position: relative;
-      padding-left: calc(var(--kozha-space-6) + var(--kozha-space-1));
+      margin: 0;
+      padding: var(--kozha-space-4) 0;
+      border-top: 1px solid var(--kozha-color-border);
+    }
+    main.whats-new .release-section li:first-child { border-top: 0; padding-top: 0; }
+    main.whats-new .release-section li:last-child { padding-bottom: 0; }
+    main.whats-new .release-item-title {
+      font-family: var(--kozha-font-sans);
+      font-size: var(--kozha-text-card-title);
+      font-weight: var(--kozha-weight-semibold);
+      line-height: var(--kozha-leading-snug);
+      color: var(--kozha-color-ink);
       margin: 0;
     }
-    main.whats-new .release-section li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: calc(var(--kozha-space-3) + 2px);
-      width: 6px;
-      height: 6px;
-      border-radius: var(--kozha-radius-circle);
-      background: var(--kozha-color-accent);
-    }
-    main.whats-new strong { color: var(--kozha-color-ink); }
-    main.whats-new a {
-      color: var(--kozha-color-accent);
-      text-decoration: none;
-      border-bottom: 1px solid var(--kozha-color-border-accent);
-      transition: border-color var(--kozha-duration-base) var(--kozha-ease-standard);
-    }
-    main.whats-new a:hover,
-    main.whats-new a:focus-visible {
-      border-bottom-color: currentColor;
-    }
+    main.whats-new .release-section li p { margin: var(--kozha-space-1) 0 0; }
+    main.whats-new .release-section li > p:first-child { margin-top: 0; }
     main.whats-new code {
       font-family: var(--kozha-font-mono);
       font-size: 0.92em;
       background: var(--kozha-color-paper-2);
       color: var(--kozha-color-ink);
-      padding: 1px 6px;
-      border-radius: var(--kozha-radius-sm);
-      border: 1px solid var(--kozha-color-border);
+      padding: 1px 4px;
+      border-radius: var(--kozha-radius-tag);
     }
     main.whats-new .meta {
       margin: var(--kozha-space-10) 0 0;
-      padding: var(--kozha-space-4) var(--kozha-space-5);
-      background: var(--kozha-color-paper-2);
-      border: 1px solid var(--kozha-color-border);
-      border-radius: var(--kozha-radius-sm);
-      font-size: var(--kozha-text-body);
+      padding-top: var(--kozha-space-4);
+      border-top: 1px solid var(--kozha-color-border);
+      font-size: var(--kozha-text-caption-lg);
+      line-height: var(--kozha-leading-normal);
       color: var(--kozha-color-ink-3);
     }
     @media (max-width: 1099px) {
       main.whats-new {
-        padding: calc(var(--kozha-layout-nav-h) + var(--kozha-space-4))
+        padding: calc(var(--kozha-layout-nav-h) + var(--kozha-space-6))
                  var(--kozha-space-4)
                  var(--kozha-space-12);
       }
@@ -142,14 +121,14 @@
   <a href="#main" class="skip-link kz-skip-link">Skip to main content</a>
 
   <header class="kz-header" aria-label="Main navigation">
-    <a href="/" class="kz-header__logo">Koz<span>ha</span></a>
-    <ul class="kz-header__nav">
-      <li><a href="/app.html" class="kz-header__link">Translate</a></li>
-      <li><a href="/contribute.html" class="kz-header__link">Contribute</a></li>
-      <li><a href="/progress" class="kz-header__link">Progress</a></li>
-      <li><a href="/credits" class="kz-header__link">About</a></li>
+    <a href="/" class="kz-header__logo">Kozha</a>
+    <ul class="kz-header__nav" id="kzPrimaryNav">
+      <li><a href="/app.html" class="kz-header__link" data-i18n="common.nav_translate">Translate</a></li>
+      <li><a href="/contribute.html" class="kz-header__link" data-i18n="common.nav_contribute">Contribute</a></li>
+      <li><a href="/progress" class="kz-header__link" data-i18n="common.nav_progress">Progress</a></li>
+      <li><a href="/credits" class="kz-header__link" data-i18n="common.nav_about">About</a></li>
     </ul>
-    <button class="kz-header__hamburger" type="button" aria-label="Menu" aria-expanded="false">
+    <button class="kz-header__hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="kzPrimaryNav">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
     </button>
   </header>
@@ -161,19 +140,19 @@
     </ol>
     <h1>What's new</h1>
     <p class="lede">
-      Plain-language summary of the April 2026 polish release. This page is a shortened, user-facing version of the full changelog; the source-of-truth record lives in the repository at <code>docs/polish/14-changelog.md</code>.
+      A short summary of the April 2026 polish release, written for users. The full changelog is the record of the release. It is in the repository at <code>docs/polish/14-changelog.md</code>.
     </p>
 
     <section class="release-section">
     <h2>Fixed</h2>
     <ul>
       <li>
-        <strong>Translator bug where certain word → language combinations produced no output.</strong>
-        The original report was English &ldquo;fruit&rdquo; &rarr; LSF, which emitted a SiGML string containing a literal <code>[object Object]</code> and failed to render. The fix was twofold: the HamNoSys composer no longer produces that string, and similar database entries using the unsupported <code>&lt;hampalmud/&gt;</code> tag were either repaired or quarantined.
+        <h3 class="release-item-title">Some word and language combinations produced no output in the translator</h3>
+        <p>The original report was the English word &ldquo;fruit&rdquo; translated to LSF. It emitted a SiGML string containing a literal <code>[object Object]</code> and failed to render. The fix has two parts. The HamNoSys composer no longer produces that string. Similar database entries that used the unsupported <code>&lt;hampalmud/&gt;</code> tag were either repaired or quarantined.</p>
       </li>
       <li>
-        <strong>Contribute-page pipeline could get stuck on common English terms.</strong>
-        Describing a sign like &ldquo;dominant hand up and waving&rdquo; used to bounce the <em>waving</em> token into an LLM fallback that sometimes failed. The vocabulary now maps <em>waving</em> / <em>wave</em> / <em>waves</em> to the HamNoSys pendulum-swing codepoint so the deterministic composer resolves them without calling out.
+        <h3 class="release-item-title">The contribute page pipeline could get stuck on common English terms</h3>
+        <p>Describing a sign like &ldquo;dominant hand up and waving&rdquo; used to send the token &ldquo;waving&rdquo; to an LLM fallback that sometimes failed. The vocabulary now maps &ldquo;waving&rdquo;, &ldquo;wave&rdquo; and &ldquo;waves&rdquo; to the HamNoSys pendulum-swing codepoint, so the deterministic composer resolves them without calling out.</p>
       </li>
     </ul>
 
@@ -183,24 +162,24 @@
     <h2>New</h2>
     <ul>
       <li>
-        <strong>Progress dashboard at <a href="/progress">/progress</a>.</strong>
-        Public, live view of language coverage, reviewer status, and cross-language gloss gaps. The &ldquo;Help wanted&rdquo; section shows real gaps; clicking one pre-fills the contribute form.
+        <h3 class="release-item-title">Progress dashboard at <a href="/progress">/progress</a></h3>
+        <p>A public, live view of language coverage, reviewer status and gloss gaps across languages. The &ldquo;Help wanted&rdquo; section shows real gaps. Clicking one pre-fills the contribute form.</p>
       </li>
       <li>
-        <strong>Expanded credits page at <a href="/credits">/credits</a>.</strong>
-        Full per-corpus attribution: institution, license where declared, entry count, reviewer provenance, and upstream links. Corpora without a declared upstream license are marked plainly as &ldquo;License unclear&rdquo;.
+        <h3 class="release-item-title">Expanded credits page at <a href="/credits">/credits</a></h3>
+        <p>Attribution for each corpus: institution, license where declared, entry count, reviewer provenance and upstream links. Corpora without a declared upstream license are marked &ldquo;License unclear&rdquo;.</p>
       </li>
       <li>
-        <strong>&ldquo;Reviewed by Deaf native signer&rdquo; badges on every translated word.</strong>
-        The badge appears inline in translator output and on the contribute-page preview.
+        <h3 class="release-item-title">&ldquo;Reviewed by Deaf native signer&rdquo; badges on every translated word</h3>
+        <p>The badge appears inline in the translator output and on the contribute page preview.</p>
       </li>
       <li>
-        <strong>Health, metrics, and snapshot endpoints.</strong>
-        <code>/health</code>, <code>/metrics</code>, and a scheduled snapshot pipeline now back the public dashboards.
+        <h3 class="release-item-title">Health, metrics and snapshot endpoints</h3>
+        <p><code>/health</code>, <code>/metrics</code> and a scheduled snapshot pipeline now back the public dashboards.</p>
       </li>
       <li>
-        <strong>Governance page at <a href="/governance.html">/governance</a>.</strong>
-        Standing reviewer list, evaluation criteria, and refusal mechanism.
+        <h3 class="release-item-title">Governance page at <a href="/governance.html">/governance</a></h3>
+        <p>It lists the standing reviewers, the evaluation criteria and the refusal mechanism.</p>
       </li>
     </ul>
 
@@ -210,38 +189,38 @@
     <h2>Improved</h2>
     <ul>
       <li>
-        <strong>Contribute page design now matches the main site.</strong>
-        The old brutalist shell was reconciled to the warm main-page design system. Every JS module ID is preserved.
+        <h3 class="release-item-title">The contribute page design now matches the main site</h3>
+        <p>The old brutalist layout was brought in line with the design system of the main page. Every JS module ID is preserved.</p>
       </li>
       <li>
-        <strong>Translator smoothness, accessibility, and mobile experience.</strong>
-        Loading bar appears only past a 200 ms threshold, reduced-motion preference is honoured, the visible focus ring is enforced, and every public route now passes axe-core with zero critical or serious violations &mdash; and scores 100 on Lighthouse accessibility.
+        <h3 class="release-item-title">Translator smoothness, accessibility and mobile use</h3>
+        <p>The loading bar appears only after a 200 ms threshold. The reduced-motion preference is honoured. The visible focus ring is enforced. Every public route now passes axe-core with zero critical or serious violations and scores 100 on Lighthouse accessibility.</p>
       </li>
       <li>
-        <strong>Unified navigation, footer, sitemap, and 404 across every public page.</strong>
+        <h3 class="release-item-title">The same navigation, footer, sitemap and 404 page on every public page</h3>
       </li>
     </ul>
 
     </section>
 
     <section class="release-section">
-    <h2>Honest limitations we ship with</h2>
+    <h2>Known limitations</h2>
     <ul>
       <li>
-        The Deaf native-signer reviewer pool is still zero in the live snapshot. The dashboard reflects the truth: we have the infrastructure but not yet a reviewer. Community contributions are marked &ldquo;Not yet reviewed&rdquo; until that changes.
+        <p>The live snapshot still shows zero Deaf native-signer reviewers. The dashboard shows this. The review infrastructure exists, but there is no reviewer yet. Community contributions are marked &ldquo;Not yet reviewed&rdquo; until that changes.</p>
       </li>
       <li>
-        Landing and translator pages score below the Lighthouse desktop performance target (77&ndash;78 vs 85). The bottleneck is the CWASA avatar bundle, a licensed third-party dependency we cannot modify. Lazy-loading CWASA on the landing page is a documented follow-up.
+        <p>The landing and translator pages score below the Lighthouse desktop performance target (77 to 78, against a target of 85). The cause is the CWASA avatar bundle, a licensed third-party dependency that we cannot modify. Lazy-loading CWASA on the landing page is a documented follow-up.</p>
       </li>
       <li>
-        The HamNoSys notation font (<code>bgHamNoSysUnicode.ttf</code>) is referenced by the CSS but the binary is not yet committed. When the file is missing the browser falls back to the system monospace font; the page never errors. Getting the binary shipped through IDGS's distribution terms is on the post-launch punch list.
+        <p>The HamNoSys notation font (<code>bgHamNoSysUnicode.ttf</code>) is referenced by the CSS, but the binary is not yet committed. When the file is missing, the browser falls back to the system monospace font and the page does not error. Shipping the binary under IDGS's distribution terms is on the list of work after launch.</p>
       </li>
     </ul>
 
     </section>
 
     <p class="meta">
-      Release date: 2026-04-22 &middot; Full technical notes in
+      Release date: 2026-04-22. Full technical notes are in
       <a href="https://github.com/zhan-a/Kozha/blob/main/docs/polish/14-changelog.md" rel="noopener">docs/polish/14-changelog.md</a>.
     </p>
   </main>
@@ -249,28 +228,28 @@
   <footer class="kz-footer" role="contentinfo">
     <div class="kz-footer__inner">
       <div class="kz-footer__brand">
-        <a href="/" class="kz-footer__logo">Koz<span>ha</span></a>
-        <p class="kz-footer__mission">Open-source translator from text and speech into sign language. Built with the Deaf community.</p>
+        <a href="/" class="kz-footer__logo">Kozha</a>
+        <p class="kz-footer__mission" data-i18n="common.footer_mission">Open-source translator from text and speech into sign language.</p>
       </div>
       <nav class="kz-footer__cols" aria-label="Footer">
         <div class="kz-footer__col">
-          <h2 class="kz-footer__col-title">Use</h2>
+          <h2 class="kz-footer__col-title" data-i18n="common.footer_col_use">Use</h2>
           <ul>
-            <li><a href="/app.html">Translate</a></li>
-            <li><a href="/contribute.html">Contribute</a></li>
+            <li><a href="/app.html" data-i18n="common.nav_translate">Translate</a></li>
+            <li><a href="/contribute.html" data-i18n="common.nav_contribute">Contribute</a></li>
           </ul>
         </div>
         <div class="kz-footer__col">
-          <h2 class="kz-footer__col-title">Project</h2>
+          <h2 class="kz-footer__col-title" data-i18n="common.footer_col_project">Project</h2>
           <ul>
-            <li><a href="/progress">Progress</a></li>
-            <li><a href="/credits">Credits</a></li>
-            <li><a href="/governance.html">Governance</a></li>
-            <li><a href="/whats-new.html" aria-current="page">What's new</a></li>
+            <li><a href="/progress" data-i18n="common.nav_progress">Progress</a></li>
+            <li><a href="/credits" data-i18n="common.nav_credits">Credits</a></li>
+            <li><a href="/governance.html" data-i18n="common.nav_governance">Governance</a></li>
+            <li><a href="/whats-new.html" data-i18n="common.nav_whats_new">What's new</a></li>
           </ul>
         </div>
         <div class="kz-footer__col">
-          <h2 class="kz-footer__col-title">Community</h2>
+          <h2 class="kz-footer__col-title" data-i18n="common.footer_col_community">Community</h2>
           <ul>
             <li><a href="https://github.com/zhan-a/Kozha" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             <li><a href="mailto:deaf-feedback@kozha.dev">deaf-feedback@kozha.dev</a></li>
@@ -278,12 +257,12 @@
         </div>
       </nav>
       <div class="kz-footer__meta">
-        <p class="kz-footer__copy">© 2025–2026 Kozha. Open-source research project.</p>
-        <p class="kz-footer__os">Open source on <a href="https://github.com/zhan-a/Kozha" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+        <p class="kz-footer__copy" data-i18n="landing.footer_copyright">© 2025 to 2026 Kozha. Open-source research project.</p>
+        <p class="kz-footer__os"><span data-i18n="common.footer_open_source">Open source on</span> <a href="https://github.com/zhan-a/Kozha" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
       </div>
     </div>
   </footer>
 
-  <script src="/nav.js"></script>
+  <script src="/nav.js?v=20261207"></script>
 </body>
 </html>

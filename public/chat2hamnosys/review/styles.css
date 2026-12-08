@@ -1,27 +1,30 @@
-/* Reviewer-console-specific styles. Inherits design tokens from
-   /chat2hamnosys/styles.css; only adds the queue + detail layout and
-   the dialog used for the action prompts. */
+/* Reviewer console styles. Inherits the page aliases and the shared
+   buttons from /chat2hamnosys/styles.css; only adds the queue and
+   detail layout and the dialog used for the action prompts. */
 
 .reviewer-badge {
-  font-size: 12px;
+  font-size: var(--t-caption-lg);
   color: var(--ink-2);
   background: var(--paper-2);
-  padding: 4px 10px;
-  border-radius: 999px;
+  padding: 2px 8px;
+  border-radius: var(--radius-tag);
   border: 1px solid var(--border);
+  white-space: nowrap;
 }
 .reviewer-badge.is-board {
   background: var(--accent-light);
   color: var(--accent);
+  border-color: var(--kozha-color-border-accent);
 }
 
 .fatigue-meter {
-  font-size: 12px;
+  font-size: var(--t-caption-lg);
+  font-variant-numeric: tabular-nums;
   color: var(--ink-3);
-  background: var(--paper-2);
-  padding: 4px 10px;
-  border-radius: 999px;
+  padding: 2px 8px;
+  border-radius: var(--radius-tag);
   border: 1px solid var(--border);
+  white-space: nowrap;
 }
 .fatigue-meter.is-warning {
   background: var(--amber-light);
@@ -34,33 +37,33 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 48px 16px;
+  padding: var(--kozha-space-12) var(--kozha-space-4);
   flex: 1;
+  overflow-y: auto;
 }
 .signin-card {
   background: var(--paper);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 28px 32px;
+  padding: var(--kozha-space-6) var(--kozha-space-8);
   width: 100%;
   max-width: 460px;
-  box-shadow: var(--shadow-sm);
 }
 .signin-title {
-  font-family: 'Instrument Serif', serif;
-  font-size: 24px;
-  margin-bottom: 8px;
+  font-size: var(--kozha-text-contribute-h2);
+  font-weight: var(--kozha-weight-semibold);
+  line-height: var(--kozha-leading-snug);
+  margin-bottom: var(--kozha-space-2);
 }
 .signin-sub {
-  font-size: 14px;
-  color: var(--ink-3);
-  margin-bottom: 20px;
+  font-size: var(--t-body);
+  color: var(--ink-2);
+  margin-bottom: var(--kozha-space-5);
 }
 .signin-sub code {
   background: var(--paper-2);
   padding: 1px 4px;
-  border-radius: 3px;
-  font-size: 12px;
+  border-radius: var(--radius-tag);
 }
 .signin-form {
   display: flex;
@@ -68,19 +71,24 @@
   gap: 10px;
 }
 .signin-label {
-  font-size: 13px;
-  font-weight: 500;
+  font-size: var(--t-caption);
+  font-weight: var(--kozha-weight-medium);
+  color: var(--ink-2);
 }
 .signin-form input {
   font: inherit;
+  font-size: var(--t-body-lg);
   padding: 10px 12px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  background: var(--paper-2);
+  background: var(--paper);
+  color: var(--ink);
 }
+.signin-form input::placeholder { color: var(--ink-3); opacity: 1; }
+.signin-form .btn { min-height: 44px; }
 .signin-error {
   color: var(--red);
-  font-size: 13px;
+  font-size: var(--t-caption-lg);
 }
 
 /* Layout */
@@ -88,8 +96,8 @@
   flex: 1;
   display: grid;
   grid-template-columns: minmax(320px, 1fr) minmax(420px, 1.4fr);
-  gap: 16px;
-  padding: 16px;
+  gap: var(--kozha-space-4);
+  padding: var(--kozha-space-4);
   max-width: 1400px;
   width: 100%;
   margin: 0 auto;
@@ -100,43 +108,60 @@
   .review-layout {
     grid-template-columns: 1fr;
   }
+  /* One column is taller than the screen, so the page scrolls here.
+     The one-screen, no-outer-scroll rule belongs to the authoring
+     page only. */
+  html body {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+  .queue-list,
+  .detail-body { max-height: none; }
 }
 
 /* Queue */
 .queue-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: var(--kozha-space-3);
   align-items: flex-end;
 }
 .queue-filter {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 12px;
-  color: var(--ink-3);
+  gap: var(--kozha-space-1);
+  font-size: var(--t-caption);
+  font-weight: var(--kozha-weight-medium);
+  color: var(--ink-2);
 }
 .queue-filter-check {
   flex-direction: row;
   align-items: center;
   gap: 6px;
-  color: var(--ink-2);
-  font-size: 13px;
+  font-size: var(--t-caption-lg);
+  font-weight: var(--kozha-weight-regular);
+  min-height: 32px;
 }
+.queue-filter-check input { accent-color: var(--accent); }
 .queue-filter select,
 .queue-filter input[type="text"] {
   font: inherit;
-  font-size: 13px;
+  font-size: var(--t-caption-lg);
+  font-weight: var(--kozha-weight-regular);
   padding: 6px 8px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  background: var(--paper-2);
+  background: var(--paper);
+  color: var(--ink);
 }
+.queue-filter input[type="text"]::placeholder { color: var(--ink-3); opacity: 1; }
 
 .queue-empty {
-  padding: 16px 20px;
+  padding: var(--kozha-space-4) var(--kozha-space-5);
   color: var(--ink-3);
-  font-size: 14px;
+  font-size: var(--t-body);
 }
 .queue-list {
   list-style: none;
@@ -157,13 +182,16 @@
   border: none;
   font: inherit;
   cursor: pointer;
-  padding: 12px 20px;
+  padding: var(--kozha-space-3) var(--kozha-space-5);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--kozha-space-1);
   color: var(--ink);
+  transition: background var(--kozha-duration-fast) var(--kozha-ease-standard);
 }
 .queue-item-btn:hover { background: var(--paper-2); }
+/* Selected row: accent wash and a 3px accent rule on the left edge, so
+   the selection does not rest on the fill colour alone. */
 .queue-item-btn.is-active {
   background: var(--accent-light);
   border-left: 3px solid var(--accent);
@@ -173,49 +201,54 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--kozha-space-2);
 }
 .qi-gloss {
-  font-weight: 600;
-  font-size: 15px;
+  font-weight: var(--kozha-weight-semibold);
+  font-size: var(--t-body-lg);
+  letter-spacing: var(--kozha-tracking-gloss);
 }
 .qi-meta,
 .qi-stats {
   display: flex;
-  gap: 12px;
-  font-size: 12px;
+  flex-wrap: wrap;
+  gap: var(--kozha-space-1) var(--kozha-space-3);
+  font-size: var(--t-caption);
   color: var(--ink-3);
 }
-.qi-stats { color: var(--ink-2); }
+.qi-stats { color: var(--ink-2); font-variant-numeric: tabular-nums; }
 
-/* Status pill — shared across queue + detail */
+/* Status label, shared across queue and detail: a word in a small
+   rectangle. The class name is kept because review.js sets it. */
 .status-pill {
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 2px 8px;
-  border-radius: 999px;
+  font-size: var(--t-caption);
+  font-weight: var(--kozha-weight-medium);
+  line-height: 1.4;
+  padding: 1px 6px;
+  border-radius: var(--radius-tag);
+  border: 1px solid transparent;
   background: var(--paper-3);
   color: var(--ink-2);
+  white-space: nowrap;
 }
+.status-pill:empty { display: none; }
 .status-pill.s-draft         { background: var(--paper-3); color: var(--ink-2); }
 .status-pill.s-pending_review{ background: var(--amber-light); color: var(--amber); }
 .status-pill.s-validated     { background: var(--green-light); color: var(--green); }
 .status-pill.s-rejected      { background: var(--red-light); color: var(--red); }
-.status-pill.s-quarantined   { background: var(--red-light); color: var(--red); border: 1px solid var(--red); }
+.status-pill.s-quarantined   { background: var(--red-light); color: var(--red); border-color: var(--red); }
 
 /* Detail */
 .detail-empty {
-  padding: 28px;
+  padding: var(--kozha-space-6);
   color: var(--ink-3);
-  font-size: 14px;
+  font-size: var(--t-body);
 }
 .detail-body {
-  padding: 8px 24px 24px;
+  padding: var(--kozha-space-2) var(--kozha-space-6) var(--kozha-space-6);
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: var(--kozha-space-5);
   overflow-y: auto;
   max-height: calc(100vh - var(--topbar-h) - 120px);
 }
@@ -223,194 +256,201 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--kozha-space-3);
 }
 .detail-gloss {
-  font-family: 'Instrument Serif', serif;
-  font-size: 22px;
+  font-size: var(--t-step);
+  font-weight: var(--kozha-weight-semibold);
+  letter-spacing: var(--kozha-tracking-gloss);
   margin: 0;
 }
 .detail-meta {
   display: grid;
   grid-template-columns: max-content 1fr;
-  column-gap: 12px;
-  row-gap: 4px;
-  font-size: 13px;
+  column-gap: var(--kozha-space-3);
+  row-gap: var(--kozha-space-1);
+  font-size: var(--t-caption-lg);
   background: var(--paper-2);
+  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   padding: 10px 14px;
 }
 .detail-meta dt { color: var(--ink-3); }
-.detail-meta dd { color: var(--ink); margin: 0; }
+.detail-meta dd { color: var(--ink); margin: 0; font-variant-numeric: tabular-nums; }
 .meta-row { display: contents; }
 
 .detail-section h4 {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink-2);
+  font-size: var(--t-body);
+  font-weight: var(--kozha-weight-semibold);
+  color: var(--ink);
   margin-bottom: 6px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
-.detail-prose { font-size: 14px; color: var(--ink); }
+.detail-prose { font-size: var(--t-body); color: var(--ink); max-width: var(--kozha-measure); }
 .detail-hns {
-  font-family: 'SBL Hamburg', 'HamNoSys', monospace;
+  font-family: 'HamNoSysUnicode', 'SBL Hamburg', 'HamNoSys', var(--kozha-font-mono);
   font-size: 22px;
   background: var(--paper-2);
+  border: 1px solid var(--border);
   padding: 10px 12px;
   border-radius: var(--radius-sm);
   white-space: pre-wrap;
   word-break: break-all;
 }
 
+/* Reviewer history: a plain list with hairlines. The verdict word
+   carries the state; its colour only repeats it. */
 .detail-history {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  border-top: 1px solid var(--border);
 }
 .history-item {
-  background: var(--paper-2);
-  border-radius: var(--radius-sm);
-  padding: 8px 12px;
-  border-left: 3px solid var(--paper-3);
+  padding: var(--kozha-space-2) 0;
+  border-bottom: 1px solid var(--border);
+  font-size: var(--t-caption-lg);
+  color: var(--ink-3);
 }
-.history-item.v-approved        { border-left-color: var(--green); }
-.history-item.v-rejected        { border-left-color: var(--red); }
-.history-item.v-flagged         { border-left-color: var(--red); background: var(--red-light); }
-.history-item.v-changes_requested { border-left-color: var(--amber); }
 .history-head {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  font-size: 12px;
+  font-size: var(--t-caption);
   color: var(--ink-3);
 }
 .history-verdict {
-  font-weight: 600;
-  text-transform: uppercase;
-  font-size: 11px;
-  letter-spacing: 0.04em;
+  font-weight: var(--kozha-weight-semibold);
+  font-size: var(--t-caption-lg);
   color: var(--ink-2);
 }
-.history-comment { font-size: 13px; color: var(--ink); margin-top: 4px; }
-.history-meta { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+.history-item.v-approved .history-verdict        { color: var(--green); }
+.history-item.v-rejected .history-verdict        { color: var(--red); }
+.history-item.v-flagged .history-verdict         { color: var(--red); }
+.history-item.v-changes_requested .history-verdict { color: var(--amber); }
+.history-comment { font-size: var(--t-caption-lg); color: var(--ink); margin-top: var(--kozha-space-1); }
+.history-comment:empty { display: none; }
+.history-meta { font-size: var(--t-caption); color: var(--ink-3); margin-top: 2px; }
+.history-meta:empty { display: none; }
 
 /* Action bar */
 .action-bar { border-top: 1px solid var(--border); padding-top: 14px; }
 .action-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--kozha-space-2);
 }
 .action-error {
-  margin-top: 8px;
-  font-size: 13px;
+  margin-top: var(--kozha-space-2);
+  font-size: var(--t-caption-lg);
   color: var(--red);
   background: var(--red-light);
+  border: 1px solid var(--border);
   padding: 6px 10px;
   border-radius: var(--radius-sm);
 }
 
-/* Buttons — pull missing variants */
-.btn {
-  appearance: none;
-  font: inherit;
-  font-size: 14px;
-  padding: 8px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-strong);
-  background: var(--paper);
-  color: var(--ink);
-  cursor: pointer;
-}
-.btn:hover { background: var(--paper-2); }
-.btn-primary {
-  background: var(--accent);
-  color: #fff;
-  border-color: var(--accent);
-}
-.btn-primary:hover { background: var(--accent-2); }
+/* Destructive actions (Reject, Flag): outlined in the danger colour. */
 .btn-warn {
-  background: var(--amber-light);
-  color: var(--amber);
-  border-color: var(--amber);
+  background: var(--paper);
+  color: var(--red);
+  border-color: var(--red);
 }
-.btn-warn:hover { background: var(--amber); color: #fff; }
-.btn-ghost {
-  background: transparent;
-  border-color: var(--border);
-  color: var(--ink-2);
-}
-.btn-tiny { font-size: 12px; padding: 4px 10px; }
-.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-warn:hover { background: var(--red-light); color: var(--red-hover); border-color: var(--red-hover); }
 
-/* Dialog */
+/* Dialog: a layer above the page, so it takes the overlay shadow. */
 .action-dialog {
+  margin: auto;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--kozha-radius-lg);
+  box-shadow: var(--kozha-shadow-overlay);
   padding: 0;
   background: var(--paper);
+  color: var(--ink);
   max-width: 480px;
   width: 90vw;
 }
 .action-dialog::backdrop {
-  background: rgba(26, 22, 18, 0.45);
+  background: var(--kozha-color-ink);
+  opacity: 0.45;
 }
 .action-dialog form {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 20px 24px 18px;
+  padding: var(--kozha-space-5) var(--kozha-space-6) 18px;
 }
 .action-dialog-title {
-  font-family: 'Instrument Serif', serif;
-  font-size: 20px;
+  font-size: var(--t-step);
+  font-weight: var(--kozha-weight-semibold);
   margin: 0;
 }
 .action-dialog-sub {
-  font-size: 13px;
-  color: var(--ink-3);
+  font-size: var(--t-caption-lg);
+  color: var(--ink-2);
 }
 .action-dialog-label {
-  font-size: 13px;
-  font-weight: 500;
+  font-size: var(--t-caption);
+  font-weight: var(--kozha-weight-medium);
+  color: var(--ink-2);
   margin-top: 6px;
 }
 .action-dialog textarea {
   font: inherit;
-  font-size: 13px;
+  font-size: var(--t-body);
   padding: 8px 10px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  background: var(--paper-2);
+  background: var(--paper);
+  color: var(--ink);
   resize: vertical;
 }
+.action-dialog textarea::placeholder { color: var(--ink-3); opacity: 1; }
 .action-dialog-fieldset {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 8px 12px;
-  font-size: 13px;
+  padding: var(--kozha-space-2) var(--kozha-space-3);
+  font-size: var(--t-caption-lg);
 }
-.action-dialog-fieldset legend { padding: 0 4px; color: var(--ink-3); font-size: 12px; }
+.action-dialog-fieldset legend { padding: 0 4px; color: var(--ink-2); font-size: var(--t-caption); font-weight: var(--kozha-weight-medium); }
 .action-dialog-fieldset label {
   display: flex;
   gap: 6px;
   align-items: center;
   margin: 4px 0;
 }
+.action-dialog input[type="radio"],
+.action-dialog input[type="checkbox"] { accent-color: var(--accent); }
 .action-dialog-checkbox {
   display: flex;
   gap: 6px;
   align-items: center;
-  font-size: 13px;
+  font-size: var(--t-caption-lg);
   color: var(--ink-2);
 }
 .action-dialog-row {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--kozha-space-2);
   margin-top: 10px;
+}
+
+@media (max-width: 767px) {
+  /* The reviewer name and the review count stay visible: the bar wraps
+     onto a second line instead of hiding them. */
+  .topbar {
+    height: auto;
+    min-height: var(--topbar-h);
+    flex-wrap: wrap;
+    padding-block: var(--kozha-space-2);
+    /* The wrapped bar is up to three lines high. The page scrolls here,
+       so the bar scrolls away with it instead of covering the queue. */
+    position: static;
+  }
+  .topbar-controls { flex-wrap: wrap; justify-content: flex-end; }
+  .queue-filter select,
+  .queue-filter input[type="text"] { min-height: 44px; }
+  .queue-filter-check { min-height: 44px; }
+  .queue-item-btn { min-height: 44px; }
 }

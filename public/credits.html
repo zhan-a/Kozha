@@ -3,25 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Credits — Kozha</title>
+  <title>Credits | Kozha</title>
   <meta name="description" content="Full attribution, license detail, and per-corpus citations for every sign-language database, avatar engine, notation system, and translation layer used by Kozha.">
-  <meta property="og:title" content="Credits — Kozha">
+  <meta property="og:title" content="Credits | Kozha">
   <meta property="og:description" content="Full attribution and license detail for every corpus, notation system, and tool Kozha uses.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kozha-translate.com/credits">
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://kozha-translate.com/credits">
   <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/components.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
-  <meta name="theme-color" content="#f5f1eb" />
+  <link rel="stylesheet" href="/styles/tokens.css?v=20261207">
+  <link rel="stylesheet" href="/styles/components.css?v=20261207">
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#ffffff" />
   <style>
-    /* Box-sizing reset only — universal "padding: 0" wiped the unified
+    /* Box-sizing reset only. A universal "padding: 0" would wipe the
        .kz-header padding (components.css uses :where() for zero
-       specificity). Element-typed resets keep the design system intact. */
+       specificity), so the resets are element-typed. */
     *, *::before, *::after { box-sizing: border-box; }
     body, h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
     ul, ol { padding-left: 0; list-style: none; }
@@ -31,675 +29,375 @@
       font-family: var(--kozha-font-sans);
       background: var(--kozha-color-paper);
       color: var(--kozha-color-ink);
-      line-height: 1.6;
       min-height: 100vh;
     }
-
-    .skip-link {
-      position: absolute;
-      top: -100%;
-      left: 16px;
-      background: var(--kozha-color-accent);
-      color: var(--kozha-color-white);
-      padding: 8px 16px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      z-index: 200;
-      text-decoration: none;
-    }
-    .skip-link:focus { top: 8px; }
 
     /* ==================================================================
      * Layout shell
      * ================================================================== */
+    /* The reading size is set on <main>, not on <body>, so the shared
+       header and footer keep the same type as on every other page. */
     .cr-main {
-      max-width: 1180px;
+      max-width: var(--kozha-layout-page-max);
       margin: 0 auto;
-      padding: calc(var(--kozha-layout-nav-h, 64px) + 48px) 32px 96px;
+      padding: calc(var(--kozha-layout-nav-h) + var(--kozha-space-8)) var(--kozha-space-8) var(--kozha-space-24);
+      font-size: var(--kozha-text-body-lg);
+      line-height: var(--kozha-leading-relaxed);
     }
+    /* The element reset above zeroes these margins; restore the values
+       that components.css gives on every page. */
+    .cr-main .kz-breadcrumbs {
+      margin-bottom: var(--kozha-space-4);
+      line-height: var(--kozha-leading-normal);
+    }
+    .kz-footer__col-title { margin-bottom: var(--kozha-space-3); }
 
     /* ==================================================================
-     * Hero
+     * Page title
      * ================================================================== */
-    .cr-hero {
-      position: relative;
-      margin-bottom: 56px;
-      padding: 56px 56px 48px;
-      background:
-        radial-gradient(circle at 88% 12%, rgba(201, 106, 46, 0.16), transparent 50%),
-        radial-gradient(circle at 8% 90%, rgba(201, 106, 46, 0.08), transparent 50%),
-        var(--kozha-color-ink);
-      color: var(--kozha-color-paper);
-      border-radius: 24px;
-      overflow: hidden;
-    }
-    .cr-hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(245, 241, 235, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(245, 241, 235, 0.05) 1px, transparent 1px);
-      background-size: 36px 36px;
-      mask-image: radial-gradient(circle at 50% 0%, black 35%, transparent 80%);
-      -webkit-mask-image: radial-gradient(circle at 50% 0%, black 35%, transparent 80%);
-      pointer-events: none;
-    }
-    .cr-hero__inner { position: relative; }
-    .cr-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      background: rgba(201, 106, 46, 0.18);
-      border: 1px solid rgba(201, 106, 46, 0.32);
-      border-radius: 999px;
-      color: var(--kozha-color-accent-bright);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-    }
-    .cr-eyebrow::before {
-      content: '';
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--kozha-color-accent-bright);
-      box-shadow: 0 0 10px var(--kozha-color-accent-bright);
+    .credits-hero {
+      margin-bottom: var(--kozha-space-8);
     }
     .cr-h1 {
-      font-family: var(--kozha-font-serif);
-      font-size: clamp(40px, 5.5vw, 64px);
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      font-weight: 400;
-      color: var(--kozha-color-paper);
-      margin-bottom: 20px;
-      max-width: 22ch;
-    }
-    .cr-h1 em {
-      font-style: italic;
-      color: var(--kozha-color-accent-bright);
+      font-family: var(--kozha-font-sans);
+      font-size: var(--kozha-text-hero-h1);
+      line-height: var(--kozha-leading-tight);
+      letter-spacing: var(--kozha-tracking-tightest);
+      font-weight: var(--kozha-weight-semibold);
+      color: var(--kozha-color-ink);
+      margin-bottom: var(--kozha-space-4);
     }
     .cr-lede {
-      font-size: 17px;
-      line-height: 1.6;
-      color: rgba(245, 241, 235, 0.78);
-      max-width: 56ch;
-      margin: 0 0 36px;
+      font-size: var(--kozha-text-hero-sub);
+      line-height: var(--kozha-leading-relaxed);
+      color: var(--kozha-color-ink-2);
+      max-width: var(--kozha-measure);
     }
-
-    .cr-stats {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      padding-top: 28px;
-      border-top: 1px solid rgba(245, 241, 235, 0.15);
-    }
-    .cr-stat {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .cr-stat__value {
-      font-family: var(--kozha-font-serif);
-      font-size: 36px;
-      line-height: 1;
-      color: var(--kozha-color-accent-bright);
-      font-weight: 400;
-    }
-    .cr-stat__label {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: rgba(245, 241, 235, 0.55);
-    }
+    .cr-lede + .cr-lede { margin-top: var(--kozha-space-3); }
 
     /* ==================================================================
-     * Pill TOC
+     * Contents list
      * ================================================================== */
-    .cr-toc {
-      position: sticky;
-      top: var(--kozha-layout-nav-h, 64px);
-      z-index: 10;
-      margin: -28px -32px 48px;
-      padding: 16px 32px;
-      background: rgba(245, 241, 235, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+    .credits-toc {
+      margin: 0 0 var(--kozha-space-12);
+      padding: var(--kozha-space-4) 0;
+      border-top: 1px solid var(--kozha-color-border);
       border-bottom: 1px solid var(--kozha-color-border);
+    }
+    .cr-toc__title {
+      font-size: var(--kozha-text-body);
+      font-weight: var(--kozha-weight-semibold);
+      color: var(--kozha-color-ink);
+      margin-bottom: var(--kozha-space-2);
     }
     .cr-toc__list {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      max-width: 1180px;
-      margin: 0 auto;
+      gap: var(--kozha-space-1) var(--kozha-space-6);
     }
     .cr-toc__list a {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      background: var(--kozha-color-white);
-      border: 1px solid var(--kozha-color-border);
-      border-radius: 999px;
-      color: var(--kozha-color-ink-2);
-      font-size: 13px;
-      font-weight: 500;
-      text-decoration: none;
-      transition: all 0.18s ease;
-    }
-    .cr-toc__list a:hover {
-      border-color: var(--kozha-color-accent);
+      font-size: var(--kozha-text-body);
       color: var(--kozha-color-accent);
-      transform: translateY(-1px);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      transition: color var(--kozha-duration-fast) var(--kozha-ease-standard);
     }
-    .cr-toc__num {
-      font-family: var(--kozha-font-mono);
-      font-size: 10px;
-      color: var(--kozha-color-accent);
-      font-weight: 600;
-    }
+    .cr-toc__list a:hover { color: var(--kozha-color-accent-hover); }
 
     /* ==================================================================
-     * Section headers
+     * Sections
      * ================================================================== */
     .cr-section {
-      margin-bottom: 80px;
-      scroll-margin-top: calc(var(--kozha-layout-nav-h, 64px) + 80px);
+      margin-bottom: var(--kozha-space-16);
+      scroll-margin-top: calc(var(--kozha-layout-nav-h) + var(--kozha-space-6));
     }
     .cr-section__head {
-      margin-bottom: 32px;
-      max-width: 720px;
-    }
-    .cr-section__num {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--kozha-font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--kozha-color-accent);
-      margin-bottom: 12px;
-    }
-    .cr-section__num::after {
-      content: '';
-      width: 32px;
-      height: 1px;
-      background: var(--kozha-color-accent);
+      margin-bottom: var(--kozha-space-6);
+      max-width: var(--kozha-measure);
     }
     .cr-section__title {
-      font-family: var(--kozha-font-serif);
-      font-size: clamp(28px, 3.4vw, 40px);
-      line-height: 1.1;
-      letter-spacing: -0.02em;
+      font-family: var(--kozha-font-sans);
+      font-size: var(--kozha-text-section-title);
+      line-height: var(--kozha-leading-snug);
+      font-weight: var(--kozha-weight-semibold);
       color: var(--kozha-color-ink);
-      font-weight: 400;
-      margin-bottom: 12px;
-    }
-    .cr-section__title em {
-      font-style: italic;
-      color: var(--kozha-color-accent);
+      margin-bottom: var(--kozha-space-3);
     }
     .cr-section__note {
-      font-size: 16px;
-      line-height: 1.65;
+      font-size: var(--kozha-text-body-lg);
+      line-height: var(--kozha-leading-relaxed);
       color: var(--kozha-color-ink-2);
-      max-width: 64ch;
+      max-width: var(--kozha-measure);
     }
 
     /* ==================================================================
-     * Card
+     * Credit entries: a plain list separated by hairlines
      * ================================================================== */
-    .cr-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+    .cr-list {
+      border-top: 1px solid var(--kozha-color-border);
     }
-    .cr-grid--single { grid-template-columns: minmax(0, 1fr); }
-
-    .cr-card {
-      position: relative;
-      padding: 28px 30px;
-      background: var(--kozha-color-white);
-      border: 1px solid var(--kozha-color-border);
-      border-radius: 18px;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    .credits-entry {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: var(--kozha-space-4);
+      padding: var(--kozha-space-8) 0;
+      border-bottom: 1px solid var(--kozha-color-border);
+      scroll-margin-top: calc(var(--kozha-layout-nav-h) + var(--kozha-space-4));
     }
-    .cr-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--kozha-color-border-accent-strong);
-      box-shadow: 0 16px 36px rgba(26, 22, 18, 0.08);
-    }
-    .cr-card--wide { grid-column: 1 / -1; }
-    .cr-card--flagged {
-      border-color: rgba(201, 106, 46, 0.28);
-      background:
-        radial-gradient(circle at 100% 0%, rgba(201, 106, 46, 0.04), transparent 60%),
-        var(--kozha-color-white);
-    }
-
-    .cr-card__head {
+    .cr-entry__head {
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: var(--kozha-space-2);
     }
-    .cr-card__heading {
-      flex: 1 1 auto;
-      min-width: 0;
-    }
-    .cr-card__title {
-      font-family: var(--kozha-font-serif);
-      font-size: 22px;
-      line-height: 1.2;
-      letter-spacing: -0.01em;
+    .cr-entry__title {
+      font-family: var(--kozha-font-sans);
+      font-size: var(--kozha-text-step-title);
+      line-height: var(--kozha-leading-snug);
+      font-weight: var(--kozha-weight-semibold);
       color: var(--kozha-color-ink);
-      font-weight: 400;
-      margin-bottom: 4px;
     }
-    .cr-card__sub {
-      font-size: 12px;
+    .cr-entry__sub {
+      font-size: var(--kozha-text-caption-lg);
       color: var(--kozha-color-ink-3);
-      font-family: var(--kozha-font-mono);
-      letter-spacing: 0.06em;
     }
-
-    .cr-tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-family: var(--kozha-font-mono);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-    .cr-tag--lang {
-      background: var(--kozha-color-paper-2);
-      border: 1px solid var(--kozha-color-border);
+    .cr-entry__body {
+      font-size: var(--kozha-text-body-lg);
+      line-height: var(--kozha-leading-relaxed);
       color: var(--kozha-color-ink-2);
+      max-width: var(--kozha-measure);
+    }
+    .cr-entry__body code {
+      background: var(--kozha-color-paper-2);
+      padding: 1px var(--kozha-space-1);
+      border-radius: var(--kozha-radius-tag);
+    }
+    .cr-entry__body strong {
+      color: var(--kozha-color-ink);
+      font-weight: var(--kozha-weight-semibold);
     }
 
-    /* License chips — color-coded by openness */
+    /* Tags: language and license. Each one carries its word, so the
+       colour is never the only signal. */
+    .cr-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--kozha-space-2);
+    }
+    .cr-tag,
     .cr-license {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-family: var(--kozha-font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+      font-family: var(--kozha-font-sans);
+      font-size: var(--kozha-text-caption);
+      font-weight: var(--kozha-weight-medium);
+      line-height: 1.3;
+      padding: 2px var(--kozha-space-2);
+      border-radius: var(--kozha-radius-tag);
+      border: 1px solid var(--kozha-color-border);
+      background: var(--kozha-color-paper-2);
+      color: var(--kozha-color-ink-2);
       white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .cr-license::before {
-      content: '';
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
     }
     .cr-license--open {
-      background: rgba(45, 106, 79, 0.1);
-      border: 1px solid rgba(45, 106, 79, 0.28);
+      background: var(--kozha-color-success-light);
       color: var(--kozha-color-success);
     }
-    .cr-license--open::before { background: var(--kozha-color-success); }
-    .cr-license--academic {
-      background: rgba(201, 106, 46, 0.1);
-      border: 1px solid rgba(201, 106, 46, 0.28);
-      color: var(--kozha-color-accent);
-    }
-    .cr-license--academic::before { background: var(--kozha-color-accent); }
-    .cr-license--restricted {
-      background: rgba(201, 106, 46, 0.06);
-      border: 1px solid rgba(201, 106, 46, 0.2);
-      color: var(--kozha-color-accent);
-    }
-    .cr-license--restricted::before { background: var(--kozha-color-accent-bright); }
     .cr-license--unclear {
-      background: rgba(192, 57, 43, 0.08);
-      border: 1px solid rgba(192, 57, 43, 0.28);
-      color: var(--kozha-color-danger);
-    }
-    .cr-license--unclear::before {
-      background: var(--kozha-color-danger);
-      animation: cr-pulse 2.4s ease-in-out infinite;
+      background: var(--kozha-color-warning-light);
+      color: var(--kozha-color-warning);
     }
 
-    @keyframes cr-pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50%      { opacity: 0.5; transform: scale(0.7); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .cr-license--unclear::before { animation: none; }
-    }
-
-    .cr-card__body {
-      font-size: 14px;
-      line-height: 1.65;
-      color: var(--kozha-color-ink-2);
-      margin: 0;
-    }
-    .cr-card__body code {
-      font-family: var(--kozha-font-mono);
-      font-size: 0.9em;
-      background: var(--kozha-color-paper-2);
-      padding: 1px 6px;
-      border-radius: 4px;
-    }
-    .cr-card__body em { font-style: italic; }
-
+    /* Facts about the source, as a two-column definition list. */
     .cr-meta {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      padding: 16px;
-      background: var(--kozha-color-paper);
-      border: 1px solid var(--kozha-color-border);
-      border-radius: 12px;
-      font-size: 13px;
-      line-height: 1.5;
+      gap: var(--kozha-space-2);
+      font-size: var(--kozha-text-body);
+      line-height: var(--kozha-leading-normal);
+      max-width: var(--kozha-measure);
     }
     .cr-meta__row {
       display: grid;
-      grid-template-columns: 110px 1fr;
-      gap: 14px;
+      grid-template-columns: 140px 1fr;
+      gap: var(--kozha-space-4);
       align-items: baseline;
     }
     .cr-meta__row dt {
-      font-family: var(--kozha-font-mono);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      font-weight: var(--kozha-weight-medium);
       color: var(--kozha-color-ink-3);
-      padding-top: 1px;
     }
     .cr-meta__row dd {
       margin: 0;
       color: var(--kozha-color-ink-2);
     }
-    .cr-meta__row dd em { font-style: italic; }
 
+    /* License terms: a note panel. */
     .cr-license-detail {
-      font-size: 13px;
-      line-height: 1.6;
+      font-size: var(--kozha-text-body);
+      line-height: var(--kozha-leading-relaxed);
       color: var(--kozha-color-ink-2);
-      padding: 12px 14px;
-      border-radius: 10px;
+      padding: var(--kozha-space-3) var(--kozha-space-4);
+      border-radius: var(--kozha-radius);
       background: var(--kozha-color-paper-2);
-      border-left: 3px solid var(--kozha-color-accent);
+      border: 1px solid var(--kozha-color-border);
+      max-width: var(--kozha-measure);
     }
     .cr-license-detail--unclear {
-      background: rgba(192, 57, 43, 0.04);
-      border-left-color: var(--kozha-color-danger);
+      background: var(--kozha-color-warning-light);
     }
     .cr-license-detail strong {
       color: var(--kozha-color-ink);
-      font-weight: 600;
+      font-weight: var(--kozha-weight-semibold);
     }
 
-    .cr-langs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+    .cr-citation {
+      font-size: var(--kozha-text-body);
+      line-height: var(--kozha-leading-relaxed);
+      color: var(--kozha-color-ink-2);
+      max-width: var(--kozha-measure);
     }
 
     .cr-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--kozha-space-1) var(--kozha-space-5);
+      font-size: var(--kozha-text-body);
     }
     .cr-links a {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      background: var(--kozha-color-paper);
-      border: 1px solid var(--kozha-color-border);
-      border-radius: 8px;
-      color: var(--kozha-color-ink-2);
-      font-size: 12px;
-      font-weight: 500;
-      text-decoration: none;
-      transition: all 0.18s ease;
-    }
-    .cr-links a:hover {
-      border-color: var(--kozha-color-accent);
       color: var(--kozha-color-accent);
-      background: var(--kozha-color-accent-light);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      transition: color var(--kozha-duration-fast) var(--kozha-ease-standard);
     }
-    .cr-links a::after {
-      content: '↗';
-      font-size: 11px;
-      opacity: 0.6;
-    }
-
-    .cr-citation {
-      font-family: var(--kozha-font-mono);
-      font-size: 12px;
-      line-height: 1.55;
-      color: var(--kozha-color-ink-3);
-      padding: 12px 14px;
-      background: var(--kozha-color-paper);
-      border: 1px dashed var(--kozha-color-border);
-      border-radius: 8px;
-    }
-    .cr-citation em {
-      font-style: italic;
-      color: var(--kozha-color-ink-2);
-    }
+    .cr-links a:hover { color: var(--kozha-color-accent-hover); }
 
     /* ==================================================================
-     * Corpus summary table — quick scan view at the top of corpora
+     * Corpus summary table
      * ================================================================== */
     .cr-summary {
-      margin-bottom: 32px;
-      background: var(--kozha-color-white);
-      border: 1px solid var(--kozha-color-border);
-      border-radius: 18px;
-      overflow: hidden;
+      margin-bottom: var(--kozha-space-10);
+      overflow-x: auto;
     }
-    .cr-summary__head {
-      padding: 18px 24px;
-      background: var(--kozha-color-paper-2);
-      border-bottom: 1px solid var(--kozha-color-border);
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+    .cr-summary .kz-table caption {
+      font-size: var(--kozha-text-body);
     }
-    .cr-summary__title {
-      font-family: var(--kozha-font-serif);
-      font-size: 18px;
-      font-weight: 400;
-      color: var(--kozha-color-ink);
-    }
-    .cr-summary__hint {
-      font-size: 12px;
-      color: var(--kozha-color-ink-3);
-    }
-    .cr-summary__table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-    .cr-summary__table th,
-    .cr-summary__table td {
-      padding: 12px 24px;
-      text-align: left;
-      font-size: 13px;
+    .cr-summary .kz-table td,
+    .cr-summary .kz-table th {
       vertical-align: middle;
-      border-bottom: 1px solid var(--kozha-color-border);
     }
-    .cr-summary__table tbody tr:last-child th,
-    .cr-summary__table tbody tr:last-child td {
-      border-bottom: 0;
+    .cr-summary .kz-table th[scope="col"] {
+      vertical-align: bottom;
     }
-    .cr-summary__table th {
-      font-family: var(--kozha-font-mono);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+    .cr-summary .kz-table a {
+      font-weight: var(--kozha-weight-medium);
+    }
+    .cr-summary__note {
+      margin-top: var(--kozha-space-2);
+      font-size: var(--kozha-text-caption-lg);
       color: var(--kozha-color-ink-3);
-      background: var(--kozha-color-paper);
-    }
-    .cr-summary__table tbody tr {
-      transition: background 0.15s ease;
-    }
-    .cr-summary__table tbody tr:hover {
-      background: var(--kozha-color-accent-light);
-    }
-    .cr-summary__table a {
-      color: var(--kozha-color-ink);
-      font-weight: 500;
-      text-decoration: none;
-    }
-    .cr-summary__table a:hover {
-      color: var(--kozha-color-accent);
-    }
-    .cr-summary__count {
-      font-family: var(--kozha-font-mono);
-      color: var(--kozha-color-ink);
-      font-weight: 600;
-    }
-    .cr-summary__lang {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--kozha-color-paper-2);
-      border: 1px solid var(--kozha-color-border);
-      font-family: var(--kozha-font-mono);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: var(--kozha-color-ink-2);
+      max-width: var(--kozha-measure);
     }
 
     /* ==================================================================
-     * Prose card — for non-tabular sections (Contributors, Funding, etc.)
+     * People, board, funding, compensation: label and text rows
      * ================================================================== */
     .cr-prose {
-      padding: 28px 32px;
-      background: var(--kozha-color-white);
-      border: 1px solid var(--kozha-color-border);
-      border-radius: 18px;
+      border-top: 1px solid var(--kozha-color-border);
     }
     .cr-prose__row {
       display: grid;
       grid-template-columns: 200px 1fr;
-      gap: 24px;
-      padding: 16px 0;
+      gap: var(--kozha-space-6);
+      padding: var(--kozha-space-4) 0;
       border-bottom: 1px solid var(--kozha-color-border);
     }
-    .cr-prose__row:last-child { border-bottom: 0; padding-bottom: 0; }
-    .cr-prose__row:first-child { padding-top: 0; }
     .cr-prose__label {
-      font-family: var(--kozha-font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--kozha-color-accent);
+      font-size: var(--kozha-text-body);
+      font-weight: var(--kozha-weight-semibold);
+      color: var(--kozha-color-ink);
+      line-height: var(--kozha-leading-relaxed);
     }
     .cr-prose__body {
-      font-size: 14px;
-      line-height: 1.65;
+      font-size: var(--kozha-text-body-lg);
+      line-height: var(--kozha-leading-relaxed);
       color: var(--kozha-color-ink-2);
+      max-width: var(--kozha-measure);
     }
     .cr-prose__body strong {
       color: var(--kozha-color-ink);
-      font-weight: 600;
+      font-weight: var(--kozha-weight-semibold);
     }
-    .cr-prose__body a {
-      color: var(--kozha-color-accent);
-      font-weight: 500;
-    }
-    .cr-prose__body p + p { margin-top: 10px; }
+    .cr-prose__body p + p { margin-top: var(--kozha-space-3); }
 
     /* ==================================================================
      * Mobile
      * ================================================================== */
     @media (max-width: 900px) {
-      .cr-main { padding: calc(var(--kozha-layout-nav-h, 64px) + 24px) 16px 64px; }
-      .cr-hero { padding: 32px 24px 28px; border-radius: 18px; }
-      .cr-stats { grid-template-columns: repeat(2, 1fr); }
-      .cr-toc { margin: -28px -16px 32px; padding: 12px 16px; }
-      .cr-grid { grid-template-columns: 1fr; }
-      .cr-card { padding: 22px 22px; }
-      .cr-meta__row { grid-template-columns: 1fr; gap: 4px; }
-      .cr-prose { padding: 22px 22px; }
-      .cr-prose__row { grid-template-columns: 1fr; gap: 6px; }
-      .cr-summary__head { padding: 14px 18px; }
-      .cr-summary__table th,
-      .cr-summary__table td { padding: 10px 14px; font-size: 12px; }
+      .cr-main { padding: calc(var(--kozha-layout-nav-h) + var(--kozha-space-6)) var(--kozha-space-4) var(--kozha-space-16); }
+      .cr-meta__row { grid-template-columns: 1fr; gap: 0; }
+      .cr-prose__row { grid-template-columns: 1fr; gap: var(--kozha-space-1); }
+      .credits-entry { padding: var(--kozha-space-6) 0; }
+    }
+    @media (max-width: 600px) {
+      /* Touch targets: standalone links get a 44px row. */
+      .cr-toc__list { flex-direction: column; gap: 0; }
+      .cr-toc__list a { min-height: 44px; }
+      .cr-links a { min-height: 44px; }
+      .cr-summary .kz-table th,
+      .cr-summary .kz-table td {
+        font-size: var(--kozha-text-caption-lg);
+        padding-left: var(--kozha-space-2);
+        padding-right: var(--kozha-space-2);
+      }
+      .cr-summary .kz-table th:first-child,
+      .cr-summary .kz-table td:first-child { padding-left: 0; overflow-wrap: anywhere; }
+      .cr-summary .kz-table th:last-child,
+      .cr-summary .kz-table td:last-child { padding-right: 0; }
+      .cr-summary .cr-license { white-space: normal; }
+      .cr-summary .kz-table a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .cr-card { transition: none; }
     }
 
     /* ==================================================================
      * Print stylesheet
      * Credits pages are often printed for citation. Strip chrome, expand
-     * link hrefs, and force black-on-white.
+     * link hrefs, and print in ink on paper.
      * ================================================================== */
     @media print {
-      .kz-header, .kz-footer, .skip-link, .cr-toc { display: none !important; }
-      body.credits-body { background: #fff; color: #000; }
+      .kz-header, .kz-footer, .skip-link, .credits-toc { display: none !important; }
+      body.credits-body { background: var(--kozha-color-paper); color: var(--kozha-color-ink); }
       .cr-main { max-width: none; padding: 0; }
-      .cr-hero {
-        background: none;
-        color: #000;
-        padding: 0 0 24px;
-        border-radius: 0;
-        border-bottom: 2px solid #000;
-        margin-bottom: 24px;
+      .credits-hero {
+        padding: 0 0 var(--kozha-space-6);
+        border-bottom: 2px solid var(--kozha-color-ink);
+        margin-bottom: var(--kozha-space-6);
       }
-      .cr-hero::before { display: none; }
-      .cr-h1, .cr-section__title, .cr-card__title, .cr-stat__value, .cr-lede {
-        color: #000;
-      }
-      .cr-stat__value { color: #000; }
-      .cr-eyebrow,
-      .cr-section__num { color: #000; background: transparent; border-color: #000; }
-      .cr-card, .cr-prose, .cr-summary {
-        background: transparent;
-        border: 1px solid #000;
+      .credits-entry, .cr-prose__row {
         break-inside: avoid;
         page-break-inside: avoid;
       }
-      .cr-card:hover { transform: none; box-shadow: none; }
-      a, a:visited { color: #000; text-decoration: underline; }
+      a, a:visited { color: var(--kozha-color-ink); text-decoration: underline; }
       a[href^="http"]::after, a[href^="/"]::after {
         content: " (" attr(href) ")";
         font-size: 90%;
-        font-style: italic;
       }
-      .cr-license, .cr-tag, .cr-summary__lang {
+      .cr-license, .cr-tag, .cr-license-detail {
         background: transparent;
-        border: 1px solid #000;
-        color: #000;
+        border: 1px solid var(--kozha-color-ink);
+        color: var(--kozha-color-ink);
       }
-      .cr-license::before { background: #000 !important; }
     }
   </style>
 </head>
@@ -707,89 +405,76 @@
   <a href="#main-content" class="skip-link kz-skip-link">Skip to main content</a>
 
   <header class="kz-header" aria-label="Main navigation">
-    <a href="/" class="kz-header__logo">Koz<span>ha</span></a>
-    <ul class="kz-header__nav">
-      <li><a href="/app.html" class="kz-header__link">Translate</a></li>
-      <li><a href="/contribute.html" class="kz-header__link">Contribute</a></li>
-      <li><a href="/progress" class="kz-header__link">Progress</a></li>
-      <li><a href="/credits" class="kz-header__link is-active" aria-current="page">About</a></li>
+    <a href="/" class="kz-header__logo">Kozha</a>
+    <ul class="kz-header__nav" id="kzPrimaryNav">
+      <li><a href="/app.html" class="kz-header__link" data-i18n="common.nav_translate">Translate</a></li>
+      <li><a href="/contribute.html" class="kz-header__link" data-i18n="common.nav_contribute">Contribute</a></li>
+      <li><a href="/progress" class="kz-header__link" data-i18n="common.nav_progress">Progress</a></li>
+      <li><a href="/credits" class="kz-header__link is-active" aria-current="page" data-i18n="common.nav_about">About</a></li>
     </ul>
-    <button class="kz-header__hamburger" type="button" aria-label="Menu" aria-expanded="false">
+    <button class="kz-header__hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="kzPrimaryNav">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
     </button>
   </header>
 
   <main id="main-content" class="cr-main" role="main">
     <!-- ============================================================
-         Hero
+         Page title
          ============================================================ -->
-    <header class="cr-hero">
-      <div class="cr-hero__inner">
-        <span class="cr-eyebrow">Attribution &amp; provenance</span>
-        <h1 class="cr-h1">Built on the work of <em>Deaf research, linguists, and open-source code.</em></h1>
-        <p class="cr-lede">
-          Every corpus, notation system, font, library, and tool Kozha depends on is listed below with its full citation, license, and current usage. Where an upstream source's license is unclear, we say so plainly and mark it.
-        </p>
-        <ul class="cr-stats" aria-label="At a glance">
-          <li class="cr-stat">
-            <span class="cr-stat__value">18</span>
-            <span class="cr-stat__label">Sources</span>
-          </li>
-          <li class="cr-stat">
-            <span class="cr-stat__value">12</span>
-            <span class="cr-stat__label">Sign languages</span>
-          </li>
-          <li class="cr-stat">
-            <span class="cr-stat__value">11k</span>
-            <span class="cr-stat__label">Signs ingested</span>
-          </li>
-          <li class="cr-stat">
-            <span class="cr-stat__value">7</span>
-            <span class="cr-stat__label">License families</span>
-          </li>
-        </ul>
-      </div>
+    <header class="credits-hero">
+      <ol class="kz-breadcrumbs" aria-label="Breadcrumb">
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">Credits</li>
+      </ol>
+      <h1 class="cr-h1">Credits</h1>
+      <p class="cr-lede">
+        Kozha builds on Deaf research, the work of linguists, and open-source code. This page lists every corpus, notation system, font, library and tool that Kozha depends on, with its full citation, license and current use. Where the license of an upstream source is unclear, the entry says so and is marked Unclear.
+      </p>
+      <p class="cr-lede">
+        Kozha uses 18 sources for its avatar, notation, sign data and translation layer. They cover 12 sign languages and 7 license families. About 11,000 signs have been ingested from them.
+      </p>
     </header>
 
     <!-- ============================================================
-         Pill TOC (sticky)
+         Contents
          ============================================================ -->
-    <nav class="cr-toc" aria-label="On this page">
+    <nav class="credits-toc" aria-label="On this page">
+      <p class="cr-toc__title">On this page</p>
       <ul class="cr-toc__list">
-        <li><a href="#avatar"><span class="cr-toc__num">01</span> Avatar &amp; rendering</a></li>
-        <li><a href="#notation"><span class="cr-toc__num">02</span> Notation</a></li>
-        <li><a href="#corpora"><span class="cr-toc__num">03</span> Sign-language corpora</a></li>
-        <li><a href="#translation"><span class="cr-toc__num">04</span> Translation layer</a></li>
-        <li><a href="#contributors"><span class="cr-toc__num">05</span> Contributors</a></li>
-        <li><a href="#board"><span class="cr-toc__num">06</span> Advisory board</a></li>
-        <li><a href="#funding"><span class="cr-toc__num">07</span> Funding</a></li>
-        <li><a href="#compensation"><span class="cr-toc__num">08</span> Compensation</a></li>
+        <li><a href="#avatar">Avatar and rendering</a></li>
+        <li><a href="#notation">Notation system</a></li>
+        <li><a href="#corpora">Sign language corpora</a></li>
+        <li><a href="#translation">Translation layer</a></li>
+        <li><a href="#typefaces">Typefaces</a></li>
+        <li><a href="#contributors">Contributors</a></li>
+        <li><a href="#board">Deaf advisory board</a></li>
+        <li><a href="#funding">Funding</a></li>
+        <li><a href="#compensation">Contributor compensation</a></li>
       </ul>
     </nav>
 
     <!-- ============================================================
-         01 — Avatar
+         Avatar
          ============================================================ -->
     <section class="cr-section" id="avatar" aria-labelledby="avatar-heading">
       <header class="cr-section__head">
-        <span class="cr-section__num">Section 01</span>
-        <h2 id="avatar-heading" class="cr-section__title">Avatar &amp; <em>rendering.</em></h2>
+        <h2 id="avatar-heading" class="cr-section__title">Avatar and rendering</h2>
         <p class="cr-section__note">
-          Every animation you see on Kozha is drawn by CWASA, a signing-avatar engine built by the Virtual Humans Group at the University of East Anglia. Without it, the rest of the pipeline has nowhere to send its output.
+          Every animation on Kozha is drawn by CWASA, a signing avatar engine built by the Virtual Humans Group at the University of East Anglia. The rest of the pipeline produces the input that CWASA plays.
         </p>
       </header>
 
-      <div class="cr-grid cr-grid--single">
-        <article class="cr-card">
-          <div class="cr-card__head">
-            <div class="cr-card__heading">
-              <h3 class="cr-card__title">CWASA — Character Animation System</h3>
-              <p class="cr-card__sub">University of East Anglia · Virtual Humans Group</p>
+      <div class="cr-list">
+        <article class="credits-entry" id="cwasa">
+          <div class="cr-entry__head">
+            <h3 class="cr-entry__title">CWASA (Character Animation System)</h3>
+            <p class="cr-entry__sub">University of East Anglia, Virtual Humans Group</p>
+            <div class="cr-tags">
+              <span class="cr-license cr-license--restricted" title="Creative Commons Attribution-NoDerivatives">CC BY-ND</span>
             </div>
-            <span class="cr-license cr-license--restricted" title="Creative Commons Attribution-NoDerivatives">CC BY-ND</span>
           </div>
-          <p class="cr-card__body">
-            CWASA (the CWA Signing Avatar system) is a WebGL-based signing avatar engine that renders SiGML input as a 3D animation in the browser. Maintained by the Virtual Humans Group (VHG) at the University of East Anglia, CWASA is the public successor to the JASigning and Animgen avatars developed under the eSIGN and DictaSign research programmes.
+          <p class="cr-entry__body">
+            CWASA (the CWA Signing Avatar system) is a WebGL-based signing avatar engine that renders SiGML input as a 3D animation in the browser. It is maintained by the Virtual Humans Group (VHG) at the University of East Anglia. CWASA is the public successor to the JASigning and Animgen avatars developed under the eSIGN and DictaSign research programmes.
           </p>
           <dl class="cr-meta">
             <div class="cr-meta__row">
@@ -815,27 +500,26 @@
     </section>
 
     <!-- ============================================================
-         02 — Notation
+         Notation
          ============================================================ -->
     <section class="cr-section" id="notation" aria-labelledby="notation-heading">
       <header class="cr-section__head">
-        <span class="cr-section__num">Section 02</span>
-        <h2 id="notation-heading" class="cr-section__title">Notation <em>system.</em></h2>
+        <h2 id="notation-heading" class="cr-section__title">Notation system</h2>
         <p class="cr-section__note">
           HamNoSys is the intermediate representation between parsed text and a rendered sign. Every sign in the Kozha corpus is stored as HamNoSys, then serialised into SiGML for CWASA. The notation itself comes from IDGS at the University of Hamburg.
         </p>
       </header>
 
-      <div class="cr-grid">
-        <article class="cr-card">
-          <div class="cr-card__head">
-            <div class="cr-card__heading">
-              <h3 class="cr-card__title">HamNoSys</h3>
-              <p class="cr-card__sub">IDGS · Hamburg Notation System v4.0</p>
+      <div class="cr-list">
+        <article class="credits-entry" id="hamnosys">
+          <div class="cr-entry__head">
+            <h3 class="cr-entry__title">HamNoSys</h3>
+            <p class="cr-entry__sub">IDGS, Hamburg Notation System v4.0</p>
+            <div class="cr-tags">
+              <span class="cr-license cr-license--open" title="Creative Commons Attribution 4.0">CC BY 4.0</span>
             </div>
-            <span class="cr-license cr-license--open" title="Creative Commons Attribution 4.0">CC BY 4.0</span>
           </div>
-          <p class="cr-card__body">
+          <p class="cr-entry__body">
             HamNoSys is a phonetic transcription system for sign languages, covering handshape, orientation, location, movement, and non-manual features. The current reference is HamNoSys 4.0 (Hanke et al., 2018). Kozha uses HamNoSys as the canonical internal representation for every sign regardless of language.
           </p>
           <dl class="cr-meta">
@@ -858,15 +542,15 @@
           </div>
         </article>
 
-        <article class="cr-card">
-          <div class="cr-card__head">
-            <div class="cr-card__heading">
-              <h3 class="cr-card__title">bgHamNoSysUnicode</h3>
-              <p class="cr-card__sub">IDGS · TrueType font, 4.0 glyph set</p>
+        <article class="credits-entry" id="bghamnosysunicode">
+          <div class="cr-entry__head">
+            <h3 class="cr-entry__title">bgHamNoSysUnicode</h3>
+            <p class="cr-entry__sub">IDGS, TrueType font, 4.0 glyph set</p>
+            <div class="cr-tags">
+              <span class="cr-license cr-license--academic" title="IDGS distribution terms">Academic</span>
             </div>
-            <span class="cr-license cr-license--academic" title="IDGS distribution terms">Academic</span>
           </div>
-          <p class="cr-card__body">
+          <p class="cr-entry__body">
             The bgHamNoSysUnicode TrueType font ships the HamNoSys 4.0 glyph set at intended visual fidelity. Kozha self-hosts the font (no CDN) on the contribute page so HamNoSys codepoints render correctly in the notation editor.
           </p>
           <dl class="cr-meta">
@@ -891,124 +575,119 @@
     </section>
 
     <!-- ============================================================
-         03 — Sign-language corpora
+         Sign language corpora
          ============================================================ -->
     <section class="cr-section" id="corpora" aria-labelledby="corpora-heading">
       <header class="cr-section__head">
-        <span class="cr-section__num">Section 03</span>
-        <h2 id="corpora-heading" class="cr-section__title">Sign-language <em>corpora.</em></h2>
+        <h2 id="corpora-heading" class="cr-section__title">Sign language corpora</h2>
         <p class="cr-section__note">
-          The signs Kozha can render come from thirteen sources across twelve sign languages. Where the upstream repository does not declare a license, we say so plainly and mark the source until the author confirms permissions.
+          The signs Kozha can render come from thirteen sources across twelve sign languages. Where an upstream repository does not declare a license, the entry says so and is marked Unclear until the author confirms permissions.
         </p>
       </header>
 
-      <!-- Quick-scan summary table -->
-      <div class="cr-summary" role="region" aria-label="Corpus summary">
-        <div class="cr-summary__head">
-          <p class="cr-summary__title">All twelve corpora at a glance</p>
-          <span class="cr-summary__hint">Click a row to jump to the entry</span>
-        </div>
-        <table class="cr-summary__table">
+      <!-- Summary table -->
+      <div class="cr-summary" role="region" aria-label="Corpus summary" tabindex="0">
+        <table class="kz-table">
+          <caption>All twelve corpora in one table. Select a corpus name to go to its entry.</caption>
           <thead>
             <tr>
               <th scope="col">Corpus</th>
               <th scope="col">Language</th>
-              <th scope="col" style="text-align:right;">Signs</th>
+              <th scope="col" class="is-num">Signs</th>
               <th scope="col">License</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><a href="#bsl">DictaSign Corpus</a></td>
-              <td><span class="cr-summary__lang">BSL</span></td>
-              <td style="text-align:right;"><span class="cr-summary__count">881</span></td>
+              <td>BSL</td>
+              <td class="is-num">881</td>
               <td><span class="cr-license cr-license--academic">CC BY-NC-SA 3.0</span></td>
             </tr>
             <tr>
               <td><a href="#dgs">DGS Lexicon</a></td>
-              <td><span class="cr-summary__lang">DGS</span></td>
-              <td style="text-align:right;"><span class="cr-summary__count">1,914</span></td>
+              <td>DGS</td>
+              <td class="is-num">1,914</td>
               <td><span class="cr-license cr-license--academic">Per-entry</span></td>
             </tr>
             <tr>
               <td><a href="#lsf">DictaSign LSF</a></td>
-              <td><span class="cr-summary__lang">LSF</span></td>
-              <td style="text-align:right;"><span class="cr-summary__count">381</span></td>
+              <td>LSF</td>
+              <td class="is-num">381</td>
               <td><span class="cr-license cr-license--academic">CC BY-NC-SA 3.0</span></td>
             </tr>
             <tr>
               <td><a href="#gsl">DictaSign GSL</a></td>
-              <td><span class="cr-summary__lang">GSL</span></td>
-              <td style="text-align:right;"><span class="cr-summary__count">889</span></td>
+              <td>GSL</td>
+              <td class="is-num">889</td>
               <td><span class="cr-license cr-license--academic">CC BY-NC-SA 3.0</span></td>
             </tr>
             <tr>
               <td><a href="#pjm">PJM Dictionary</a></td>
-              <td><span class="cr-summary__lang">PJM</span></td>
-              <td style="text-align:right;"><span class="cr-summary__count">1,932</span></td>
+              <td>PJM</td>
+              <td class="is-num">1,932</td>
               <td><span class="cr-license cr-license--academic">Academic</span></td>
             </tr>
             <tr>
               <td><a href="#ngt">SignLanguageSynthesis</a></td>
-              <td><span class="cr-summary__lang">NGT</span></td>
-              <td style="text-align:right;"><span class="cr-summary__count">39</span></td>
+              <td>NGT</td>
+              <td class="is-num">39</td>
               <td><span class="cr-license cr-license--unclear">Unclear</span></td>
             </tr>
             <tr>
               <td><a href="#algerian">algerianSignLanguage-avatar</a></td>
-              <td><span class="cr-summary__lang">Algerian</span></td>
-              <td style="text-align:right;"><span class="cr-summary__count">1</span></td>
+              <td>Algerian</td>
+              <td class="is-num">1</td>
               <td><span class="cr-license cr-license--unclear">Unclear</span></td>
             </tr>
             <tr>
               <td><a href="#bangla">bdsl-3d-animation</a></td>
-              <td><span class="cr-summary__lang">Bangla</span></td>
-              <td style="text-align:right;"><span class="cr-summary__count">81</span></td>
+              <td>Bangla</td>
+              <td class="is-num">81</td>
               <td><span class="cr-license cr-license--unclear">Unclear</span></td>
             </tr>
             <tr>
               <td><a href="#isl">Text-to-Sign-Language &amp; text_to_isl</a></td>
-              <td><span class="cr-summary__lang">Indian</span></td>
-              <td style="text-align:right;"><span class="cr-summary__count">763</span></td>
+              <td>Indian</td>
+              <td class="is-num">763</td>
               <td><span class="cr-license cr-license--unclear">Unclear</span></td>
             </tr>
             <tr>
               <td><a href="#kurdish">KurdishSignLanguage</a></td>
-              <td><span class="cr-summary__lang">Kurdish</span></td>
-              <td style="text-align:right;"><span class="cr-summary__count">558</span></td>
+              <td>Kurdish</td>
+              <td class="is-num">558</td>
               <td><span class="cr-license cr-license--unclear">Unclear</span></td>
             </tr>
             <tr>
               <td><a href="#vsl">VSL</a></td>
-              <td><span class="cr-summary__lang">Vietnamese</span></td>
-              <td style="text-align:right;"><span class="cr-summary__count">3,564</span></td>
+              <td>Vietnamese</td>
+              <td class="is-num">3,564</td>
               <td><span class="cr-license cr-license--unclear">Unclear</span></td>
             </tr>
             <tr>
               <td><a href="#fsl">syntheticfsl &amp; signtyper</a></td>
-              <td><span class="cr-summary__lang">Filipino</span></td>
-              <td style="text-align:right;"><span class="cr-summary__count">0*</span></td>
+              <td>Filipino</td>
+              <td class="is-num">0*</td>
               <td><span class="cr-license cr-license--unclear">Unclear</span></td>
             </tr>
           </tbody>
         </table>
+        <p class="cr-summary__note">* 0 lexical signs. The 14 declared FSL entries are parsed as zero because the current loader does not support their file format. The FSL fingerspelling alphabet is available.</p>
       </div>
 
-      <!-- Per-corpus cards -->
-      <div class="cr-grid">
-        <article class="cr-card cr-card--wide" id="bsl">
-          <div class="cr-card__head">
-            <div class="cr-card__heading">
-              <h3 class="cr-card__title">DictaSign Corpus</h3>
-              <p class="cr-card__sub">IDGS · Universität Hamburg</p>
-            </div>
-            <div class="cr-langs">
+      <!-- One entry per corpus -->
+      <div class="cr-list">
+        <article class="credits-entry" id="bsl">
+          <div class="cr-entry__head">
+            <h3 class="cr-entry__title">DictaSign Corpus</h3>
+            <p class="cr-entry__sub">IDGS, Universität Hamburg</p>
+            <div class="cr-tags">
               <span class="cr-tag cr-tag--lang">BSL</span>
               <span class="cr-license cr-license--academic">CC BY-NC-SA 3.0</span>
             </div>
           </div>
-          <p class="cr-card__body">
-            The European DictaSign project produced a comparable parallel corpus across four sign languages (BSL, DGS, GSL, LSF). Kozha's British Sign Language data is drawn directly from the DictaSign BSL portion. (ASL previously fell back to this BSL set; it now loads its own ASL-LEX-derived lexical corpus — see the ASL-LEX card below.)
+          <p class="cr-entry__body">
+            The European DictaSign project produced a comparable parallel corpus across four sign languages (BSL, DGS, GSL, LSF). Kozha's British Sign Language data is drawn directly from the DictaSign BSL portion. ASL previously fell back to this BSL set. It now loads its own lexical corpus derived from ASL-LEX (see the ASL-LEX entry below).
           </p>
           <dl class="cr-meta">
             <div class="cr-meta__row">
@@ -1021,11 +700,11 @@
             </div>
             <div class="cr-meta__row">
               <dt>Languages</dt>
-              <dd><div class="cr-langs"><span class="cr-tag cr-tag--lang">BSL</span><span class="cr-tag cr-tag--lang">ASL fallback</span></div></dd>
+              <dd><div class="cr-tags"><span class="cr-tag cr-tag--lang">BSL</span><span class="cr-tag cr-tag--lang">ASL fallback</span></div></dd>
             </div>
             <div class="cr-meta__row">
               <dt>Provenance</dt>
-              <dd>Native-signer review at corpus level — DictaSign signs were elicited and recorded with native BSL signers during the original corpus build. Per-sign review status is on the <a href="/progress">progress dashboard</a>.</dd>
+              <dd>Native-signer review at corpus level. DictaSign signs were elicited and recorded with native BSL signers during the original corpus build. Per-sign review status is on the <a href="/progress">progress dashboard</a>.</dd>
             </div>
           </dl>
           <p class="cr-citation">
@@ -1037,19 +716,17 @@
           </div>
         </article>
 
-        <article class="cr-card cr-card--flagged cr-card--wide" id="asl">
-          <div class="cr-card__head">
-            <div class="cr-card__heading">
-              <h3 class="cr-card__title">ASL-LEX 2.0</h3>
-              <p class="cr-card__sub">Sehyr, Caselli, Cohen-Goldberg &amp; Emmorey · San Diego State University / Tufts University</p>
-            </div>
-            <div class="cr-langs">
+        <article class="credits-entry" id="asl">
+          <div class="cr-entry__head">
+            <h3 class="cr-entry__title">ASL-LEX 2.0</h3>
+            <p class="cr-entry__sub">Sehyr, Caselli, Cohen-Goldberg &amp; Emmorey, San Diego State University / Tufts University</p>
+            <div class="cr-tags">
               <span class="cr-tag cr-tag--lang">ASL</span>
               <span class="cr-license cr-license--academic">CC BY-NC 4.0</span>
             </div>
           </div>
-          <p class="cr-card__body">
-            American Sign Language ships as a small pilot: <strong>14 lexical signs</strong> that were hand-authored, cross-checked against native-signer video, and confirmed to render correctly in the avatar. Everything not individually verified — 21 further hand-authored candidates plus a 1,657-sign set machine-converted from ASL-LEX — is held in the repository (<code>data/asl_pending_review/</code>) and is <strong>not served or counted</strong> until each is checked against native-signer video and cleared by Deaf-native review. The machine-converted set's palm/finger orientation and movement are rule-derived heuristics ASL-LEX does not measure. SignWriting/SignPuddle (FSW) enrichment was evaluated but <strong>not used</strong> (dictionary-content license unconfirmed). The raw ASL-LEX corpus is not redistributed — only derived SiGML ships.
+          <p class="cr-entry__body">
+            American Sign Language ships as a small pilot: <strong>14 lexical signs</strong> that were hand-authored, cross-checked against native-signer video, and confirmed to render correctly in the avatar. Everything not individually verified is held in the repository in <code>data/asl_pending_review/</code>: 21 further hand-authored candidates and a 1,657-sign set machine-converted from ASL-LEX. None of it is <strong>served or counted</strong> until each sign is checked against native-signer video and cleared by Deaf-native review. The machine-converted set's palm/finger orientation and movement are rule-derived heuristics ASL-LEX does not measure. SignWriting/SignPuddle (FSW) enrichment was evaluated and <strong>not used</strong> (dictionary-content license unconfirmed). The raw ASL-LEX corpus is not redistributed. Only derived SiGML ships.
           </p>
           <dl class="cr-meta">
             <div class="cr-meta__row">
@@ -1069,31 +746,29 @@
             <strong>CC BY-NC 4.0</strong>, per asl-lex.org. (The ASL-LEX OSF node is tagged CC BY 4.0; we adopt the stricter non-commercial terms stated on asl-lex.org.) The emitted SiGML encodings are original derived works; the raw ASL-LEX database is not redistributed.
           </p>
           <p class="cr-citation">
-            Sehyr, Z. S., Caselli, N., Cohen-Goldberg, A. M., &amp; Emmorey, K. (2021). The ASL-LEX 2.0 Project. <em>Journal of Deaf Studies and Deaf Education</em>, 26(2), 263&ndash;277.
+            Sehyr, Z. S., Caselli, N., Cohen-Goldberg, A. M., &amp; Emmorey, K. (2021). The ASL-LEX 2.0 Project. <em>Journal of Deaf Studies and Deaf Education</em>, 26(2), 263-277.
           </p>
           <div class="cr-links">
             <a href="https://asl-lex.org" rel="noopener">ASL-LEX</a>
           </div>
         </article>
 
-        <article class="cr-card" id="dgs">
-          <div class="cr-card__head">
-            <div class="cr-card__heading">
-              <h3 class="cr-card__title">DGS Lexicon (via SignAvatars)</h3>
-              <p class="cr-card__sub">IDGS · DGS-Korpus · SignAvatars</p>
-            </div>
-            <div class="cr-langs">
+        <article class="credits-entry" id="dgs">
+          <div class="cr-entry__head">
+            <h3 class="cr-entry__title">DGS Lexicon (via SignAvatars)</h3>
+            <p class="cr-entry__sub">IDGS, DGS-Korpus, SignAvatars</p>
+            <div class="cr-tags">
               <span class="cr-tag cr-tag--lang">DGS</span>
               <span class="cr-license cr-license--academic">Per-entry</span>
             </div>
           </div>
-          <p class="cr-card__body">
-            German Sign Language data is drawn from the DGS Lexicon, curated by IDGS as part of the DGS-Korpus project, and re-packaged for avatar rendering by the SignAvatars aggregation. Kozha ingests the SignAvatars SiGML export; the upstream linguistic record is the DGS-Korpus.
+          <p class="cr-entry__body">
+            German Sign Language data is drawn from the DGS Lexicon, curated by IDGS as part of the DGS-Korpus project, and re-packaged for avatar rendering by the SignAvatars aggregation. Kozha ingests the SignAvatars SiGML export. The upstream linguistic record is the DGS-Korpus.
           </p>
           <dl class="cr-meta">
             <div class="cr-meta__row">
               <dt>Institution</dt>
-              <dd>IDGS, Universität Hamburg (upstream) · SignAvatars project (aggregation)</dd>
+              <dd>IDGS, Universität Hamburg (upstream), and SignAvatars project (aggregation)</dd>
             </div>
             <div class="cr-meta__row">
               <dt>Entries</dt>
@@ -1116,24 +791,22 @@
           </div>
         </article>
 
-        <article class="cr-card" id="lsf">
-          <div class="cr-card__head">
-            <div class="cr-card__heading">
-              <h3 class="cr-card__title">DictaSign LSF (via SignAvatars)</h3>
-              <p class="cr-card__sub">DictaSign consortium · SignAvatars</p>
-            </div>
-            <div class="cr-langs">
+        <article class="credits-entry" id="lsf">
+          <div class="cr-entry__head">
+            <h3 class="cr-entry__title">DictaSign LSF (via SignAvatars)</h3>
+            <p class="cr-entry__sub">DictaSign consortium, SignAvatars</p>
+            <div class="cr-tags">
               <span class="cr-tag cr-tag--lang">LSF</span>
               <span class="cr-license cr-license--academic">CC BY-NC-SA 3.0</span>
             </div>
           </div>
-          <p class="cr-card__body">
+          <p class="cr-entry__body">
             The French Sign Language portion of the DictaSign corpus, re-packaged for avatar rendering by SignAvatars. The LSF branch was recorded in collaboration with French Deaf community signers during the original EU project.
           </p>
           <dl class="cr-meta">
             <div class="cr-meta__row">
               <dt>Institution</dt>
-              <dd>DictaSign consortium (upstream) · SignAvatars project (aggregation)</dd>
+              <dd>DictaSign consortium (upstream), and SignAvatars project (aggregation)</dd>
             </div>
             <div class="cr-meta__row">
               <dt>Entries</dt>
@@ -1153,24 +826,22 @@
           </div>
         </article>
 
-        <article class="cr-card" id="gsl">
-          <div class="cr-card__head">
-            <div class="cr-card__heading">
-              <h3 class="cr-card__title">DictaSign GSL (via SignAvatars)</h3>
-              <p class="cr-card__sub">DictaSign consortium · SignAvatars</p>
-            </div>
-            <div class="cr-langs">
+        <article class="credits-entry" id="gsl">
+          <div class="cr-entry__head">
+            <h3 class="cr-entry__title">DictaSign GSL (via SignAvatars)</h3>
+            <p class="cr-entry__sub">DictaSign consortium, SignAvatars</p>
+            <div class="cr-tags">
               <span class="cr-tag cr-tag--lang">GSL</span>
               <span class="cr-license cr-license--academic">CC BY-NC-SA 3.0</span>
             </div>
           </div>
-          <p class="cr-card__body">
+          <p class="cr-entry__body">
             The Greek Sign Language portion of the DictaSign corpus, re-packaged by SignAvatars. GSL was recorded with native signers from the Greek Deaf community during the DictaSign project.
           </p>
           <dl class="cr-meta">
             <div class="cr-meta__row">
               <dt>Institution</dt>
-              <dd>DictaSign consortium (upstream) · SignAvatars project (aggregation)</dd>
+              <dd>DictaSign consortium (upstream), and SignAvatars project (aggregation)</dd>
             </div>
             <div class="cr-meta__row">
               <dt>Entries</dt>
@@ -1190,24 +861,22 @@
           </div>
         </article>
 
-        <article class="cr-card" id="pjm">
-          <div class="cr-card__head">
-            <div class="cr-card__heading">
-              <h3 class="cr-card__title">PJM Dictionary (via SignAvatars)</h3>
-              <p class="cr-card__sub">University of Warsaw · SignAvatars</p>
-            </div>
-            <div class="cr-langs">
+        <article class="credits-entry" id="pjm">
+          <div class="cr-entry__head">
+            <h3 class="cr-entry__title">PJM Dictionary (via SignAvatars)</h3>
+            <p class="cr-entry__sub">University of Warsaw, SignAvatars</p>
+            <div class="cr-tags">
               <span class="cr-tag cr-tag--lang">PJM</span>
               <span class="cr-license cr-license--academic">Academic</span>
             </div>
           </div>
-          <p class="cr-card__body">
+          <p class="cr-entry__body">
             Polish Sign Language data comes from the PJM Dictionary at the University of Warsaw, re-packaged by SignAvatars. The Warsaw PJM dictionary is maintained by the Section for Sign Linguistics and is the reference record for Polish Deaf lexicography.
           </p>
           <dl class="cr-meta">
             <div class="cr-meta__row">
               <dt>Institution</dt>
-              <dd>Section for Sign Linguistics, University of Warsaw (upstream) · SignAvatars project (aggregation)</dd>
+              <dd>Section for Sign Linguistics, University of Warsaw (upstream), and SignAvatars project (aggregation)</dd>
             </div>
             <div class="cr-meta__row">
               <dt>Entries</dt>
@@ -1215,11 +884,11 @@
             </div>
             <div class="cr-meta__row">
               <dt>Provenance</dt>
-              <dd>Native-signer review at corpus level — the Warsaw dictionary is built on recordings with native PJM signers.</dd>
+              <dd>Native-signer review at corpus level. The Warsaw dictionary is built on recordings with native PJM signers.</dd>
             </div>
           </dl>
           <p class="cr-license-detail">
-            Per the Warsaw PJM Dictionary terms — academic / research use permitted. See the upstream dictionary site for the authoritative statement.
+            Per the Warsaw PJM Dictionary terms: academic / research use permitted. See the upstream dictionary site for the authoritative statement.
           </p>
           <p class="cr-citation">
             Łacheta, J., Czajkowska-Kisil, M., Linde-Usiekniewicz, J., &amp; Rutkowski, P. (eds.). <em>Corpus-based Dictionary of Polish Sign Language (słownik PJM)</em>. University of Warsaw. Entries redistributed via SignAvatars.
@@ -1230,18 +899,16 @@
           </div>
         </article>
 
-        <article class="cr-card cr-card--flagged" id="ngt">
-          <div class="cr-card__head">
-            <div class="cr-card__heading">
-              <h3 class="cr-card__title">SignLanguageSynthesis</h3>
-              <p class="cr-card__sub">Lyke Esselink · community contributor</p>
-            </div>
-            <div class="cr-langs">
+        <article class="credits-entry" id="ngt">
+          <div class="cr-entry__head">
+            <h3 class="cr-entry__title">SignLanguageSynthesis</h3>
+            <p class="cr-entry__sub">Lyke Esselink, community contributor</p>
+            <div class="cr-tags">
               <span class="cr-tag cr-tag--lang">NGT</span>
               <span class="cr-license cr-license--unclear">Unclear</span>
             </div>
           </div>
-          <p class="cr-card__body">
+          <p class="cr-entry__body">
             Dutch Sign Language (Nederlandse Gebarentaal, NGT) data is drawn from Lyke Esselink's SignLanguageSynthesis project, an open-source SiGML dataset authored as part of research work.
           </p>
           <dl class="cr-meta">
@@ -1255,7 +922,7 @@
             </div>
             <div class="cr-meta__row">
               <dt>Provenance</dt>
-              <dd>Review status varies — see the <a href="/progress">progress dashboard</a>. Community-contributed source, pending Deaf-native-signer review.</dd>
+              <dd>Review status varies (see the <a href="/progress">progress dashboard</a>). Community-contributed source, pending Deaf-native-signer review.</dd>
             </div>
           </dl>
           <p class="cr-license-detail cr-license-detail--unclear">
@@ -1269,19 +936,17 @@
           </div>
         </article>
 
-        <article class="cr-card cr-card--flagged" id="algerian">
-          <div class="cr-card__head">
-            <div class="cr-card__heading">
-              <h3 class="cr-card__title">algerianSignLanguage-avatar</h3>
-              <p class="cr-card__sub">Taha Zerrouki · community contributor</p>
-            </div>
-            <div class="cr-langs">
+        <article class="credits-entry" id="algerian">
+          <div class="cr-entry__head">
+            <h3 class="cr-entry__title">algerianSignLanguage-avatar</h3>
+            <p class="cr-entry__sub">Taha Zerrouki, community contributor</p>
+            <div class="cr-tags">
               <span class="cr-tag cr-tag--lang">Algerian SL</span>
               <span class="cr-license cr-license--unclear">Unclear</span>
             </div>
           </div>
-          <p class="cr-card__body">
-            Algerian Sign Language data comes from Taha Zerrouki's algerianSignLanguage-avatar GitHub repository. The repository contains a small seed of SiGML entries; coverage is limited pending community contribution.
+          <p class="cr-entry__body">
+            Algerian Sign Language data comes from Taha Zerrouki's algerianSignLanguage-avatar GitHub repository. The repository contains a small seed of SiGML entries. Coverage is limited pending community contribution.
           </p>
           <dl class="cr-meta">
             <div class="cr-meta__row">
@@ -1308,18 +973,16 @@
           </div>
         </article>
 
-        <article class="cr-card cr-card--flagged" id="bangla">
-          <div class="cr-card__head">
-            <div class="cr-card__heading">
-              <h3 class="cr-card__title">bdsl-3d-animation</h3>
-              <p class="cr-card__sub">Devr Arif Khan · community contributor</p>
-            </div>
-            <div class="cr-langs">
+        <article class="credits-entry" id="bangla">
+          <div class="cr-entry__head">
+            <h3 class="cr-entry__title">bdsl-3d-animation</h3>
+            <p class="cr-entry__sub">Devr Arif Khan, community contributor</p>
+            <div class="cr-tags">
               <span class="cr-tag cr-tag--lang">Bangla SL</span>
               <span class="cr-license cr-license--unclear">Unclear</span>
             </div>
           </div>
-          <p class="cr-card__body">
+          <p class="cr-entry__body">
             Bangla Sign Language data is drawn from Devr Arif Khan's bdsl-3d-animation GitLab repository, a community project producing SiGML for BdSL signs.
           </p>
           <dl class="cr-meta">
@@ -1347,19 +1010,17 @@
           </div>
         </article>
 
-        <article class="cr-card cr-card--flagged" id="isl">
-          <div class="cr-card__head">
-            <div class="cr-card__heading">
-              <h3 class="cr-card__title">Text-to-Sign-Language &amp; text_to_isl</h3>
-              <p class="cr-card__sub">Divanshu &amp; Shoebham · community contributors</p>
-            </div>
-            <div class="cr-langs">
+        <article class="credits-entry" id="isl">
+          <div class="cr-entry__head">
+            <h3 class="cr-entry__title">Text-to-Sign-Language &amp; text_to_isl</h3>
+            <p class="cr-entry__sub">Divanshu &amp; Shoebham, community contributors</p>
+            <div class="cr-tags">
               <span class="cr-tag cr-tag--lang">Indian SL</span>
               <span class="cr-license cr-license--unclear">Unclear</span>
             </div>
           </div>
-          <p class="cr-card__body">
-            Indian Sign Language data is drawn from two community GitHub repositories — Divanshu's Text-to-Sign-Language and Shoebham's text_to_isl — which together contribute the current ISL SiGML set.
+          <p class="cr-entry__body">
+            Indian Sign Language data is drawn from two community GitHub repositories, Divanshu's Text-to-Sign-Language and Shoebham's text_to_isl. Together they contribute the current ISL SiGML set.
           </p>
           <dl class="cr-meta">
             <div class="cr-meta__row">
@@ -1387,19 +1048,17 @@
           </div>
         </article>
 
-        <article class="cr-card cr-card--flagged" id="kurdish">
-          <div class="cr-card__head">
-            <div class="cr-card__heading">
-              <h3 class="cr-card__title">KurdishSignLanguage</h3>
-              <p class="cr-card__sub">KurdishBLARK organisation</p>
-            </div>
-            <div class="cr-langs">
+        <article class="credits-entry" id="kurdish">
+          <div class="cr-entry__head">
+            <h3 class="cr-entry__title">KurdishSignLanguage</h3>
+            <p class="cr-entry__sub">KurdishBLARK organisation</p>
+            <div class="cr-tags">
               <span class="cr-tag cr-tag--lang">Kurdish SL</span>
               <span class="cr-license cr-license--unclear">Unclear</span>
             </div>
           </div>
-          <p class="cr-card__body">
-            Kurdish Sign Language data comes from the KurdishBLARK organisation's KurdishSignLanguage repository — a community GitHub project with a SiGML dataset for Kurdish signs.
+          <p class="cr-entry__body">
+            Kurdish Sign Language data comes from the KurdishBLARK organisation's KurdishSignLanguage repository. It is a community GitHub project with a SiGML dataset for Kurdish signs.
           </p>
           <dl class="cr-meta">
             <div class="cr-meta__row">
@@ -1426,19 +1085,17 @@
           </div>
         </article>
 
-        <article class="cr-card cr-card--flagged cr-card--wide" id="vsl">
-          <div class="cr-card__head">
-            <div class="cr-card__heading">
-              <h3 class="cr-card__title">VSL</h3>
-              <p class="cr-card__sub">Raian Rido · community contributor · largest community dataset</p>
-            </div>
-            <div class="cr-langs">
+        <article class="credits-entry" id="vsl">
+          <div class="cr-entry__head">
+            <h3 class="cr-entry__title">VSL</h3>
+            <p class="cr-entry__sub">Raian Rido, community contributor</p>
+            <div class="cr-tags">
               <span class="cr-tag cr-tag--lang">Vietnamese SL</span>
               <span class="cr-license cr-license--unclear">Unclear</span>
             </div>
           </div>
-          <p class="cr-card__body">
-            Vietnamese Sign Language data is drawn from Raian Rido's VSL GitHub repository — the largest community-contributed SiGML dataset in Kozha, contributing over three thousand entries.
+          <p class="cr-entry__body">
+            Vietnamese Sign Language data is drawn from Raian Rido's VSL GitHub repository. It is the largest community-contributed SiGML dataset in Kozha, with over three thousand entries.
           </p>
           <dl class="cr-meta">
             <div class="cr-meta__row">
@@ -1465,19 +1122,17 @@
           </div>
         </article>
 
-        <article class="cr-card cr-card--flagged" id="fsl">
-          <div class="cr-card__head">
-            <div class="cr-card__heading">
-              <h3 class="cr-card__title">syntheticfsl &amp; signtyper</h3>
-              <p class="cr-card__sub">Jennie Ablog · community contributor</p>
-            </div>
-            <div class="cr-langs">
+        <article class="credits-entry" id="fsl">
+          <div class="cr-entry__head">
+            <h3 class="cr-entry__title">syntheticfsl &amp; signtyper</h3>
+            <p class="cr-entry__sub">Jennie Ablog, community contributor</p>
+            <div class="cr-tags">
               <span class="cr-tag cr-tag--lang">Filipino SL</span>
               <span class="cr-license cr-license--unclear">Unclear</span>
             </div>
           </div>
-          <p class="cr-card__body">
-            Filipino Sign Language data is drawn from Jennie Ablog's two GitHub repositories. The FSL entries ship in a SiGML variant (<code>&lt;hamgestural_sign&gt;</code>) that the current loader does not parse; FSL output today uses fingerspelling only. A future release will add a structural adapter so the lexical signs load.
+          <p class="cr-entry__body">
+            Filipino Sign Language data is drawn from Jennie Ablog's two GitHub repositories. The FSL entries ship in a SiGML variant (<code>&lt;hamgestural_sign&gt;</code>) that the current loader does not parse, so FSL output today uses fingerspelling only. A future release will add a structural adapter so the lexical signs load.
           </p>
           <dl class="cr-meta">
             <div class="cr-meta__row">
@@ -1508,27 +1163,26 @@
     </section>
 
     <!-- ============================================================
-         04 — Translation layer
+         Translation layer
          ============================================================ -->
     <section class="cr-section" id="translation" aria-labelledby="translation-heading">
       <header class="cr-section__head">
-        <span class="cr-section__num">Section 04</span>
-        <h2 id="translation-heading" class="cr-section__title">Translation <em>layer.</em></h2>
+        <h2 id="translation-heading" class="cr-section__title">Translation layer</h2>
         <p class="cr-section__note">
-          Input text arrives in one of many source languages; Kozha routes it through translation and NLP before it ever touches a sign database. Two libraries do almost all of this work.
+          Input text can be in one of many source languages. Kozha passes it through translation and NLP before it looks anything up in a sign database. Two libraries do almost all of this work.
         </p>
       </header>
 
-      <div class="cr-grid">
-        <article class="cr-card">
-          <div class="cr-card__head">
-            <div class="cr-card__heading">
-              <h3 class="cr-card__title">argostranslate</h3>
-              <p class="cr-card__sub">Argos Open Technologies · offline text translation</p>
+      <div class="cr-list">
+        <article class="credits-entry" id="argostranslate">
+          <div class="cr-entry__head">
+            <h3 class="cr-entry__title">argostranslate</h3>
+            <p class="cr-entry__sub">Argos Open Technologies, offline text translation</p>
+            <div class="cr-tags">
+              <span class="cr-license cr-license--open">MIT</span>
             </div>
-            <span class="cr-license cr-license--open">MIT</span>
           </div>
-          <p class="cr-card__body">
+          <p class="cr-entry__body">
             argostranslate is the text-translation layer between Kozha's supported input languages and the sign language's base language. It runs server-side with no network calls and packages per-pair translation models downloaded at install time. Supported pairs today: English, French, German, Spanish, Polish, Dutch, Greek, Russian, Arabic.
           </p>
           <dl class="cr-meta">
@@ -1550,15 +1204,15 @@
           </div>
         </article>
 
-        <article class="cr-card">
-          <div class="cr-card__head">
-            <div class="cr-card__heading">
-              <h3 class="cr-card__title">spaCy</h3>
-              <p class="cr-card__sub">Explosion AI · NLP pipeline</p>
+        <article class="credits-entry" id="spacy">
+          <div class="cr-entry__head">
+            <h3 class="cr-entry__title">spaCy</h3>
+            <p class="cr-entry__sub">Explosion AI, NLP pipeline</p>
+            <div class="cr-tags">
+              <span class="cr-license cr-license--open">MIT</span>
             </div>
-            <span class="cr-license cr-license--open">MIT</span>
           </div>
-          <p class="cr-card__body">
+          <p class="cr-entry__body">
             spaCy is the parser, tokenizer, lemmatizer, and POS tagger that turns input text into a sequence of linguistic tokens before the sign database is consulted. Kozha loads dedicated spaCy models for seven languages (English, German, French, Spanish, Polish, Dutch, Greek) and caches up to four concurrent models in an LRU.
           </p>
           <dl class="cr-meta">
@@ -1584,14 +1238,57 @@
     </section>
 
     <!-- ============================================================
-         05 — Contributors
+         Typefaces
+         ============================================================ -->
+    <section class="cr-section" id="typefaces" aria-labelledby="typefaces-heading">
+      <header class="cr-section__head">
+        <h2 id="typefaces-heading" class="cr-section__title">Typefaces</h2>
+        <p class="cr-section__note">
+          The text of this site is set in IBM Plex. Kozha self-hosts the font files.
+        </p>
+      </header>
+
+      <div class="cr-list">
+        <article class="credits-entry" id="ibm-plex">
+          <div class="cr-entry__head">
+            <h3 class="cr-entry__title">IBM Plex Sans and IBM Plex Mono</h3>
+            <p class="cr-entry__sub">IBM Corp.</p>
+            <div class="cr-tags">
+              <span class="cr-license cr-license--open" title="SIL Open Font License 1.1">OFL 1.1</span>
+            </div>
+          </div>
+          <p class="cr-entry__body">
+            IBM Plex Sans is used for all text on the site. IBM Plex Mono is used for code and notation, such as SiGML. Both are served from this site as unmodified WOFF2 subsets.
+          </p>
+          <dl class="cr-meta">
+            <div class="cr-meta__row">
+              <dt>Maintainer</dt>
+              <dd>IBM Corp.</dd>
+            </div>
+            <div class="cr-meta__row">
+              <dt>Used for</dt>
+              <dd>All text on the site (IBM Plex Sans). Code and notation (IBM Plex Mono).</dd>
+            </div>
+          </dl>
+          <p class="cr-license-detail">
+            <strong>SIL Open Font License 1.1.</strong> The copyright notices and the full license text are in the local license file.
+          </p>
+          <div class="cr-links">
+            <a href="/fonts/IBMPlex.LICENSE.txt" rel="noopener">Local license file</a>
+            <a href="https://github.com/IBM/plex" rel="noopener">IBM Plex on GitHub</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Contributors
          ============================================================ -->
     <section class="cr-section" id="contributors" aria-labelledby="contributors-heading">
       <header class="cr-section__head">
-        <span class="cr-section__num">Section 05</span>
-        <h2 id="contributors-heading" class="cr-section__title">Contributors.</h2>
+        <h2 id="contributors-heading" class="cr-section__title">Contributors</h2>
         <p class="cr-section__note">
-          The people who built Kozha, and the people who reviewed signs into it. Anonymous contribution is respected — contributors who have asked not to be named are counted in the aggregate line below rather than listed individually.
+          This section lists the people who built Kozha and the people who reviewed signs into it. Anonymous contribution is respected. Contributors who have asked not to be named are counted in the aggregate line below and are not listed individually.
         </p>
       </header>
 
@@ -1618,12 +1315,11 @@
     </section>
 
     <!-- ============================================================
-         06 — Deaf advisory board
+         Deaf advisory board
          ============================================================ -->
     <section class="cr-section" id="board" aria-labelledby="board-heading">
       <header class="cr-section__head">
-        <span class="cr-section__num">Section 06</span>
-        <h2 id="board-heading" class="cr-section__title">Deaf advisory <em>board.</em></h2>
+        <h2 id="board-heading" class="cr-section__title">Deaf advisory board</h2>
         <p class="cr-section__note">
           The Deaf advisory board is the project's accountability body. It approves reviewer appointments, arbitrates disputes, and can remove a published sign without further discussion.
         </p>
@@ -1633,21 +1329,20 @@
         <div class="cr-prose__row">
           <span class="cr-prose__label">Status</span>
           <div class="cr-prose__body">
-            <p>Deaf advisory board is being seated. Current status: <strong>zero candidates confirmed</strong>. Until the board is seated, no signs from community contributions are exported to the public translator — see the <a href="/governance.html">governance page</a> for the full review policy.</p>
+            <p>The Deaf advisory board is being seated. Current status: <strong>zero candidates confirmed</strong>. Until the board is seated, no signs from community contributions are exported to the public translator. The full review policy is on the <a href="/governance.html">governance page</a>.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ============================================================
-         07 — Funding
+         Funding
          ============================================================ -->
     <section class="cr-section" id="funding" aria-labelledby="funding-heading">
       <header class="cr-section__head">
-        <span class="cr-section__num">Section 07</span>
-        <h2 id="funding-heading" class="cr-section__title">Funding.</h2>
+        <h2 id="funding-heading" class="cr-section__title">Funding</h2>
         <p class="cr-section__note">
-          Full transparency on where operating costs come from.
+          This section says where Kozha's operating costs come from.
         </p>
       </header>
 
@@ -1662,14 +1357,13 @@
     </section>
 
     <!-- ============================================================
-         08 — Compensation
+         Compensation
          ============================================================ -->
     <section class="cr-section" id="compensation" aria-labelledby="compensation-heading">
       <header class="cr-section__head">
-        <span class="cr-section__num">Section 08</span>
-        <h2 id="compensation-heading" class="cr-section__title">Contributor <em>compensation.</em></h2>
+        <h2 id="compensation-heading" class="cr-section__title">Contributor compensation</h2>
         <p class="cr-section__note">
-          How Deaf reviewers and advisory-board members are compensated for their time.
+          This section describes how Deaf reviewers and advisory-board members are compensated for their time.
         </p>
       </header>
 
@@ -1677,8 +1371,8 @@
         <div class="cr-prose__row">
           <span class="cr-prose__label">Status</span>
           <div class="cr-prose__body">
-            <p>A compensation policy is <strong>not yet in place</strong>. Drafting the policy — covering hourly rates for reviewer work, flat stipends for advisory-board meetings, and the process for requesting payment — is a prerequisite for seating the Deaf advisory board. Until that is done, no reviewers are being asked to work.</p>
-            <p>The policy will be published on the <a href="/governance.html">governance page</a> as soon as it is drafted, and linked from here. We prefer to say "not yet in place" rather than describe an aspirational arrangement that hasn't been funded.</p>
+            <p>A compensation policy is <strong>not yet in place</strong>. The policy will cover hourly rates for reviewer work, flat stipends for advisory-board meetings, and the process for requesting payment. Drafting it is a prerequisite for seating the Deaf advisory board. Until that is done, no reviewers are being asked to work.</p>
+            <p>The policy will be published on the <a href="/governance.html">governance page</a> as soon as it is drafted, and linked from here. We say "not yet in place" because we will not describe an arrangement that has not been funded.</p>
           </div>
         </div>
       </div>
@@ -1688,28 +1382,28 @@
   <footer class="kz-footer" role="contentinfo">
     <div class="kz-footer__inner">
       <div class="kz-footer__brand">
-        <a href="/" class="kz-footer__logo">Koz<span>ha</span></a>
-        <p class="kz-footer__mission">Open-source translator from text and speech into sign language. Built with the Deaf community.</p>
+        <a href="/" class="kz-footer__logo">Kozha</a>
+        <p class="kz-footer__mission" data-i18n="common.footer_mission">Open-source translator from text and speech into sign language.</p>
       </div>
       <nav class="kz-footer__cols" aria-label="Footer">
         <div class="kz-footer__col">
-          <h2  class="kz-footer__col-title">Use</h2>
+          <h2 class="kz-footer__col-title" data-i18n="common.footer_col_use">Use</h2>
           <ul>
-            <li><a href="/app.html">Translate</a></li>
-            <li><a href="/contribute.html">Contribute</a></li>
+            <li><a href="/app.html" data-i18n="common.nav_translate">Translate</a></li>
+            <li><a href="/contribute.html" data-i18n="common.nav_contribute">Contribute</a></li>
           </ul>
         </div>
         <div class="kz-footer__col">
-          <h2  class="kz-footer__col-title">Project</h2>
+          <h2 class="kz-footer__col-title" data-i18n="common.footer_col_project">Project</h2>
           <ul>
-            <li><a href="/progress">Progress</a></li>
-            <li><a href="/credits">Credits</a></li>
-            <li><a href="/governance.html">Governance</a></li>
-            <li><a href="/whats-new.html">What&rsquo;s new</a></li>
+            <li><a href="/progress" data-i18n="common.nav_progress">Progress</a></li>
+            <li><a href="/credits" data-i18n="common.nav_credits">Credits</a></li>
+            <li><a href="/governance.html" data-i18n="common.nav_governance">Governance</a></li>
+            <li><a href="/whats-new.html" data-i18n="common.nav_whats_new">What's new</a></li>
           </ul>
         </div>
         <div class="kz-footer__col">
-          <h2  class="kz-footer__col-title">Community</h2>
+          <h2 class="kz-footer__col-title" data-i18n="common.footer_col_community">Community</h2>
           <ul>
             <li><a href="https://github.com/zhan-a/Kozha" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             <li><a href="mailto:deaf-feedback@kozha.dev">deaf-feedback@kozha.dev</a></li>
@@ -1717,12 +1411,12 @@
         </div>
       </nav>
       <div class="kz-footer__meta">
-        <p class="kz-footer__copy">© 2025–2026 Kozha. Open-source research project.</p>
-        <p class="kz-footer__os">Open source on <a href="https://github.com/zhan-a/Kozha" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+        <p class="kz-footer__copy" data-i18n="landing.footer_copyright">© 2025 to 2026 Kozha. Open-source research project.</p>
+        <p class="kz-footer__os"><span data-i18n="common.footer_open_source">Open source on</span> <a href="https://github.com/zhan-a/Kozha" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
       </div>
     </div>
   </footer>
 
-  <script src="/nav.js"></script>
+  <script src="/nav.js?v=20261207"></script>
 </body>
 </html>

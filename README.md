@@ -1,8 +1,8 @@
-# Kozha — Speech-to-Sign Language Translation
+# Kozha: Speech-to-Sign Language Translation
 
 **Kozha** is an open-source pipeline that translates spoken language into 3D sign language animations. It bridges the communication gap between hearing and deaf communities by converting speech input into animated sign language output via a linguistically grounded intermediate representation.
 
-🌐 **Live Demo:** [kozha-translate.com](https://kozha-translate.com)
+**Live demo:** [kozha-translate.com](https://kozha-translate.com)
 
 ---
 
@@ -18,11 +18,11 @@ Kozha uses a multi-stage pipeline:
 Speech → Text → NLP Processing → HamNoSys → SiGML → 3D Animation
 ```
 
-1. **Speech-to-Text** — Audio input is transcribed into text.
-2. **NLP Processing (spaCy)** — The text is parsed, tokenized, and mapped to sign-language-compatible grammatical structures.
-3. **HamNoSys Encoding** — Parsed tokens are converted into [Hamburg Notation System (HamNoSys)](https://www.sign-lang.uni-hamburg.de/dgs-korpus/files/inhalt_pdf/HamNoSys_2018.pdf), a phonetic transcription system for sign languages.
-4. **SiGML Generation** — HamNoSys representations are serialized into [Signing Gesture Markup Language (SiGML)](http://vh.cmp.uea.ac.uk/index.php/SiGML), an XML-based format.
-5. **3D Avatar Rendering (CWASA)** — SiGML is rendered as 3D sign language animation using the [CWASA](http://vh.cmp.uea.ac.uk/index.php/CWA) avatar system.
+1. **Speech-to-Text**: Audio input is transcribed into text.
+2. **NLP Processing (spaCy)**: The text is parsed, tokenized, and mapped to sign-language-compatible grammatical structures.
+3. **HamNoSys Encoding**: Parsed tokens are converted into [Hamburg Notation System (HamNoSys)](https://www.sign-lang.uni-hamburg.de/dgs-korpus/files/inhalt_pdf/HamNoSys_2018.pdf), a phonetic transcription system for sign languages.
+4. **SiGML Generation**: HamNoSys representations are serialized into [Signing Gesture Markup Language (SiGML)](http://vh.cmp.uea.ac.uk/index.php/SiGML), an XML-based format.
+5. **3D Avatar Rendering (CWASA)**: SiGML is rendered as 3D sign language animation using the [CWASA](http://vh.cmp.uea.ac.uk/index.php/CWA) avatar system.
 
 ## Multilingual NLP
 
@@ -82,9 +82,9 @@ The `extension/` directory contains a Chrome extension that translates text into
 
 **Three modes:**
 
-1. **Popup** — Click the extension icon (or `Ctrl+Shift+K` / `Cmd+Shift+K`) to open a standalone translator. Type text, pick input and sign languages, and click Sign.
-2. **Context menu** — Select text on any webpage, right-click, and choose "Sign this text". A floating panel appears with the 3D avatar signing the selection.
-3. **YouTube** — Automatically injects on YouTube watch pages. Extracts captions, translates them, and syncs sign playback with the video timeline. Supports windowed translation for long videos (>200 segments).
+1. **Popup**: Click the extension icon (or `Ctrl+Shift+K` / `Cmd+Shift+K`) to open a standalone translator. Type text, pick input and sign languages, and click Sign.
+2. **Context menu**: Select text on any webpage, right-click, and choose "Sign this text". A floating panel appears with the 3D avatar signing the selection.
+3. **YouTube**: Automatically injects on YouTube watch pages. Extracts captions, translates them, and syncs sign playback with the video timeline. Supports windowed translation for long videos (>200 segments).
 
 **Install:** Open `chrome://extensions`, enable Developer Mode, click "Load unpacked", and select the `extension/` folder.
 
@@ -159,7 +159,7 @@ Precedence, highest to lowest:
 1. Explicit `api_key=` argument (used by tests and fixture recorders).
 2. Per-request header from the browser (this pre-launch path).
 3. `OPENAI_API_KEY` environment variable / Fly secret (the long-term
-   path — once set, contributors can leave the field blank and the
+   path. Once set, contributors can leave the field blank and the
    project picks up the bill).
 
 To **stop** using a personal key, clear the field on contribute.html
@@ -178,7 +178,7 @@ call in `public/chat2hamnosys/app.js`.
 `CHAT2HAMNOSYS_CAPTCHA_SECRET` has not been provisioned yet. In this
 state the registration form hides the math challenge and the backend
 accepts any `captcha_challenge`/`captcha_answer` pair. The honeypot
-field stays active — it is the only spam defence while the captcha
+field stays active. It is the only spam defence while the captcha
 is off, so watch new registrations until the captcha is back on.
 
 **To re-enable the captcha:**
@@ -190,8 +190,8 @@ fly secrets set CHAT2HAMNOSYS_CAPTCHA_SECRET="$(openssl rand -hex 32)"
 fly deploy
 ```
 
-The frontend auto-reveals the challenge row on the next page load —
-no further code changes needed.
+The frontend auto-reveals the challenge row on the next page load.
+No further code changes are needed.
 
 ---
 
@@ -208,52 +208,52 @@ If you're unsure where to start, check the open issues or reach out to the maint
 
 ## Credits
 
-Full attribution, license detail, per-corpus entry counts, and reviewer-provenance statements live on the public credits page: **[kozha-translate.com/credits](https://kozha-translate.com/credits)** (source: [`public/credits.html`](public/credits.html)). The section below is a pointer summary — if the two disagree, the `/credits` page is the authoritative version.
+Full attribution, license detail, per-corpus entry counts, and reviewer-provenance statements live on the public credits page: **[kozha-translate.com/credits](https://kozha-translate.com/credits)** (source: [`public/credits.html`](public/credits.html)). The section below is a pointer summary. If the two disagree, the `/credits` page is the authoritative version.
 
 ### Avatar and rendering
-- **[CWASA](https://vhg.cmp.uea.ac.uk/tech/jas/vhg2024/cwa/)** — 3D signing avatar engine by the [Virtual Humans Group](https://vhg.cmp.uea.ac.uk/), University of East Anglia. License: Creative Commons Attribution-NoDerivatives (CC BY-ND), per the upstream [CWASA Conditions of Use](https://vh.cmp.uea.ac.uk/index.php/CWASA_Conditions_of_Use).
+- **[CWASA](https://vhg.cmp.uea.ac.uk/tech/jas/vhg2024/cwa/)**: 3D signing avatar engine by the [Virtual Humans Group](https://vhg.cmp.uea.ac.uk/), University of East Anglia. License: Creative Commons Attribution-NoDerivatives (CC BY-ND), per the upstream [CWASA Conditions of Use](https://vh.cmp.uea.ac.uk/index.php/CWASA_Conditions_of_Use).
 
 ### Notation system
-- **[HamNoSys](https://www.sign-lang.uni-hamburg.de/dgs-korpus/files/inhalt_pdf/HamNoSys_2018.pdf)** — Hamburg Notation System for sign language transcription by the [Institute of German Sign Language (IDGS)](https://www.sign-lang.uni-hamburg.de/), Universität Hamburg. License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — share and adapt with attribution, including commercial use.
-- **bgHamNoSysUnicode font** — HamNoSys 4.0 Unicode glyph font distributed by IDGS, Universität Hamburg. Used on the contribute page to render HamNoSys glyphs at their intended visual fidelity; loaded locally from `public/fonts/bgHamNoSysUnicode.ttf` (see [`public/fonts/bgHamNoSysUnicode.LICENSE.txt`](public/fonts/bgHamNoSysUnicode.LICENSE.txt) for provenance and distribution terms).
+- **[HamNoSys](https://www.sign-lang.uni-hamburg.de/dgs-korpus/files/inhalt_pdf/HamNoSys_2018.pdf)**: Hamburg Notation System for sign language transcription by the [Institute of German Sign Language (IDGS)](https://www.sign-lang.uni-hamburg.de/), Universität Hamburg. License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (share and adapt with attribution, including commercial use).
+- **bgHamNoSysUnicode font**: HamNoSys 4.0 Unicode glyph font distributed by IDGS, Universität Hamburg. Used on the contribute page to render HamNoSys glyphs at their intended visual fidelity; loaded locally from `public/fonts/bgHamNoSysUnicode.ttf` (see [`public/fonts/bgHamNoSysUnicode.LICENSE.txt`](public/fonts/bgHamNoSysUnicode.LICENSE.txt) for provenance and distribution terms).
 
 ### Sign-language databases
 
-> **Note:** the per-corpus counts in this section are **upstream source-corpus sizes**, not live-loaded sign totals. Fewer signs are actually served after quarantine and de-duplication — the [progress dashboard](https://kozha-translate.com/progress) carries the authoritative live totals.
+> **Note:** the per-corpus counts in this section are **upstream source-corpus sizes**, not live-loaded sign totals. Fewer signs are actually served after quarantine and de-duplication. The [progress dashboard](https://kozha-translate.com/progress) carries the authoritative live totals.
 
 Corpora with declared licenses:
 
-- **BSL** — [DictaSign Corpus](https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/), IDGS, Universität Hamburg. License: [CC BY-NC-SA 3.0 Unported](https://creativecommons.org/licenses/by-nc-sa/3.0/). 881 signs loaded.
-- **ASL** — [ASL-LEX 2.0](https://asl-lex.org) (Sehyr, Caselli, Cohen-Goldberg & Emmorey 2021). License: **CC BY-NC 4.0** (per asl-lex.org; the ASL-LEX OSF node is tagged CC BY 4.0 — we adopt the stricter non-commercial terms). **14 verified pilot signs**, hand-authored and cross-checked against native-signer video (and confirmed to render), plus the 25-letter ASL fingerspelling alphabet. Everything not individually verified — 21 further hand-authored candidates and a 1,656-sign set machine-converted from the ASL-LEX 2.0 phonology — is held in [`data/asl_pending_review/`](data/asl_pending_review/), **not served or counted** until each is checked against native-signer video. The raw ASL-LEX corpus is not redistributed — only derived SiGML ships.
-- **LSF, GSL** — DictaSign LSF and GSL portions, redistributed via [SignAvatars](https://github.com/ZhengdiYu/SignAvatars). License: CC BY-NC-SA 3.0 Unported (inherited from DictaSign). 381 + 889 signs.
-- **DGS** — DGS Lexicon (IDGS / DGS-Korpus, Universität Hamburg), redistributed via SignAvatars. License: per the upstream DGS Lexicon terms. 1,914 signs.
-- **PJM** — [PJM Dictionary (słownik PJM)](https://slownikpjm.uw.edu.pl/), Section for Sign Linguistics, University of Warsaw, redistributed via SignAvatars. License: per the upstream Warsaw PJM Dictionary terms. 1,932 signs.
+- **BSL**: [DictaSign Corpus](https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/), IDGS, Universität Hamburg. License: [CC BY-NC-SA 3.0 Unported](https://creativecommons.org/licenses/by-nc-sa/3.0/). 881 signs loaded.
+- **ASL**: [ASL-LEX 2.0](https://asl-lex.org) (Sehyr, Caselli, Cohen-Goldberg & Emmorey 2021). License: **CC BY-NC 4.0** (per asl-lex.org; the ASL-LEX OSF node is tagged CC BY 4.0, and we adopt the stricter non-commercial terms). **14 verified pilot signs**, hand-authored and cross-checked against native-signer video (and confirmed to render), plus the 25-letter ASL fingerspelling alphabet. Everything not individually verified (21 further hand-authored candidates and a 1,656-sign set machine-converted from the ASL-LEX 2.0 phonology) is held in [`data/asl_pending_review/`](data/asl_pending_review/), **not served or counted** until each is checked against native-signer video. The raw ASL-LEX corpus is not redistributed. Only derived SiGML ships.
+- **LSF, GSL**: DictaSign LSF and GSL portions, redistributed via [SignAvatars](https://github.com/ZhengdiYu/SignAvatars). License: CC BY-NC-SA 3.0 Unported (inherited from DictaSign). 381 + 889 signs.
+- **DGS**: DGS Lexicon (IDGS / DGS-Korpus, Universität Hamburg), redistributed via SignAvatars. License: per the upstream DGS Lexicon terms. 1,914 signs.
+- **PJM**: [PJM Dictionary (słownik PJM)](https://slownikpjm.uw.edu.pl/), Section for Sign Linguistics, University of Warsaw, redistributed via SignAvatars. License: per the upstream Warsaw PJM Dictionary terms. 1,932 signs.
 
-Community repositories — license status unclear (being clarified with authors; if clarification is not obtained the source will be removed from the translator rather than used silently):
+Community repositories, license status unclear (being clarified with authors; if clarification is not obtained the source will be removed from the translator rather than used silently):
 
-- **NGT** (Dutch) — [SignLanguageSynthesis](https://github.com/LykeEsselink/SignLanguageSynthesis) by Lyke Esselink. No license declared upstream. 39 signs.
-- **Algerian SL** — [algerianSignLanguage-avatar](https://github.com/linuxscout/algerianSignLanguage-avatar) by Taha Zerrouki. No license declared upstream. 1 sign (seed).
-- **Bangla SL** — [bdsl-3d-animation](https://gitlab.com/devarifkhan/bdsl-3d-animation) by Devr Arif Khan. No license declared upstream. 81 signs.
-- **Indian SL** — [Text-to-Sign-Language](https://github.com/human-divanshu/Text-to-Sign-Language) by Divanshu and [text_to_isl](https://github.com/shoebham/text_to_isl) by Shoebham. No license declared upstream. 763 signs combined.
-- **Kurdish SL** — [KurdishSignLanguage](https://github.com/KurdishBLARK/KurdishSignLanguage) by KurdishBLARK. No license declared upstream. 558 signs.
-- **Vietnamese SL** — [VSL](https://github.com/raianrido/VSL) by Raian Rido. No license declared upstream. 3,564 signs (largest community contribution; license clarification is a priority).
-- **Filipino SL** — [syntheticfsl](https://github.com/jennieablog/syntheticfsl) and [signtyper](https://github.com/jennieablog/signtyper) by Jennie Ablog. No license declared upstream. Filipino SL data ships in a SiGML variant the current loader does not parse (`<hamgestural_sign>`), so lexical signs do not load today; fingerspelling works.
+- **NGT** (Dutch): [SignLanguageSynthesis](https://github.com/LykeEsselink/SignLanguageSynthesis) by Lyke Esselink. No license declared upstream. 39 signs.
+- **Algerian SL**: [algerianSignLanguage-avatar](https://github.com/linuxscout/algerianSignLanguage-avatar) by Taha Zerrouki. No license declared upstream. 1 sign (seed).
+- **Bangla SL**: [bdsl-3d-animation](https://gitlab.com/devarifkhan/bdsl-3d-animation) by Devr Arif Khan. No license declared upstream. 81 signs.
+- **Indian SL**: [Text-to-Sign-Language](https://github.com/human-divanshu/Text-to-Sign-Language) by Divanshu and [text_to_isl](https://github.com/shoebham/text_to_isl) by Shoebham. No license declared upstream. 763 signs combined.
+- **Kurdish SL**: [KurdishSignLanguage](https://github.com/KurdishBLARK/KurdishSignLanguage) by KurdishBLARK. No license declared upstream. 558 signs.
+- **Vietnamese SL**: [VSL](https://github.com/raianrido/VSL) by Raian Rido. No license declared upstream. 3,564 signs (largest community contribution; license clarification is a priority).
+- **Filipino SL**: [syntheticfsl](https://github.com/jennieablog/syntheticfsl) and [signtyper](https://github.com/jennieablog/signtyper) by Jennie Ablog. No license declared upstream. Filipino SL data ships in a SiGML variant the current loader does not parse (`<hamgestural_sign>`), so lexical signs do not load today; fingerspelling works.
 
 ### Translation layer
 
-- **[argostranslate](https://github.com/argosopentech/argos-translate)** — offline text translation by Argos Open Technologies. License: MIT (library). Translation-model terms vary per pair.
-- **[spaCy](https://spacy.io/)** — NLP pipeline (tokenisation, lemmatisation, POS, sentence segmentation) by Explosion AI. License: MIT (library). Model terms per the [spaCy model registry](https://github.com/explosion/spacy-models); the small-news and core-web models Bridgn uses are MIT-licensed as of spaCy 3.8.
+- **[argostranslate](https://github.com/argosopentech/argos-translate)**: offline text translation by Argos Open Technologies. License: MIT (library). Translation-model terms vary per pair.
+- **[spaCy](https://spacy.io/)**: NLP pipeline (tokenisation, lemmatisation, POS, sentence segmentation) by Explosion AI. License: MIT (library). Model terms per the [spaCy model registry](https://github.com/explosion/spacy-models); the small-news and core-web models Bridgn uses are MIT-licensed as of spaCy 3.8.
 
 ### Team
 
-- **Zhan** — developer
-- **Bogdan** — developer
+- **Zhan**: developer
+- **Bogdan**: developer
 - **Advisor**: Askhat Zhumabekov
 
 ### Deaf advisory board
 
-The Deaf advisory board is being seated (zero candidates confirmed). Until the board is seated, no signs from community contributions are exported to the public translator — see the [governance page](https://kozha-translate.com/governance.html) for the full review policy.
+The Deaf advisory board is being seated (zero candidates confirmed). Until the board is seated, no signs from community contributions are exported to the public translator. See the [governance page](https://kozha-translate.com/governance.html) for the full review policy.
 
 ### Funding and contributor compensation
 
-No external funding to date; infrastructure costs are covered by the core team. A contributor compensation policy for Deaf reviewers and advisory-board members is not yet in place — drafting it is a prerequisite for seating the board. Both status notes are maintained on the [credits page](https://kozha-translate.com/credits).
+No external funding to date; infrastructure costs are covered by the core team. A contributor compensation policy for Deaf reviewers and advisory-board members is not yet in place. Drafting it is a prerequisite for seating the board. Both status notes are maintained on the [credits page](https://kozha-translate.com/credits).

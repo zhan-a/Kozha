@@ -189,7 +189,7 @@
   }
 
   function resetLegend() {
-    els.legendCode.textContent = tr('contribute.notation.legend_default_code', '—');
+    els.legendCode.textContent = tr('contribute.notation.legend_default_code', '');
     els.legendClass.textContent = tr('contribute.notation.legend_default_class', 'Hover or tap a glyph');
     els.legendName.textContent = '';
   }
@@ -314,7 +314,7 @@
       dd.textContent = text;
       dd.classList.remove('is-blank');
     } else {
-      dd.textContent = '—';
+      dd.textContent = 'Not set';
       dd.classList.add('is-blank');
     }
   }
@@ -508,7 +508,7 @@
     els.fallback.hidden = true;
     els.errors.hidden = false;
     els.errors.textContent = errors.map(function (line) {
-      return '• ' + line;
+      return line;
     }).join('\n');
   }
 
@@ -608,15 +608,15 @@
       return;
     }
     if (edited.indexOf('[object Object]') !== -1) {
-      showSigmlEditError('The input contains "[object Object]" — that would crash the player. Replace the literal with a real tag before applying.');
+      showSigmlEditError('The input contains "[object Object]", which would crash the player. Replace it with a real tag before applying.');
       return;
     }
     if (edited.indexOf('<hns_sign') === -1) {
-      showSigmlEditError('Missing <hns_sign> element — the SiGML must contain one <hns_sign gloss="…"> block.');
+      showSigmlEditError('The <hns_sign> element is missing. The SiGML must contain one <hns_sign gloss="…"> block.');
       return;
     }
     if (typeof DOMParser !== 'function') {
-      showSigmlEditError('This browser does not support client-side XML validation. Download the file, validate externally, and re-paste.');
+      showSigmlEditError('This browser cannot check XML. Download the file, check it in another tool and paste it again.');
       return;
     }
     try {
@@ -853,17 +853,17 @@
   function startSse(sessionId, token) {
     stopSse();
     if (!sessionId || !token) {
-      DEBUG.log('sse: start skipped — missing session or token', {
+      DEBUG.log('sse: start skipped: missing session or token', {
         hasSession: !!sessionId, hasToken: !!token,
       });
       return;
     }
     if (typeof AbortController === 'undefined') {
-      DEBUG.warn('sse: start skipped — AbortController unavailable');
+      DEBUG.warn('sse: start skipped: AbortController unavailable');
       return;
     }
     if (typeof TextDecoder === 'undefined') {
-      DEBUG.warn('sse: start skipped — TextDecoder unavailable');
+      DEBUG.warn('sse: start skipped: TextDecoder unavailable');
       return;
     }
     DEBUG.log('sse: starting stream', { sessionId: sessionId });
@@ -913,7 +913,7 @@
         return consumeEventStream(r.body, sessionId).then(function () {
           // Clean stream end (server said timeout / closed). Reconnect so
           // events emitted after the next poll round still reach us.
-          DEBUG.log('sse: stream ended cleanly — reconnecting');
+          DEBUG.log('sse: stream ended cleanly: reconnecting');
           if (state.sseSessionId === sessionId) scheduleSseReconnect();
         });
       })

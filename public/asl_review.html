@@ -2,70 +2,105 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>ASL curated-batch review — Kozha</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL curated-batch review | Kozha</title>
+<link rel="stylesheet" href="/styles/tokens.css?v=20261207">
+<link rel="stylesheet" href="/styles/components.css?v=20261207">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/cwa/cwasa.css">
 <script defer src="/cwa/allcsa.js"></script>
 <style>
   :root { color-scheme: light; }
-  body { margin:0; font:15px/1.5 system-ui,sans-serif; color:#1a1a1a; background:#fafafa; }
-  header { padding:12px 18px; background:#0f172a; color:#fff; }
-  header h1 { margin:0; font-size:16px; }
-  header small { opacity:.75; }
-  .wrap { display:flex; gap:18px; align-items:flex-start; padding:18px; flex-wrap:wrap; }
-  .stage { width:512px; height:512px; background:#fff; border:1px solid #ddd; border-radius:8px; }
+  body { margin:0; font-family:var(--kozha-font-sans); font-size:var(--kozha-text-body-lg); line-height:var(--kozha-leading-normal);
+         color:var(--kozha-color-ink); background:var(--kozha-color-paper); }
+  header { padding:var(--kozha-space-3) var(--kozha-space-5); background:var(--kozha-color-paper);
+           border-bottom:1px solid var(--kozha-color-border); }
+  header h1 { margin:0; font-size:var(--kozha-text-step-title); font-weight:var(--kozha-weight-semibold); }
+  header p { margin:var(--kozha-space-1) 0 0; font-size:var(--kozha-text-caption-lg); color:var(--kozha-color-ink-3); max-width:var(--kozha-measure); }
+  .wrap { display:flex; gap:var(--kozha-space-5); align-items:flex-start; padding:var(--kozha-space-5); flex-wrap:wrap; }
+  .stage { width:512px; height:512px; background:var(--kozha-color-surface-avatar); border:1px solid var(--kozha-color-border);
+           border-radius:var(--kozha-radius-lg); overflow:hidden; }
   .CWASAAvatar.av0 canvas { width:512px; height:512px; }
+  /* cwasa.css draws a blue host and a 1px black frame; use the avatar
+     surface and the stage's own hairline instead. */
+  .stage .CWASAAvatar, .stage .divAv { background:var(--kozha-color-surface-avatar); border:0; }
   .panel { flex:1; min-width:340px; max-width:560px; }
-  .status { font-size:13px; color:#555; margin:0 0 10px; }
-  .now { font-size:18px; font-weight:600; margin:0 0 4px; }
-  .now .note { display:block; font-size:13px; font-weight:400; color:#b45309; }
-  code.tags { display:block; background:#f1f5f9; border-radius:6px; padding:8px 10px; font-size:12px;
-              white-space:pre-wrap; word-break:break-word; margin:6px 0 14px; color:#0f172a; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:8px; }
-  button.sign { padding:9px 8px; border:1px solid #cbd5e1; background:#fff; border-radius:7px; cursor:pointer;
-                font-size:13px; text-align:left; }
-  button.sign:hover { border-color:#0f172a; }
-  button.sign.flag { border-left:4px solid #f59e0b; }
-  button.sign.playing { background:#0f172a; color:#fff; }
-  .bar { margin:0 0 12px; display:flex; gap:8px; }
-  .bar button { padding:8px 14px; border:1px solid #0f172a; background:#0f172a; color:#fff; border-radius:7px; cursor:pointer; }
-  .bar button.secondary { background:#fff; color:#0f172a; }
+  .status { font-size:var(--kozha-text-caption-lg); color:var(--kozha-color-ink-3); margin:0 0 var(--kozha-space-3); }
+  .now { font-size:var(--kozha-text-step-title); font-weight:var(--kozha-weight-semibold); margin:0 0 var(--kozha-space-1); }
+  .now .note { display:block; font-size:var(--kozha-text-caption-lg); font-weight:var(--kozha-weight-regular); color:var(--kozha-color-warning); }
+  code.tags { display:block; font-family:var(--kozha-font-mono); background:var(--kozha-color-paper-2); border:1px solid var(--kozha-color-border);
+              border-radius:var(--kozha-radius); padding:var(--kozha-space-2) var(--kozha-space-3); font-size:var(--kozha-text-caption);
+              white-space:pre-wrap; word-break:break-word; margin:var(--kozha-space-2) 0 var(--kozha-space-4); color:var(--kozha-color-ink); }
+  code.tags:empty { display:none; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); grid-auto-rows:1fr; gap:var(--kozha-space-2); }
+  button.sign { min-height:44px; padding:var(--kozha-space-2); border:1px solid var(--kozha-color-border-strong);
+                background:var(--kozha-color-paper); color:var(--kozha-color-ink); border-radius:var(--kozha-radius-sm); cursor:pointer;
+                font-size:var(--kozha-text-body-sm); text-align:left;
+                transition:background var(--kozha-duration-fast) var(--kozha-ease-standard), border-color var(--kozha-duration-fast) var(--kozha-ease-standard); }
+  button.sign:hover { background:var(--kozha-color-paper-2); border-color:var(--kozha-color-ink); }
+  /* Flagged signs carry a note. The word is shown, so the state is not
+     carried by colour alone. */
+  button.sign.flag::after { content:"Flagged"; display:block; margin-top:2px; font-size:var(--kozha-text-caption);
+                            font-weight:var(--kozha-weight-medium); color:var(--kozha-color-warning); }
+  /* The sign that is playing now: yellow highlight with ink text. */
+  button.sign.playing { background:var(--kozha-color-highlight); border-color:var(--kozha-color-ink); color:var(--kozha-color-ink);
+                        font-weight:var(--kozha-weight-semibold); }
+  /* Warning text is only paired with paper and its own fill; on the hover
+     fill and on the highlight the word stays in ink. */
+  button.sign.flag:hover::after, button.sign.playing.flag::after { color:var(--kozha-color-ink); }
+  .bar { margin:0 0 var(--kozha-space-3); display:flex; flex-wrap:wrap; gap:var(--kozha-space-2); }
+  .bar button { min-height:44px; padding:var(--kozha-space-2) var(--kozha-space-4); font-size:var(--kozha-text-body); font-weight:var(--kozha-weight-medium);
+                border:1px solid var(--kozha-color-accent); background:var(--kozha-color-accent); color:var(--kozha-color-on-accent);
+                border-radius:var(--kozha-radius-sm); cursor:pointer;
+                transition:background var(--kozha-duration-fast) var(--kozha-ease-standard), border-color var(--kozha-duration-fast) var(--kozha-ease-standard); }
+  .bar button:hover { background:var(--kozha-color-accent-hover); border-color:var(--kozha-color-accent-hover); }
+  .bar button.secondary { background:var(--kozha-color-paper); color:var(--kozha-color-ink); border-color:var(--kozha-color-border-strong); }
+  .bar button.secondary:hover { background:var(--kozha-color-paper-2); border-color:var(--kozha-color-ink); }
+  @media (max-width: 600px) {
+    header { padding:var(--kozha-space-3) var(--kozha-space-4); }
+    .wrap { padding:var(--kozha-space-4); }
+    .wrap > div:first-child { width:100%; }
+    .stage { width:100%; height:auto; aspect-ratio:1 / 1; }
+    .CWASAAvatar.av0 canvas { width:100%; height:100%; }
+    .panel { min-width:0; width:100%; }
+  }
 </style>
 </head>
 <body>
 <header>
-  <h1>ASL curated-batch review — watch &amp; compare</h1>
-  <small>20 hand-authored signs · orientation is curator-set (unverified) · ⚠ = I flagged this one</small>
+  <h1>ASL curated-batch review</h1>
+  <p>Watch and compare 20 hand-authored signs. The orientation is set by the curator and is not verified. Signs marked "Flagged" are the ones I flagged.</p>
 </header>
 
-<div class="wrap">
+<main class="wrap">
   <div>
     <div class="stage"><div class="CWASAAvatar av0"></div></div>
     <div class="CWASAGUI av0" style="display:none" aria-hidden="true"></div>
   </div>
   <div class="panel">
-    <p class="status" id="status">Loading avatar…</p>
+    <p class="status" id="status" role="status">Loading the avatar.</p>
     <div class="bar">
-      <button id="playAll">▶ Play all (sequential)</button>
-      <button id="replay" class="secondary">↻ Replay current</button>
+      <button id="playAll" type="button">Play all in order</button>
+      <button id="replay" class="secondary" type="button">Replay current sign</button>
     </div>
-    <p class="now" id="nowGloss">Pick a sign →<span class="note" id="nowNote"></span></p>
+    <p class="now" id="nowGloss">Choose a sign below.<span class="note" id="nowNote"></span></p>
     <code class="tags" id="nowTags"></code>
     <div class="grid" id="grid"></div>
   </div>
-</div>
+</main>
 
 <script>
-// My drafting notes per gloss (the ⚠ items from the review table). Shown while you watch.
+// My drafting notes per gloss (the flagged items from the review table). Shown while you watch.
 const NOTES = {
-  "THANK-YOU":"palm should face toward you — I set palm-left",
-  "NO":"real NO snaps index+middle onto the thumb — closing not captured",
-  "DRINK":"this one wedged the headless renderer before — watch it carefully",
-  "HOME":"real HOME = mouth → cheek (two spots); simplified to cheek",
-  "FINISH":"real FINISH flips palms up→down; flip not captured",
-  "HOUSE":"real HOUSE = roof peak → walls; simplified to one move",
-  "LOVE":"should be crossed fists over chest; crossing not captured",
-  "LEARN":"asymmetric — non-dominant base hand NOT emitted (converter limit)",
-  "HELP":"asymmetric — non-dominant base hand NOT emitted (converter limit)"
+  "THANK-YOU":"The palm should face toward you. I set palm-left.",
+  "NO":"Real NO snaps the index and middle fingers onto the thumb. The closing is not captured.",
+  "DRINK":"This one wedged the headless renderer before. Watch it carefully.",
+  "HOME":"Real HOME moves from the mouth to the cheek (two spots). Simplified to the cheek.",
+  "FINISH":"Real FINISH flips the palms from up to down. The flip is not captured.",
+  "HOUSE":"Real HOUSE goes from the roof peak to the walls. Simplified to one move.",
+  "LOVE":"Should be crossed fists over the chest. The crossing is not captured.",
+  "LEARN":"Asymmetric. The non-dominant base hand is not emitted (converter limit).",
+  "HELP":"Asymmetric. The non-dominant base hand is not emitted (converter limit)."
 };
 const SIGML_URL = "/data/American_SL_ASL.sigml";
 let SIGNS = [];        // {gloss, block, tags}
@@ -100,16 +135,16 @@ function renderGrid(){
 }
 
 function play(i){
-  if (!cwasaReady) { setStatus('avatar not ready yet…'); return; }
+  if (!cwasaReady) { setStatus('The avatar is not ready yet.'); return; }
   if (current >= 0) document.getElementById('b'+current)?.classList.remove('playing');
   current = i;
   const s = SIGNS[i];
   document.getElementById('b'+i)?.classList.add('playing');
   document.getElementById('nowGloss').firstChild.textContent = (i+1)+'. '+s.gloss+'  ';
-  document.getElementById('nowNote').textContent = NOTES[s.gloss] ? '⚠ '+NOTES[s.gloss] : '';
+  document.getElementById('nowNote').textContent = NOTES[s.gloss] ? 'Note: '+NOTES[s.gloss] : '';
   document.getElementById('nowTags').textContent = s.tags.join('  ');
   const doc = '<?xml version="1.0" encoding="utf-8"?>\n<sigml>\n'+s.block+'\n</sigml>';
-  try { CWASA.playSiGMLText(doc, 0); } catch(e){ setStatus('play error: '+e); }
+  try { CWASA.playSiGMLText(doc, 0); } catch(e){ setStatus('Play error: '+e); }
 }
 
 async function playAll(){
@@ -122,15 +157,15 @@ window.addEventListener('load', () => setTimeout(() => {
       width:512, height:512, avList:'avs', initAv:'anna',
       ambIdle:false, allowFrameSteps:false, allowSiGMLText:true
     }]});
-    CWASA.addHook('avatarready', () => { cwasaReady = true; setStatus('Avatar ready — click a sign or “Play all”.'); }, 0);
+    CWASA.addHook('avatarready', () => { cwasaReady = true; setStatus('Avatar ready. Click a sign or "Play all in order".'); }, 0);
   } catch(e){ setStatus('CWASA init failed: '+e); }
 }, 50));
 
 document.getElementById('playAll').onclick = playAll;
 document.getElementById('replay').onclick = () => { if (current>=0) play(current); };
 
-loadSigns().then(() => { renderGrid(); setStatus(SIGNS.length + ' signs loaded — waiting for avatar…'); })
-           .catch(e => setStatus('failed to load signs: '+e));
+loadSigns().then(() => { renderGrid(); setStatus(SIGNS.length + ' signs loaded. Waiting for the avatar.'); })
+           .catch(e => setStatus('Failed to load signs: '+e));
 </script>
 </body>
 </html>

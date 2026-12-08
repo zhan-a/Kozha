@@ -207,7 +207,7 @@ async function capture(browser, server, scenario) {
     // Inject stabilizer after initial render so any computed-style-dependent
     // JS has already settled.
     await page.addStyleTag({ content: STABILIZE_CSS });
-    // Wait for fonts (Instrument Serif + DM Sans come from Google Fonts).
+    // Wait for the self-hosted fonts (IBM Plex Sans and Mono, served from /fonts/).
     await page.evaluate(() => document.fonts?.ready);
     // Give the browser one paint frame to apply stabilizer + font swap.
     await new Promise((r) => setTimeout(r, 250));

@@ -22,7 +22,7 @@
     while (el.firstChild) el.removeChild(el.firstChild);
   }
 
-  // Catalog bridge with English fallbacks — the governance page must still
+  // Catalog bridge with English fallbacks. The governance page must still
   // read correctly if /strings.en.json failed to load.
   function tr(key, fallback, vars) {
     if (window.KOZHA_I18N && typeof window.KOZHA_I18N.t === 'function') {
@@ -70,12 +70,12 @@
       meta.className = 'governance-reviewer-meta';
       var parts = [];
       if (r.signs && r.signs.length) {
-        parts.push(tr('governance.reviewer_reviews_prefix', 'reviews: ') +
+        parts.push(tr('governance.reviewer_reviews_prefix', 'Reviews: ') +
           r.signs.map(function (s) { return s.toUpperCase(); }).join(', '));
       }
-      if (r.regional_background) parts.push(tr('governance.reviewer_region_prefix', 'region: ') + r.regional_background);
+      if (r.regional_background) parts.push(tr('governance.reviewer_region_prefix', 'Region: ') + r.regional_background);
       if (r.affiliation) parts.push(r.affiliation);
-      meta.textContent = parts.join(tr('governance.board_list_separator', ' · '));
+      meta.textContent = parts.join(tr('governance.board_list_separator', '; '));
       li.appendChild(meta);
       list.appendChild(li);
     });
@@ -110,7 +110,7 @@
       var parts = [];
       if (m.role) parts.push(m.role);
       if (m.affiliation) parts.push(m.affiliation);
-      meta.textContent = parts.join(tr('governance.board_list_separator', ' · '));
+      meta.textContent = parts.join(tr('governance.board_list_separator', '; '));
       li.appendChild(meta);
       list.appendChild(li);
     });
@@ -136,24 +136,24 @@
       if (total === 0) li.classList.add('is-uncovered');
       var name = document.createElement('span');
       name.className = 'governance-language-name';
-      name.textContent = (lang.name || lang.code || '—') +
+      name.textContent = (lang.name || lang.code || '(unnamed language)') +
         (lang.code ? ' (' + String(lang.code).toUpperCase() + ')' : '');
       var status = document.createElement('span');
       status.className = 'governance-language-status';
       if (total === 0) {
-        status.textContent = tr('governance.language_no_reviewers', 'no reviewers seated');
+        status.textContent = tr('governance.language_no_reviewers', 'No reviewers seated');
       } else if (native === 0) {
         var key = total === 1
           ? 'governance.language_no_native_singular'
           : 'governance.language_no_native_plural';
         var fb = total === 1
-          ? '{{total}} reviewer, none Deaf native — review paused'
-          : '{{total}} reviewers, none Deaf native — review paused';
+          ? '{{total}} reviewer, none Deaf native. Review paused.'
+          : '{{total}} reviewers, none Deaf native. Review paused.';
         status.textContent = tr(key, fb, { total: total });
       } else {
         status.textContent = tr(
           'governance.language_coverage',
-          '{{native}} Deaf native · {{total}} total',
+          '{{native}} Deaf native, {{total}} total',
           { native: native, total: total }
         );
       }
@@ -192,7 +192,7 @@
     msg.className = 'governance-reviewers-empty';
     msg.textContent = tr(
       'governance.reviewers_load_failure',
-      'Reviewer roster unavailable right now. If this persists, email the address at the bottom of this page.'
+      'The reviewer list could not be loaded. If this keeps happening, email the address at the bottom of this page.'
     );
     host.appendChild(msg);
   }

@@ -1,19 +1,22 @@
 /* ---------------------------------------------------------------------
  * kozha shared components
  *
- * Reusable, token-driven classes that reproduce the canonical (landing)
- * appearance of the shared patterns identified in
- * docs/polish/01-component-inventory.md. Every value here is sourced
- * through --kozha-* tokens from public/styles/tokens.css.
+ * Reusable, token-driven classes for the patterns every page shares.
+ * Every value here is sourced through --kozha-* tokens from
+ * public/styles/tokens.css.
  *
- * Specificity: every rule is wrapped in :where() so .kz-* selectors
- * contribute *zero* specificity. This lets kz-* classes sit next to the
- * inline element- and class-selector legacy rules during the parallel-
- * mode rollout without clobbering responsive overrides like
- * `@media (max-width: 900px) { nav { padding: 0 20px; } }`. As legacy
- * rules are retired in later prompts, the :where() wrapping stays —
- * zero-specificity design-system rules are a feature, not a transition
- * workaround.
+ * Specificity: every rule is wrapped in :where() so .kz-* selectors and
+ * the base element rules contribute *zero* specificity. Any page rule,
+ * however plain, wins over this file. That is by design: this file sets
+ * the defaults, a page only states what is different.
+ *
+ * House rules (see docs/polish/02-design-system.md):
+ *   - Flat surfaces. No gradient, no blur, no shadow on anything that
+ *     rests on the page. --kozha-shadow-overlay is for floating layers.
+ *   - Hover changes a colour or a border. Nothing moves or lifts.
+ *   - Sentence case. No tracked-out capitals (sign glosses excepted).
+ *   - Keyboard focus is always visible: 2px ink outline, 2px offset.
+ *     Text inputs use a 2px inset accent outline instead.
  *
  * Do not reach outside the token set when extending this file. If a
  * value you need isn't a token, add it to tokens.css first (and update
@@ -21,140 +24,280 @@
  * ------------------------------------------------------------------ */
 
 /* ===========================
+ * Base
+ * ===========================
+ * Zero-specificity defaults so a page that states nothing still gets
+ * the right type, colours and focus ring.
+ */
+:where(body) {
+  font-family: var(--kozha-font-sans);
+  font-size: var(--kozha-text-body);
+  line-height: var(--kozha-leading-normal);
+  color: var(--kozha-color-ink);
+  background: var(--kozha-color-paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+:where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--kozha-font-sans);
+  font-weight: var(--kozha-weight-semibold);
+  line-height: var(--kozha-leading-snug);
+  letter-spacing: var(--kozha-tracking-normal);
+  color: var(--kozha-color-ink);
+}
+:where(a) {
+  color: var(--kozha-color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+:where(a:hover) { color: var(--kozha-color-accent-hover); }
+:where(code, kbd, samp, pre) {
+  font-family: var(--kozha-font-mono);
+  font-size: 0.93em;
+}
+:where(button, input, select, textarea) { font-family: inherit; }
+:where(:focus-visible) {
+  outline: 2px solid var(--kozha-color-focus);
+  outline-offset: 2px;
+}
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+       textarea, select):focus-visible {
+  outline: 2px solid var(--kozha-color-accent);
+  outline-offset: -2px;
+}
+
+/* ===========================
+ * Vendor guard
+ * ===========================
+ * /cwa/cwasa.css is the avatar's own stylesheet and is vendored, so it
+ * cannot be edited. It styles the whole document, not only the avatar:
+ * it paints the page grey and turns every h3 and h4 blue. The two rules
+ * below are the only ones in this file with real specificity. They sit
+ * one step above the vendor rules and still below any class selector,
+ * so a page rule such as .title { color: ... } keeps winning.
+ */
+html:root { background-color: var(--kozha-color-paper); }
+body h3, body h4 { color: inherit; }
+/* The vendor sheet also gives the avatar a blue backdrop and a black
+   frame. Every avatar on the site stands on the neutral avatar surface
+   instead (see --kozha-color-surface-avatar). */
+body .CWASAAvatar,
+body .divAv {
+  background: var(--kozha-color-surface-avatar);
+  border: 0;
+}
+
+/* ===========================
  * Buttons
  * =========================== */
 
-/* .kz-btn-primary — the large CTA shape (landing .btn-large). Use for
-   hero / banner-level primary actions. */
+/* .kz-btn-primary: the one filled button on a view. */
 :where(.kz-btn-primary) {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--kozha-space-2);
-  font-family: var(--kozha-font-sans);
-  font-size: var(--kozha-text-button-lg);
-  font-weight: var(--kozha-weight-semibold);
-  color: var(--kozha-color-white);
-  background: var(--kozha-color-accent);
-  border: none;
-  border-radius: var(--kozha-radius);
-  padding: 14px 28px;
-  cursor: pointer;
-  text-decoration: none;
-  transition: background var(--kozha-duration-slow),
-              transform var(--kozha-duration-slow),
-              box-shadow var(--kozha-duration-slow);
-}
-:where(.kz-btn-primary):hover {
-  background: var(--kozha-color-accent-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--kozha-shadow-btn-hover-lg);
-}
-:where(.kz-btn-primary):focus-visible {
-  outline: 2px solid var(--kozha-color-accent);
-  outline-offset: 2px;
-}
-
-/* .kz-btn-secondary — large ghost CTA (landing .btn-large-ghost). */
-:where(.kz-btn-secondary) {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--kozha-space-2);
+  min-height: 44px;
   font-family: var(--kozha-font-sans);
   font-size: var(--kozha-text-button-lg);
   font-weight: var(--kozha-weight-medium);
-  color: var(--kozha-color-ink-2);
-  background: var(--kozha-color-white);
-  border: 1px solid var(--kozha-color-border);
-  border-radius: var(--kozha-radius);
-  padding: 14px 28px;
+  line-height: 1.2;
+  color: var(--kozha-color-on-accent);
+  background: var(--kozha-color-accent);
+  border: 1px solid var(--kozha-color-accent);
+  border-radius: var(--kozha-radius-sm);
+  padding: 10px 20px;
   cursor: pointer;
   text-decoration: none;
-  transition: background var(--kozha-duration-slow),
-              transform var(--kozha-duration-slow);
+  transition: background var(--kozha-duration-fast) var(--kozha-ease-standard),
+              border-color var(--kozha-duration-fast) var(--kozha-ease-standard);
+}
+:where(.kz-btn-primary):hover {
+  color: var(--kozha-color-on-accent);
+  background: var(--kozha-color-accent-hover);
+  border-color: var(--kozha-color-accent-hover);
+}
+:where(.kz-btn-primary):focus-visible {
+  outline: 2px solid var(--kozha-color-focus);
+  outline-offset: 2px;
+}
+:where(.kz-btn-primary):disabled,
+:where(.kz-btn-primary[aria-disabled="true"]) {
+  color: var(--kozha-color-ink-3);
+  background: var(--kozha-color-paper-3);
+  border-color: var(--kozha-color-paper-3);
+  cursor: not-allowed;
+}
+
+/* .kz-btn-secondary: outlined button for the second action. */
+:where(.kz-btn-secondary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kozha-space-2);
+  min-height: 44px;
+  font-family: var(--kozha-font-sans);
+  font-size: var(--kozha-text-button-lg);
+  font-weight: var(--kozha-weight-medium);
+  line-height: 1.2;
+  color: var(--kozha-color-ink);
+  background: var(--kozha-color-paper);
+  border: 1px solid var(--kozha-color-border-strong);
+  border-radius: var(--kozha-radius-sm);
+  padding: 10px 20px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background var(--kozha-duration-fast) var(--kozha-ease-standard),
+              border-color var(--kozha-duration-fast) var(--kozha-ease-standard);
 }
 :where(.kz-btn-secondary):hover {
+  color: var(--kozha-color-ink);
   background: var(--kozha-color-paper-2);
-  transform: translateY(-1px);
+  border-color: var(--kozha-color-ink);
 }
 :where(.kz-btn-secondary):focus-visible {
-  outline: 2px solid var(--kozha-color-accent);
+  outline: 2px solid var(--kozha-color-focus);
   outline-offset: 2px;
+}
+:where(.kz-btn-secondary):disabled,
+:where(.kz-btn-secondary[aria-disabled="true"]) {
+  color: var(--kozha-color-ink-3);
+  border-color: var(--kozha-color-border);
+  cursor: not-allowed;
 }
 
 /* ===========================
  * Text link
  * =========================== */
 
-/* .kz-link — quiet text link on paper (nav-links a). */
+/* .kz-link: quiet navigation link (ink, not accent). Links inside
+   running text need no class: the base rule makes them accent and
+   underlined. */
 :where(.kz-link) {
   color: var(--kozha-color-ink-2);
   font-family: var(--kozha-font-sans);
   font-size: var(--kozha-text-body);
   font-weight: var(--kozha-weight-medium);
   text-decoration: none;
-  transition: color var(--kozha-duration-base);
+  transition: color var(--kozha-duration-fast) var(--kozha-ease-standard);
 }
 :where(.kz-link):hover,
 :where(.kz-link):focus-visible {
-  color: var(--kozha-color-accent);
+  color: var(--kozha-color-ink);
+  text-decoration: underline;
 }
 
 /* ===========================
- * Input (textarea)
+ * Input (textarea, text field)
  * =========================== */
 
-/* .kz-input — paper-filled textarea / input (landing .demo-input). */
 :where(.kz-input) {
   width: 100%;
   background: var(--kozha-color-paper);
-  border: 1px solid var(--kozha-color-border);
+  border: 1px solid var(--kozha-color-border-strong);
   border-radius: var(--kozha-radius-sm);
-  padding: 12px 16px;
+  padding: 10px 12px;
   font-family: var(--kozha-font-sans);
   font-size: var(--kozha-text-body-lg);
+  line-height: var(--kozha-leading-normal);
   color: var(--kozha-color-ink);
-  outline: none;
   resize: none;
-  transition: border-color var(--kozha-duration-base);
+  transition: border-color var(--kozha-duration-fast) var(--kozha-ease-standard);
   min-height: 56px;
 }
+:where(.kz-input)::placeholder { color: var(--kozha-color-ink-3); opacity: 1; }
+:where(.kz-input):hover { border-color: var(--kozha-color-ink-2); }
 :where(.kz-input):focus {
   border-color: var(--kozha-color-accent);
+  outline: 2px solid var(--kozha-color-accent);
+  outline-offset: -2px;
+}
+:where(.kz-input[readonly]) {
+  background: var(--kozha-color-paper-2);
+  border-color: var(--kozha-color-border);
 }
 
 /* ===========================
- * Card
+ * Panel
  * =========================== */
 
-/* .kz-card — white surface card with hairline border (landing
-   .feature-card). Pad via token variants or override per component. */
+/* .kz-card: a bordered panel. It does not react to hover; a panel is
+   not a control. */
 :where(.kz-card) {
-  background: var(--kozha-color-white);
+  background: var(--kozha-color-paper);
   border: 1px solid var(--kozha-color-border);
   border-radius: var(--kozha-radius);
-  padding: var(--kozha-space-8) 28px;
-  transition: transform var(--kozha-duration-slow),
-              box-shadow var(--kozha-duration-slow),
-              border-color var(--kozha-duration-slow);
-}
-:where(.kz-card):hover {
-  transform: translateY(-3px);
-  box-shadow: var(--kozha-shadow-card-hover);
-  border-color: var(--kozha-color-border-accent);
+  padding: var(--kozha-space-6);
 }
 
 /* ===========================
- * Site shell — header, footer, breadcrumbs, skip-link
+ * Table
+ * =========================== */
+
+/* .kz-table: data table in the style of a printed paper. A rule above
+   the header, a rule below it, a rule at the foot, and no vertical
+   lines. Numbers line up in tabular figures. */
+:where(.kz-table) {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--kozha-text-body);
+  font-variant-numeric: tabular-nums;
+  border-top: 2px solid var(--kozha-color-ink);
+  border-bottom: 1px solid var(--kozha-color-ink);
+}
+:where(.kz-table caption) {
+  caption-side: top;
+  text-align: left;
+  font-size: var(--kozha-text-body-sm);
+  color: var(--kozha-color-ink-3);
+  padding-bottom: var(--kozha-space-2);
+}
+:where(.kz-table th) {
+  text-align: left;
+  font-weight: var(--kozha-weight-semibold);
+  color: var(--kozha-color-ink);
+  padding: var(--kozha-space-2) var(--kozha-space-3);
+  border-bottom: 1px solid var(--kozha-color-ink);
+  vertical-align: bottom;
+}
+:where(.kz-table td) {
+  padding: var(--kozha-space-2) var(--kozha-space-3);
+  border-bottom: 1px solid var(--kozha-color-border);
+  vertical-align: top;
+}
+:where(.kz-table tr:last-child td) { border-bottom: none; }
+:where(.kz-table th:first-child, .kz-table td:first-child) { padding-left: 0; }
+:where(.kz-table th:last-child, .kz-table td:last-child) { padding-right: 0; }
+:where(.kz-table .is-num) { text-align: right; }
+
+/* ===========================
+ * Tag
+ * =========================== */
+
+/* .kz-tag: small rectangular label for a state or a category. */
+:where(.kz-tag) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kozha-space-1);
+  font-family: var(--kozha-font-sans);
+  font-size: var(--kozha-text-caption);
+  font-weight: var(--kozha-weight-medium);
+  line-height: 1.3;
+  color: var(--kozha-color-ink-2);
+  background: var(--kozha-color-paper-2);
+  border: 1px solid var(--kozha-color-border);
+  border-radius: var(--kozha-radius-tag);
+  padding: 2px 8px;
+}
+
+/* ===========================
+ * Site shell: header, footer, breadcrumbs, skip link
  * ===========================
- *
- * These classes ship the prompt-11 unified chrome. Every public page
- * uses .kz-header, .kz-footer, and (for sub-pages) .kz-breadcrumbs so
- * the visitor never feels the layout jump between /, /app, /contribute,
- * /progress, /credits, /governance, the 404, or the per-submission
- * status pages. All sizes, colors, and timings are token-driven.
+ * Every public page uses .kz-header, .kz-footer and (for sub-pages)
+ * .kz-breadcrumbs, so the frame never jumps between pages.
  */
 
-/* .kz-header — fixed translucent nav. Every top-level page uses this. */
+/* .kz-header: fixed top bar. Solid paper with a rule under it. */
 :where(.kz-header) {
   position: fixed;
   top: 0;
@@ -167,22 +310,23 @@
   gap: var(--kozha-space-4);
   padding: 0 var(--kozha-space-8);
   height: var(--kozha-layout-nav-h);
-  background: var(--kozha-color-paper-translucent);
-  backdrop-filter: blur(var(--kozha-blur-nav));
-  -webkit-backdrop-filter: blur(var(--kozha-blur-nav));
+  background: var(--kozha-color-paper);
   border-bottom: 1px solid var(--kozha-color-border);
   font-family: var(--kozha-font-sans);
 }
 
+/* The wordmark is plain text in one colour. */
 :where(.kz-header__logo) {
-  font-family: var(--kozha-font-serif);
+  font-family: var(--kozha-font-sans);
   font-size: var(--kozha-text-step-title);
+  font-weight: var(--kozha-weight-semibold);
   color: var(--kozha-color-ink);
   text-decoration: none;
-  letter-spacing: var(--kozha-tracking-tight);
+  letter-spacing: var(--kozha-tracking-normal);
   flex-shrink: 0;
 }
-:where(.kz-header__logo span) { color: var(--kozha-color-accent); }
+:where(.kz-header__logo:hover) { color: var(--kozha-color-ink); }
+:where(.kz-header__logo span) { color: inherit; }
 
 :where(.kz-header__nav) {
   display: flex;
@@ -201,21 +345,20 @@
   text-decoration: none;
   position: relative;
   padding: var(--kozha-space-2) 0;
-  transition: color var(--kozha-duration-base) var(--kozha-ease-standard);
+  transition: color var(--kozha-duration-fast) var(--kozha-ease-standard);
 }
 :where(.kz-header__link:hover),
 :where(.kz-header__link:focus-visible) {
-  color: var(--kozha-color-accent);
+  color: var(--kozha-color-ink);
 }
-/* Active state: 2px accent-colored underline. No color change, no weight
-   change — one visual distinction per the prompt-11 rule. */
+/* Current page: ink text and a 2px accent rule under the link. */
+:where(.kz-header__link.is-active) { color: var(--kozha-color-ink); }
 :where(.kz-header__link.is-active)::after {
   content: '';
   position: absolute;
   left: 0; right: 0; bottom: -4px;
   height: 2px;
   background: var(--kozha-color-accent);
-  border-radius: var(--kozha-radius-pill);
 }
 
 :where(.kz-header__hamburger) {
@@ -224,24 +367,23 @@
   border: none;
   cursor: pointer;
   padding: 0;
-  color: var(--kozha-color-ink-2);
+  color: var(--kozha-color-ink);
   min-width: 44px;
   min-height: 44px;
   align-items: center;
   justify-content: center;
   border-radius: var(--kozha-radius-sm);
-  transition: background var(--kozha-duration-base) var(--kozha-ease-standard);
+  transition: background var(--kozha-duration-fast) var(--kozha-ease-standard);
 }
 :where(.kz-header__hamburger:hover) { background: var(--kozha-color-paper-2); }
 :where(.kz-header__hamburger:focus-visible) {
-  outline: 2px solid var(--kozha-color-accent);
+  outline: 2px solid var(--kozha-color-focus);
   outline-offset: 2px;
 }
 :where(.kz-header__hamburger svg) { display: block; }
 
 /* Mobile: below 768px the four links collapse into a hamburger that
-   opens a full-width dropdown from the header's bottom edge. Single
-   180ms fade+slide animation; respects prefers-reduced-motion. */
+   opens a full-width list from the header's bottom edge. */
 @media (max-width: 767px) {
   :where(.kz-header) { padding: 0 var(--kozha-space-4); }
   :where(.kz-header__hamburger) { display: inline-flex; }
@@ -251,16 +393,15 @@
     top: var(--kozha-layout-nav-h);
     left: 0; right: 0;
     flex-direction: column;
-    background: var(--kozha-color-paper-translucent-strong);
-    backdrop-filter: blur(var(--kozha-blur-nav));
-    -webkit-backdrop-filter: blur(var(--kozha-blur-nav));
+    background: var(--kozha-color-paper);
     border-bottom: 1px solid var(--kozha-color-border);
+    box-shadow: var(--kozha-shadow-overlay);
     padding: var(--kozha-space-2) var(--kozha-space-4) var(--kozha-space-3);
     gap: 0;
   }
   :where(.kz-header.is-open .kz-header__nav) {
     display: flex;
-    animation: kz-dropdown-in 180ms var(--kozha-ease-standard);
+    animation: kz-dropdown-in 150ms var(--kozha-ease-standard);
   }
   :where(.kz-header__nav li) { width: 100%; }
   :where(.kz-header__link) {
@@ -274,7 +415,7 @@
   }
   :where(.kz-header__nav li:last-child .kz-header__link) { border-bottom: none; }
   :where(.kz-header__link.is-active)::after {
-    left: 0;
+    left: calc(-1 * var(--kozha-space-4));
     right: auto;
     top: 50%;
     bottom: auto;
@@ -285,23 +426,22 @@
 }
 
 @keyframes kz-dropdown-in {
-  from { opacity: 0; transform: translateY(-4px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  :where(.kz-header.is-open .kz-header__nav) { animation: none; }
-}
-
-/* .kz-footer — three-column site footer. */
+/* .kz-footer: three-column site footer on the grey panel colour. */
 :where(.kz-footer) {
   border-top: 1px solid var(--kozha-color-border);
   padding: var(--kozha-space-10) var(--kozha-space-8);
-  background: var(--kozha-color-paper);
+  background: var(--kozha-color-paper-2);
   font-family: var(--kozha-font-sans);
 }
 :where(.kz-footer__inner) {
-  max-width: var(--kozha-layout-page-max);
+  /* Page content sits in a page-max container with space-8 padding on
+     each side. The footer carries that padding on its outer box, so the
+     inner column is narrower by the same amount and the edges line up. */
+  max-width: calc(var(--kozha-layout-page-max) - 2 * var(--kozha-space-8));
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -315,13 +455,15 @@
   min-width: 0;
 }
 :where(.kz-footer__logo) {
-  font-family: var(--kozha-font-serif);
-  font-size: var(--kozha-text-step-title);
+  font-family: var(--kozha-font-sans);
+  font-size: var(--kozha-text-card-title);
+  font-weight: var(--kozha-weight-semibold);
   color: var(--kozha-color-ink);
   text-decoration: none;
-  letter-spacing: var(--kozha-tracking-tight);
+  letter-spacing: var(--kozha-tracking-normal);
 }
-:where(.kz-footer__logo span) { color: var(--kozha-color-accent); }
+:where(.kz-footer__logo:hover) { color: var(--kozha-color-ink); }
+:where(.kz-footer__logo span) { color: inherit; }
 :where(.kz-footer__mission) {
   font-size: var(--kozha-text-body-sm);
   color: var(--kozha-color-ink-3);
@@ -336,10 +478,9 @@
 }
 :where(.kz-footer__col-title) {
   font-family: var(--kozha-font-sans);
-  font-size: var(--kozha-text-caption-lg);
+  font-size: var(--kozha-text-body-sm);
   font-weight: var(--kozha-weight-semibold);
-  text-transform: uppercase;
-  letter-spacing: var(--kozha-tracking-wider);
+  line-height: var(--kozha-leading-normal);
   color: var(--kozha-color-ink);
   margin: 0 0 var(--kozha-space-3);
 }
@@ -355,11 +496,12 @@
   font-size: var(--kozha-text-body-sm);
   color: var(--kozha-color-ink-2);
   text-decoration: none;
-  transition: color var(--kozha-duration-base) var(--kozha-ease-standard);
+  transition: color var(--kozha-duration-fast) var(--kozha-ease-standard);
 }
 :where(.kz-footer__col a:hover),
 :where(.kz-footer__col a:focus-visible) {
-  color: var(--kozha-color-accent);
+  color: var(--kozha-color-ink);
+  text-decoration: underline;
 }
 :where(.kz-footer__meta) {
   display: flex;
@@ -374,21 +516,20 @@
   margin: 0;
 }
 :where(.kz-footer__os) {
-  font-size: var(--kozha-text-caption-lg);
+  font-size: var(--kozha-text-body-sm);
   color: var(--kozha-color-ink-3);
   margin: 0;
 }
 :where(.kz-footer__os a) {
   color: var(--kozha-color-ink-2);
   text-decoration: underline;
-  text-decoration-color: var(--kozha-color-border);
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  transition: color var(--kozha-duration-base) var(--kozha-ease-standard);
+  transition: color var(--kozha-duration-fast) var(--kozha-ease-standard);
 }
 :where(.kz-footer__os a:hover),
 :where(.kz-footer__os a:focus-visible) {
-  color: var(--kozha-color-accent);
-  text-decoration-color: currentColor;
+  color: var(--kozha-color-ink);
 }
 
 @media (max-width: 767px) {
@@ -405,12 +546,24 @@
     text-align: left;
     justify-self: stretch;
   }
+  /* A link in the footer is a touch target on a phone: 44px high. */
+  :where(.kz-footer__col ul) { gap: 0; }
+  :where(.kz-footer__col a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  /* So are the wordmark and the links of a breadcrumb trail. */
+  :where(.kz-header__logo, .kz-footer__logo, .kz-breadcrumbs a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
 
-/* .kz-breadcrumbs — plain-text breadcrumb trail for sub-pages. The "›"
-   separator is drawn with a ::before so it never gets selected when a
-   user copies the trail, and the current-page segment carries
-   aria-current="page" for assistive tech. */
+/* .kz-breadcrumbs: plain-text trail for sub-pages. The separator is
+   drawn with a ::before so it is never selected when a user copies the
+   trail, and the current-page segment carries aria-current="page". */
 :where(.kz-breadcrumbs) {
   font-family: var(--kozha-font-sans);
   font-size: var(--kozha-text-body-sm);
@@ -430,47 +583,46 @@
 :where(.kz-breadcrumbs a) {
   color: var(--kozha-color-ink-2);
   text-decoration: none;
-  transition: color var(--kozha-duration-base) var(--kozha-ease-standard);
+  transition: color var(--kozha-duration-fast) var(--kozha-ease-standard);
 }
 :where(.kz-breadcrumbs a:hover),
 :where(.kz-breadcrumbs a:focus-visible) {
-  color: var(--kozha-color-accent);
+  color: var(--kozha-color-ink);
   text-decoration: underline;
 }
 :where(.kz-breadcrumbs [aria-current="page"]) {
   color: var(--kozha-color-ink-3);
 }
 :where(.kz-breadcrumbs li + li)::before {
-  content: '\203A';
+  content: '/';
   color: var(--kozha-color-ink-3);
   padding: 0 var(--kozha-space-2);
 }
 
-/* .kz-skip-link — accessible skip-to-main link. Every page includes it
-   at the top of <body>. Same visual as the existing skip links, now
-   fully token-driven. */
+/* .kz-skip-link: skip-to-main link. Every page includes it at the top
+   of <body>. */
 :where(.kz-skip-link) {
   position: absolute;
   top: -100%;
   left: var(--kozha-space-4);
-  background: var(--kozha-color-accent);
+  background: var(--kozha-color-ink);
   color: var(--kozha-color-white);
   padding: var(--kozha-space-2) var(--kozha-space-4);
   border-radius: var(--kozha-radius-sm);
   font-family: var(--kozha-font-sans);
   font-size: var(--kozha-text-body);
-  font-weight: var(--kozha-weight-semibold);
+  font-weight: var(--kozha-weight-medium);
   z-index: var(--kozha-z-skip);
   text-decoration: none;
 }
 :where(.kz-skip-link:focus) { top: var(--kozha-space-2); }
 
 /* ===========================
- * Review badges (prompt-polish 6)
+ * Review badges
  * ===========================
  *
- * .kz-badge-reviewed   — accent-tinted pill: "Reviewed by Deaf native signer"
- * .kz-badge-unreviewed — muted pill: "Not yet reviewed"
+ * .kz-badge-reviewed   : accent tag, "Reviewed by Deaf native signer"
+ * .kz-badge-unreviewed : neutral tag, "Not yet reviewed"
  *
  * Used by the translator chip detail panel and the contribute notation
  * preview. Both stay on a single line; the caller is responsible for
@@ -483,11 +635,9 @@
   gap: var(--kozha-space-1);
   font-family: var(--kozha-font-sans);
   font-size: var(--kozha-text-caption);
-  font-weight: var(--kozha-weight-semibold);
-  letter-spacing: var(--kozha-tracking-wide);
-  text-transform: uppercase;
-  padding: 3px 10px;
-  border-radius: var(--kozha-radius-pill);
+  font-weight: var(--kozha-weight-medium);
+  padding: 2px 8px;
+  border-radius: var(--kozha-radius-tag);
   border: 1px solid transparent;
   line-height: 1.3;
 }
@@ -501,15 +651,18 @@
   background: var(--kozha-badge-unreviewed-bg);
   border-color: var(--kozha-badge-unreviewed-border);
 }
-:where(.kz-badge-reviewed)::before {
-  /* Small check mark — inline so the badge stays one piece even when a
-     screen reader announces the accompanying text. Aria-hidden is set in
-     markup. */
-  content: '\2713';
-  font-weight: var(--kozha-weight-semibold);
-}
-:where(.kz-badge-unreviewed)::before {
-  content: '\00B7';
-  font-size: var(--kozha-text-body);
-  line-height: 1;
+
+/* ===========================
+ * Reduced motion
+ * ===========================
+ * Honoured site-wide. Durations collapse to almost zero rather than
+ * "none" so transitionend / animationend listeners still fire.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

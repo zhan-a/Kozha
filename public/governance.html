@@ -3,28 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Governance — Kozha</title>
+  <title>Governance | Kozha</title>
   <meta name="description" content="How contributions to Kozha are reviewed: who reviews, the Deaf advisory board, what happens to your submission, evaluation criteria, and how to raise a concern.">
-  <meta property="og:title" content="Governance — Kozha">
+  <meta property="og:title" content="Governance | Kozha">
   <meta property="og:description" content="How contributions to Kozha are reviewed, by whom, and how to raise a concern.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kozha-translate.com/governance.html">
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://kozha-translate.com/governance.html">
   <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/components.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/contribute.css">
-  <script defer src="/i18n.js"></script>
-  <meta name="theme-color" content="#f5f1eb" />
+  <link rel="stylesheet" href="/styles/tokens.css?v=20261207">
+  <link rel="stylesheet" href="/styles/components.css?v=20261207">
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/contribute.css?v=20261207">
+  <script defer src="/i18n.js?v=20261207"></script>
+  <meta name="theme-color" content="#ffffff" />
   <style>
-    /* Governance-specific scaffolding — the page uses contribute.css for
-       most of its typography; the rules below handle the kz-header clear
-       and sub-page breadcrumb spacing. */
+    /* Governance page. contribute.css styles the shared governance
+       blocks; the rules below set the page column, the reading measure
+       and the lists that governance.js renders from governance-data.json. */
     main.governance {
+      width: 100%;
       max-width: var(--kozha-layout-page-max);
       margin: 0 auto;
       padding: calc(var(--kozha-layout-nav-h) + var(--kozha-space-8))
@@ -32,9 +31,9 @@
                var(--kozha-space-16);
     }
     main.governance h1 {
-      font-family: var(--kozha-font-serif);
+      font-family: var(--kozha-font-sans);
       font-size: var(--kozha-text-hero-h1);
-      font-weight: var(--kozha-weight-regular);
+      font-weight: var(--kozha-weight-semibold);
       letter-spacing: var(--kozha-tracking-tightest);
       line-height: var(--kozha-leading-tight);
       color: var(--kozha-color-ink);
@@ -42,28 +41,96 @@
     }
     main.governance .governance-lede {
       font-size: var(--kozha-text-hero-sub);
-      line-height: var(--kozha-leading-loose);
+      line-height: var(--kozha-leading-relaxed);
       color: var(--kozha-color-ink-2);
       margin: 0 0 var(--kozha-space-8);
-      max-width: 62ch;
+      max-width: var(--kozha-measure);
     }
     .governance-section { margin-top: var(--kozha-space-12); }
     .governance-section h2 {
-      font-family: var(--kozha-font-serif);
-      font-size: var(--kozha-text-contribute-h2);
-      font-weight: var(--kozha-weight-regular);
+      font-family: var(--kozha-font-sans);
+      font-size: var(--kozha-text-section-title);
+      font-weight: var(--kozha-weight-semibold);
+      line-height: var(--kozha-leading-snug);
       color: var(--kozha-color-ink);
       margin: 0 0 var(--kozha-space-4);
     }
     .governance-section p,
     .governance-section li {
       font-size: var(--kozha-text-body-lg);
-      line-height: var(--kozha-leading-loose);
+      line-height: var(--kozha-leading-relaxed);
       color: var(--kozha-color-ink-2);
+      max-width: var(--kozha-measure);
+    }
+    /* The reviewer and board blocks: the panel itself comes from
+       contribute.css. Its messages sit flush inside it. */
+    .governance-reviewers,
+    .governance-board { max-width: var(--kozha-measure); }
+    .governance-reviewers p,
+    .governance-board p { margin: 0; }
+    .governance-section .governance-reviewers-empty {
+      font-size: var(--kozha-text-body);
+      color: var(--kozha-color-ink-2);
+    }
+    .governance-board > p + .governance-board-list { margin-top: var(--kozha-space-3); }
+    /* Rendered rosters: a plain list, one hairline between entries. */
+    .governance-reviewer-list,
+    .governance-board-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .governance-reviewer,
+    .governance-board-member {
+      padding: var(--kozha-space-3) 0;
+      border-bottom: 1px solid var(--kozha-color-border);
+    }
+    .governance-reviewer:first-child,
+    .governance-board-member:first-child { padding-top: 0; }
+    .governance-reviewer:last-child,
+    .governance-board-member:last-child { padding-bottom: 0; border-bottom: 0; }
+    .governance-section .governance-reviewer-name,
+    .governance-section .governance-board-name {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--kozha-space-2);
+      font-size: var(--kozha-text-card-title);
+      font-weight: var(--kozha-weight-semibold);
+      color: var(--kozha-color-ink);
+    }
+    .governance-reviewer-native {
+      display: inline-flex;
+      align-items: center;
+      font-size: var(--kozha-text-caption);
+      font-weight: var(--kozha-weight-medium);
+      line-height: 1.3;
+      color: var(--kozha-color-accent);
+      background: var(--kozha-color-accent-light);
+      border: 1px solid var(--kozha-color-border-accent);
+      border-radius: var(--kozha-radius-tag);
+      padding: 2px 8px;
+    }
+    .governance-section .governance-reviewer-meta,
+    .governance-section .governance-board-meta {
+      margin-top: var(--kozha-space-1);
+      font-size: var(--kozha-text-caption-lg);
+      color: var(--kozha-color-ink-3);
+    }
+    /* Coverage list: the language name, then its status in a caption. */
+    .governance-language-list { max-width: none; }
+    .governance-section .governance-language-list li { max-width: none; }
+    .governance-language-name {
+      font-size: var(--kozha-text-body);
+      color: var(--kozha-color-ink);
+    }
+    .governance-language-status {
+      font-size: var(--kozha-text-caption-lg);
+      color: var(--kozha-color-ink-3);
     }
     @media (max-width: 1099px) {
       main.governance {
-        padding: calc(var(--kozha-layout-nav-h) + var(--kozha-space-4))
+        padding: calc(var(--kozha-layout-nav-h) + var(--kozha-space-6))
                  var(--kozha-space-4)
                  var(--kozha-space-12);
       }
@@ -74,14 +141,14 @@
   <a href="#main" class="skip-link kz-skip-link" data-i18n="common.skip_to_main">Skip to main content</a>
 
   <header class="kz-header" aria-label="Main navigation">
-    <a href="/" class="kz-header__logo">Koz<span>ha</span></a>
-    <ul class="kz-header__nav">
+    <a href="/" class="kz-header__logo">Kozha</a>
+    <ul class="kz-header__nav" id="kzPrimaryNav">
       <li><a href="/app.html" class="kz-header__link" data-i18n="common.nav_translate">Translate</a></li>
       <li><a href="/contribute.html" class="kz-header__link" data-i18n="common.nav_contribute">Contribute</a></li>
       <li><a href="/progress" class="kz-header__link" data-i18n="common.nav_progress">Progress</a></li>
       <li><a href="/credits" class="kz-header__link" data-i18n="common.nav_about">About</a></li>
     </ul>
-    <button class="kz-header__hamburger" type="button" aria-label="Menu" aria-expanded="false">
+    <button class="kz-header__hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="kzPrimaryNav">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
     </button>
   </header>
@@ -93,13 +160,13 @@
     </ol>
     <h1 data-i18n="governance.heading">Governance</h1>
     <p class="governance-lede" data-i18n="governance.lede">
-      This page describes who reviews the signs you submit, what happens to them, and how to raise a concern about a sign already published. It is short on purpose. Everything below is a factual description of how review works — or, where something is not yet in place, a plain statement of that.
+      This page describes who reviews the signs you submit, what happens to them, and how to raise a concern about a sign already published. Where a part of the review process is not yet in place, the page says so.
     </p>
 
     <section class="governance-section" aria-labelledby="gov-reviewers">
       <h2 id="gov-reviewers" data-i18n="governance.reviewers_heading">Who reviews signs</h2>
       <p>
-        Every submission is reviewed by Deaf signers of the language it was submitted in. A sign is validated only after <strong>two reviewers</strong> of that language approve it. For each sign language Kozha supports, at least one of the two reviewers must be a <strong>Deaf native signer of that language</strong>. Non-native reviewers may second an approval, but they cannot approve alone, and any non-native approval requires written justification that the Deaf native reviewer can later override.
+        Every submission is reviewed by Deaf signers of the language it was submitted in. A sign is validated only after two reviewers of that language approve it. For each sign language Kozha supports, at least one of the two reviewers must be a Deaf native signer of that language. Non-native reviewers may second an approval, but they cannot approve alone, and any non-native approval requires written justification that the Deaf native reviewer can later override.
       </p>
       <p>
         Reviewers are onboarded individually and listed here by name, affiliation, and the language(s) they are accredited to review. If a language does not yet have Deaf native-signer reviewers, submissions in that language are saved as drafts and do not enter the review queue until reviewers are seated. We do not route signs to reviewers who do not sign the language natively.
@@ -115,11 +182,11 @@
     <section class="governance-section" aria-labelledby="gov-board">
       <h2 id="gov-board" data-i18n="governance.board_heading">Advisory board</h2>
       <p data-i18n="governance.board_body">
-        The Deaf advisory board is the project's accountability body. It approves reviewer appointments, arbitrates disputes between reviewers, and holds the authority to remove a sign from the public library without further discussion.
+        The Deaf advisory board is the project's accountability body. It approves reviewer appointments, arbitrates disputes between reviewers, and can remove a sign from the public library without further discussion.
       </p>
       <div class="governance-board" id="governanceBoard" aria-live="polite">
         <p class="governance-board-empty" data-i18n="governance.board_empty">
-          We are in the process of seating a Deaf advisory board. Until then, no signs are being exported to the Kozha library. Drafts continue to be accepted and queued; they will be reviewed once the board is seated and has approved the first reviewers.
+          A Deaf advisory board is being seated. Until it is seated, no signs are exported to the Kozha library. Drafts are still accepted and queued. They will be reviewed once the board is seated and has approved the first reviewers.
         </p>
       </div>
     </section>
@@ -155,7 +222,7 @@
         </div>
         <div class="governance-criterion">
           <dt data-i18n="governance.criteria_non_manual_dt">Non-manual features</dt>
-          <dd data-i18n="governance.criteria_non_manual_dd">Required facial expression, mouthing, and body posture are present and correct — these carry linguistic meaning and are not decoration.</dd>
+          <dd data-i18n="governance.criteria_non_manual_dd">Required facial expression, mouthing, and body posture are present and correct. These features carry linguistic meaning.</dd>
         </div>
         <div class="governance-criterion">
           <dt data-i18n="governance.criteria_reusability_dt">Reusability</dt>
@@ -167,7 +234,7 @@
     <section class="governance-section" aria-labelledby="gov-concern">
       <h2 id="gov-concern" data-i18n="governance.concern_heading">How to raise a concern</h2>
       <p data-i18n="governance.concern_body">
-        If you are a member of the Deaf community and believe a sign published on Kozha is inaccurate or inappropriate, email the address below. The sign will be quarantined within 24 hours pending review. This applies to anyone in the Deaf community — you do not need to be a registered reviewer to flag a sign. Any Deaf community member can refuse a published sign by email, and we treat that refusal as a quarantine trigger, not a request to be weighed against other voices.
+        If you are a member of the Deaf community and believe a sign published on Kozha is inaccurate or inappropriate, email the address below. The sign will be quarantined within 24 hours pending review. You do not need to be a registered reviewer to flag a sign. Any Deaf community member can refuse a published sign by email. We treat that refusal as a quarantine trigger. It is not a request to be weighed against other voices.
       </p>
       <p class="governance-email-label" data-i18n="governance.concern_email_label">Email us:</p>
       <p class="governance-email-line">
@@ -176,40 +243,40 @@
       <p class="governance-email-plain-label" data-i18n="governance.concern_email_plain_label">Or copy the plain address:</p>
       <p class="governance-email-plain" id="governanceEmailPlain">deaf-feedback@kozha.dev</p>
       <p class="governance-email-note" data-i18n="governance.concern_email_note">
-        We do not run a form, a ticketing portal, or a community-portal workflow for these concerns. A single email reaches the board; the board is the only group that releases a quarantined sign.
+        There is no form, ticketing portal or community-portal workflow for these concerns. A single email reaches the board. The board is the only group that releases a quarantined sign.
       </p>
     </section>
 
     <nav class="governance-nav" data-i18n-attr-aria-label="governance.return_label" aria-label="Return">
-      <a class="governance-return" href="/" data-i18n="governance.return_text">Return to Kozha</a>
+      <a class="governance-return" href="/" data-i18n="governance.return_text">Go to the home page</a>
     </nav>
   </main>
 
   <footer class="kz-footer" role="contentinfo">
     <div class="kz-footer__inner">
       <div class="kz-footer__brand">
-        <a href="/" class="kz-footer__logo">Koz<span>ha</span></a>
-        <p class="kz-footer__mission" data-i18n="common.footer_mission">Open-source translator from text and speech into sign language. Built with the Deaf community.</p>
+        <a href="/" class="kz-footer__logo">Kozha</a>
+        <p class="kz-footer__mission" data-i18n="common.footer_mission">Open-source translator from text and speech into sign language.</p>
       </div>
       <nav class="kz-footer__cols" aria-label="Footer">
         <div class="kz-footer__col">
-          <h2  class="kz-footer__col-title" data-i18n="common.footer_col_use">Use</h2>
+          <h2 class="kz-footer__col-title" data-i18n="common.footer_col_use">Use</h2>
           <ul>
             <li><a href="/app.html" data-i18n="common.nav_translate">Translate</a></li>
             <li><a href="/contribute.html" data-i18n="common.nav_contribute">Contribute</a></li>
           </ul>
         </div>
         <div class="kz-footer__col">
-          <h2  class="kz-footer__col-title" data-i18n="common.footer_col_project">Project</h2>
+          <h2 class="kz-footer__col-title" data-i18n="common.footer_col_project">Project</h2>
           <ul>
             <li><a href="/progress" data-i18n="common.nav_progress">Progress</a></li>
             <li><a href="/credits" data-i18n="common.nav_credits">Credits</a></li>
             <li><a href="/governance.html" data-i18n="common.nav_governance">Governance</a></li>
-            <li><a href="/whats-new.html" data-i18n="common.nav_whats_new">What&rsquo;s new</a></li>
+            <li><a href="/whats-new.html" data-i18n="common.nav_whats_new">What's new</a></li>
           </ul>
         </div>
         <div class="kz-footer__col">
-          <h2  class="kz-footer__col-title" data-i18n="common.footer_col_community">Community</h2>
+          <h2 class="kz-footer__col-title" data-i18n="common.footer_col_community">Community</h2>
           <ul>
             <li><a href="https://github.com/zhan-a/Kozha" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             <li><a href="mailto:deaf-feedback@kozha.dev">deaf-feedback@kozha.dev</a></li>
@@ -217,13 +284,13 @@
         </div>
       </nav>
       <div class="kz-footer__meta">
-        <p class="kz-footer__copy">© 2025–2026 Kozha. Open-source research project.</p>
+        <p class="kz-footer__copy" data-i18n="landing.footer_copyright">© 2025 to 2026 Kozha. Open-source research project.</p>
         <p class="kz-footer__os"><span data-i18n="common.footer_open_source">Open source on</span> <a href="https://github.com/zhan-a/Kozha" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
       </div>
     </div>
   </footer>
 
-  <script src="/nav.js"></script>
-  <script src="/governance.js"></script>
+  <script src="/nav.js?v=20261207"></script>
+  <script src="/governance.js?v=20261207"></script>
 </body>
 </html>

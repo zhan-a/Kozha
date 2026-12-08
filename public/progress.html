@@ -3,106 +3,113 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Progress — Kozha</title>
-  <meta name="description" content="Live progress numbers for Kozha's sign-language databases: per-language coverage, Deaf-native review status, and recent validations.">
-  <meta property="og:title" content="Progress — Kozha">
+  <title>Progress | Kozha</title>
+  <meta name="description" content="Live progress numbers for Kozha's sign-language databases: per-language coverage, Deaf native review status, and the words that need a sign.">
+  <meta property="og:title" content="Progress | Kozha">
   <meta property="og:description" content="Live progress numbers for Kozha's sign-language databases.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kozha-translate.com/progress">
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://kozha-translate.com/progress">
   <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/components.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/progress.css">
-  <script defer src="/progress.js"></script>
-  <meta name="theme-color" content="#f5f1eb" />
+  <link rel="stylesheet" href="/styles/tokens.css?v=20261207">
+  <link rel="stylesheet" href="/styles/components.css?v=20261207">
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/progress.css?v=20261207">
+  <script defer src="/progress.js?v=20261207"></script>
+  <meta name="theme-color" content="#ffffff" />
 </head>
 <body class="progress-body">
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="kz-header" aria-label="Main navigation">
-    <a href="/" class="kz-header__logo">Koz<span>ha</span></a>
-    <ul class="kz-header__nav">
-      <li><a href="/app.html" class="kz-header__link">Translate</a></li>
-      <li><a href="/contribute.html" class="kz-header__link">Contribute</a></li>
-      <li><a href="/progress" class="kz-header__link is-active" aria-current="page">Progress</a></li>
-      <li><a href="/credits" class="kz-header__link">About</a></li>
+    <a href="/" class="kz-header__logo">Kozha</a>
+    <ul class="kz-header__nav" id="kzPrimaryNav">
+      <li><a href="/app.html" class="kz-header__link" data-i18n="common.nav_translate">Translate</a></li>
+      <li><a href="/contribute.html" class="kz-header__link" data-i18n="common.nav_contribute">Contribute</a></li>
+      <li><a href="/progress" class="kz-header__link is-active" aria-current="page" data-i18n="common.nav_progress">Progress</a></li>
+      <li><a href="/credits" class="kz-header__link" data-i18n="common.nav_about">About</a></li>
     </ul>
-    <button class="kz-header__hamburger" type="button" aria-label="Menu" aria-expanded="false">
+    <button class="kz-header__hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="kzPrimaryNav">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
     </button>
   </header>
 
   <main id="main-content" class="progress-main" role="main">
-    <!-- Match the sub-page top panel used on governance / whats-new /
-         credits / contribute-status: breadcrumb → serif h1 → lede
-         paragraph. The old ``progress-hero`` carried its own eyebrow
-         chip + hero H1 style that made the page read as a separate
-         brand, not a section of the site. -->
+    <!-- Same top of page as the other sub-pages: breadcrumb, h1, lead
+         paragraph, snapshot time. -->
     <ol class="kz-breadcrumbs" aria-label="Breadcrumb">
       <li><a href="/">Home</a></li>
       <li aria-current="page">Progress</li>
     </ol>
     <h1 class="progress-h1">Progress</h1>
     <p class="progress-lede">
-      Live numbers from the Kozha databases: review status, coverage by language, and where the next contribution helps most. When a number cannot be calculated honestly, we leave it blank instead of writing zero.
+      Live numbers from the Kozha databases: review status, coverage by language, and where the next contribution helps most. A number that cannot be calculated is shown as n/a, never as zero.
     </p>
     <p class="progress-generated" id="progressGenerated" aria-live="polite">Loading…</p>
 
-    <!-- At-a-glance stats. Promoted to a hero band with a primary
-         CTA so a first visit reads as "here's where we are, here's
-         what you can do" rather than "here's a wall of metrics." -->
+    <!-- Totals. progress.js fills every [data-field] cell and the
+         reviewed share under the reviewed count. -->
     <section class="progress-section progress-glance" aria-labelledby="topLineHeading">
       <div class="progress-section-head">
-        <h2 id="topLineHeading" class="progress-section-title">At a glance</h2>
-        <a href="/contribute.html" class="btn btn-primary progress-glance-cta">Contribute a sign →</a>
+        <h2 id="topLineHeading" class="progress-section-title">Totals</h2>
       </div>
-      <div class="progress-stats" id="topLineStats">
-        <div class="progress-stat kz-card" data-stat="signs">
-          <div class="progress-stat-num" data-field="signs">—</div>
-          <div class="progress-stat-label">Total signs</div>
-        </div>
-        <div class="progress-stat kz-card" data-stat="languages">
-          <div class="progress-stat-num" data-field="languages">—</div>
-          <div class="progress-stat-label">Sign languages</div>
-        </div>
-        <div class="progress-stat kz-card" data-stat="reviewed">
-          <div class="progress-stat-num" data-field="reviewed">—</div>
-          <div class="progress-stat-label">Deaf-native-reviewed signs</div>
-          <div class="progress-stat-meter" id="reviewedMeter" hidden>
-            <div class="progress-stat-meter-bar" id="reviewedMeterBar" style="width:0%"></div>
-            <span class="progress-stat-meter-pct" id="reviewedMeterPct"></span>
-          </div>
-        </div>
-        <div class="progress-stat kz-card" data-stat="awaiting">
-          <div class="progress-stat-num" data-field="awaiting">—</div>
-          <div class="progress-stat-label">Awaiting review</div>
-        </div>
-      </div>
+      <table class="kz-table progress-summary" id="topLineStats">
+        <caption>Totals for all sign languages in the snapshot.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Measure</th>
+            <th scope="col" class="is-num">Count</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="progress-stat" data-stat="signs">
+            <th scope="row" class="progress-stat-label">Total signs</th>
+            <td class="is-num"><span class="progress-stat-num" data-field="signs">n/a</span></td>
+          </tr>
+          <tr class="progress-stat" data-stat="languages">
+            <th scope="row" class="progress-stat-label">Sign languages with at least one sign</th>
+            <td class="is-num"><span class="progress-stat-num" data-field="languages">n/a</span></td>
+          </tr>
+          <tr class="progress-stat" data-stat="reviewed">
+            <th scope="row" class="progress-stat-label">Signs reviewed by a Deaf native signer</th>
+            <td class="is-num">
+              <span class="progress-stat-num" data-field="reviewed">n/a</span>
+              <div class="progress-stat-meter" id="reviewedMeter" hidden>
+                <div class="progress-stat-meter-track" aria-hidden="true">
+                  <div class="progress-stat-meter-bar" id="reviewedMeterBar" style="width:0%"></div>
+                </div>
+                <span class="progress-stat-meter-pct" id="reviewedMeterPct"></span>
+              </div>
+            </td>
+          </tr>
+          <tr class="progress-stat" data-stat="awaiting">
+            <th scope="row" class="progress-stat-label">Awaiting review</th>
+            <td class="is-num"><span class="progress-stat-num" data-field="awaiting">n/a</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="progress-glance-actions">
+        <a href="/contribute.html" class="btn btn-primary kz-btn-primary progress-glance-cta">Contribute a sign</a>
+      </p>
     </section>
 
-    <!-- Help wanted promoted above the language table — this is the
-         single most actionable section on the page. A reader who
-         clicks a chip lands on /contribute.html with the language and
-         gloss prefilled, ready to author. -->
+    <!-- Help wanted. Each word links to /contribute.html with the
+         language and gloss filled in. -->
     <section class="progress-section progress-help" aria-labelledby="helpHeading">
       <div class="progress-section-head">
-        <h2 id="helpHeading" class="progress-section-title">Help wanted — closes a gap in one click</h2>
-        <p class="progress-section-note">Common English words with coverage in one major language but not the other. Click a word to start a contribution with the language and gloss already filled in.</p>
+        <h2 id="helpHeading" class="progress-section-title">Help wanted</h2>
+        <p class="progress-section-note">Common English words with coverage in one major language but not the other. Select a word to start a contribution with the language and gloss already filled in.</p>
       </div>
       <div class="progress-help-grid">
-        <div class="progress-help-card kz-card" aria-labelledby="helpAslHeading">
+        <div class="progress-help-card" aria-labelledby="helpAslHeading">
           <h3 id="helpAslHeading" class="progress-help-h3">Missing from ASL</h3>
           <p class="progress-help-body">These words exist in BSL but not yet in ASL.</p>
           <ul class="progress-help-list" id="helpAslList" data-target-lang="asl">
             <li class="progress-help-empty">Loading…</li>
           </ul>
         </div>
-        <div class="progress-help-card kz-card" aria-labelledby="helpBslHeading">
+        <div class="progress-help-card" aria-labelledby="helpBslHeading">
           <h3 id="helpBslHeading" class="progress-help-h3">Missing from BSL</h3>
           <p class="progress-help-body">These words exist in ASL but not yet in BSL.</p>
           <ul class="progress-help-list" id="helpBslList" data-target-lang="bsl">
@@ -115,36 +122,46 @@
     <section class="progress-section" aria-labelledby="tableHeading">
       <div class="progress-section-head">
         <h2 id="tableHeading" class="progress-section-title">Per-language coverage</h2>
-        <p class="progress-section-note">Sortable. Click a column header to re-sort. Default order is total signs descending.</p>
+        <p class="progress-section-note">The default order is by total signs, largest first.<span class="progress-sort-hint"> Select a column header to sort the table by that column.</span></p>
       </div>
 
-      <!-- Filter input — typing narrows the table to languages whose
-           name or code contains the query. Cleaner than scrolling
-           past 20+ rows when the reader knows what they want. -->
+      <!-- What each column measures. Outside the table so it also shows
+           above the per-language list on narrow screens. -->
+      <dl class="progress-defs" id="progressDefs">
+        <div><dt>Reviewed</dt><dd>Signs reviewed by a Deaf native signer, and their share of the total.</dd></div>
+        <div><dt>Community pending</dt><dd>Community contributions waiting for review.</dd></div>
+        <div><dt>Alphabet</dt><dd>Coverage of the fingerspelling alphabet.</dd></div>
+        <div><dt>Top-500</dt><dd>Share of the words in the top-500 list of common English words that have a sign in the language.</dd></div>
+        <div><dt>n/a</dt><dd>The value could not be calculated.</dd></div>
+      </dl>
+
+      <!-- Typing narrows the table to languages whose name or code
+           contains the query. -->
       <div class="progress-table-toolbar">
         <label class="progress-search-label" for="progressSearch">Filter languages</label>
         <input
           id="progressSearch"
           type="search"
           class="progress-search"
-          placeholder="Type a language name or code…"
+          placeholder="Type a language name or code"
           autocomplete="off"
           spellcheck="false"
           aria-controls="progressTableBody progressCards" />
         <span class="progress-search-count" id="progressSearchCount" aria-live="polite"></span>
       </div>
 
-      <div class="progress-table-wrap kz-card" role="region" aria-label="Per-language coverage table">
-        <table class="progress-table" id="progressTable">
+      <div class="progress-table-wrap" role="region" aria-label="Per-language coverage table" tabindex="0">
+        <table class="progress-table" id="progressTable" aria-describedby="progressDefs">
+          <caption>Signs and review status for each sign language.</caption>
           <thead>
             <tr>
               <th scope="col"><button type="button" class="progress-sort" data-sort="name" aria-label="Sort by language name">Language<span class="progress-sort-icon" aria-hidden="true"></span></button></th>
               <th scope="col"><button type="button" class="progress-sort" data-sort="source" aria-label="Sort by source">Source<span class="progress-sort-icon" aria-hidden="true"></span></button></th>
               <th scope="col" class="progress-col-num"><button type="button" class="progress-sort" data-sort="total" aria-label="Sort by total signs">Total<span class="progress-sort-icon" aria-hidden="true"></span></button></th>
-              <th scope="col"><button type="button" class="progress-sort" data-sort="reviewed" aria-label="Sort by reviewed share">Reviewed<span class="progress-sort-icon" aria-hidden="true"></span></button></th>
+              <th scope="col" class="progress-col-num"><button type="button" class="progress-sort" data-sort="reviewed" aria-label="Sort by reviewed share">Reviewed<span class="progress-sort-icon" aria-hidden="true"></span></button></th>
               <th scope="col" class="progress-col-num"><button type="button" class="progress-sort" data-sort="community" aria-label="Sort by community-contributed pending count">Community pending<span class="progress-sort-icon" aria-hidden="true"></span></button></th>
               <th scope="col"><button type="button" class="progress-sort" data-sort="alphabet" aria-label="Sort by fingerspelling alphabet coverage">Alphabet<span class="progress-sort-icon" aria-hidden="true"></span></button></th>
-              <th scope="col" class="progress-col-num"><button type="button" class="progress-sort" data-sort="top500" aria-label="Sort by top-500 English coverage percentage">Top-500<span class="progress-sort-icon" aria-hidden="true"></span></button></th>
+              <th scope="col" class="progress-col-num"><button type="button" class="progress-sort" data-sort="top500" aria-label="Sort by top-500 English coverage percentage"><span class="progress-nowrap">Top-500</span><span class="progress-sort-icon" aria-hidden="true"></span></button></th>
               <th scope="col"><button type="button" class="progress-sort" data-sort="updated" aria-label="Sort by last updated">Last updated<span class="progress-sort-icon" aria-hidden="true"></span></button></th>
             </tr>
           </thead>
@@ -163,28 +180,28 @@
   <footer class="kz-footer" role="contentinfo">
     <div class="kz-footer__inner">
       <div class="kz-footer__brand">
-        <a href="/" class="kz-footer__logo">Koz<span>ha</span></a>
-        <p class="kz-footer__mission">Open-source translator from text and speech into sign language. Built with the Deaf community.</p>
+        <a href="/" class="kz-footer__logo">Kozha</a>
+        <p class="kz-footer__mission" data-i18n="common.footer_mission">Open-source translator from text and speech into sign language.</p>
       </div>
       <nav class="kz-footer__cols" aria-label="Footer">
         <div class="kz-footer__col">
-          <h2  class="kz-footer__col-title">Use</h2>
+          <h2 class="kz-footer__col-title" data-i18n="common.footer_col_use">Use</h2>
           <ul>
-            <li><a href="/app.html">Translate</a></li>
-            <li><a href="/contribute.html">Contribute</a></li>
+            <li><a href="/app.html" data-i18n="common.nav_translate">Translate</a></li>
+            <li><a href="/contribute.html" data-i18n="common.nav_contribute">Contribute</a></li>
           </ul>
         </div>
         <div class="kz-footer__col">
-          <h2  class="kz-footer__col-title">Project</h2>
+          <h2 class="kz-footer__col-title" data-i18n="common.footer_col_project">Project</h2>
           <ul>
-            <li><a href="/progress">Progress</a></li>
-            <li><a href="/credits">Credits</a></li>
-            <li><a href="/governance.html">Governance</a></li>
-            <li><a href="/whats-new.html">What&rsquo;s new</a></li>
+            <li><a href="/progress" data-i18n="common.nav_progress">Progress</a></li>
+            <li><a href="/credits" data-i18n="common.nav_credits">Credits</a></li>
+            <li><a href="/governance.html" data-i18n="common.nav_governance">Governance</a></li>
+            <li><a href="/whats-new.html" data-i18n="common.nav_whats_new">What's new</a></li>
           </ul>
         </div>
         <div class="kz-footer__col">
-          <h2  class="kz-footer__col-title">Community</h2>
+          <h2 class="kz-footer__col-title" data-i18n="common.footer_col_community">Community</h2>
           <ul>
             <li><a href="https://github.com/zhan-a/Kozha" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             <li><a href="mailto:deaf-feedback@kozha.dev">deaf-feedback@kozha.dev</a></li>
@@ -192,12 +209,12 @@
         </div>
       </nav>
       <div class="kz-footer__meta">
-        <p class="kz-footer__copy">© 2025–2026 Kozha. Open-source research project.</p>
-        <p class="kz-footer__os">Open source on <a href="https://github.com/zhan-a/Kozha" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+        <p class="kz-footer__copy" data-i18n="landing.footer_copyright">© 2025 to 2026 Kozha. Open-source research project.</p>
+        <p class="kz-footer__os"><span data-i18n="common.footer_open_source">Open source on</span> <a href="https://github.com/zhan-a/Kozha" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
       </div>
     </div>
   </footer>
 
-  <script src="/nav.js"></script>
+  <script src="/nav.js?v=20261207"></script>
 </body>
 </html>

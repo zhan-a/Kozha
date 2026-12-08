@@ -165,7 +165,7 @@
         var langOpt = view.languages[j];
         var opt = document.createElement('option');
         opt.value = langOpt.code;
-        opt.textContent = langOpt.code.toUpperCase() + ' — ' + langOpt.english_name +
+        opt.textContent = langOpt.code.toUpperCase() + ': ' + langOpt.english_name +
           ' (' + langOpt.coverage_count + ' signs)';
         els.pickerSelect.appendChild(opt);
       }
@@ -174,7 +174,7 @@
       // sentinel value so onPickerSelectChange can branch on it.
       var suggestOpt = document.createElement('option');
       suggestOpt.value = '__suggest__';
-      suggestOpt.textContent = "Don't see your sign language? Suggest one →";
+      suggestOpt.textContent = 'Suggest a sign language that is not listed';
       els.pickerSelect.appendChild(suggestOpt);
       // Sync to current state so reload / back-nav lands on the last choice.
       var currentLang = CTX.getState().language;
@@ -231,11 +231,11 @@
     if (n === 0) {
       els.pickerNote.textContent = tr(
         'contribute.language_picker.note_empty',
-        'No signs in this corpus yet — you would be the first.'
+        'No signs in this corpus yet. You would be the first contributor.'
       );
       els.pickerNote.classList.add('limited');
     } else if (n < 200) {
-      els.pickerNote.textContent = n + ' signs in corpus — a small dictionary to grow.';
+      els.pickerNote.textContent = n + ' signs in corpus. This is a small dictionary.';
       els.pickerNote.classList.add('limited');
     } else {
       els.pickerNote.textContent = n + ' signs in corpus.';
@@ -385,7 +385,7 @@
       var p = document.createElement('p');
       p.textContent = tr(
         'contribute.reviewer_notice.no_reviewers_body',
-        'No Deaf reviewers are currently assigned to {{language}}. You can save a draft, but it will not be reviewed until a reviewer is added. We will email you if one becomes available.',
+        'Note: no Deaf reviewers are currently assigned to {{language}}. You can save a draft, but it will not be reviewed until a reviewer is added. We will email you if one becomes available.',
         { language: lang.english_name }
       );
       els.notice.appendChild(p);
@@ -409,7 +409,7 @@
       // setting it on a hidden element triggers a pa11y HiddenAttr warning.
       els.contextCopyBtn.setAttribute('aria-label', tr('contribute.masthead.context_copy_aria', 'Copy session URL'));
     } else {
-      els.contextSessionId.textContent = tr('contribute.masthead.context_session_id_placeholder', '—');
+      els.contextSessionId.textContent = tr('contribute.masthead.context_session_id_placeholder', 'No session yet');
       els.contextSessionId.removeAttribute('title');
       els.contextCopyBtn.hidden = true;
       els.contextCopyBtn.removeAttribute('aria-label');
@@ -525,7 +525,7 @@
     if (trimmedLen > 0 && trimmedLen < DESCRIPTION_HINT_THRESHOLD) {
       els.descriptionHint.textContent = tr(
         'contribute.authoring.description_hint_more_detail',
-        'a bit more detail helps'
+        'More detail gives a better draft.'
       );
       els.descriptionHint.hidden = false;
     } else {
@@ -702,9 +702,9 @@
         }
         showInlineError(els.submitError, tr(
           'contribute.authoring.submit_error_no_key',
-          'The shared project key is unavailable. Paste your own OpenAI API key in the panel above (it stays in this browser) and try again.'
+          'The shared project key is unavailable. Paste your own OpenAI API key in the panel above and try again. The key stays in this browser.'
         ));
-        if (window.console) console.warn('[contribute] no llm key available — opened BYO panel');
+        if (window.console) console.warn('[contribute] no llm key available: opened BYO panel');
         return;
       }
 
@@ -718,13 +718,13 @@
         if (window.console) console.error('[contribute] describe failed:', err);
         return;
       }
-      var msg = tr('contribute.authoring.submit_error_generic', 'Could not start a session. Please try again.');
+      var msg = tr('contribute.authoring.submit_error_generic', 'Could not start a session. Try again.');
       if (errCode === 'rate_limited' || (err && err.status === 429)) {
-        msg = tr('contribute.authoring.submit_error_rate_limited', "You're sending requests faster than the server can process. Wait a moment and try again.");
+        msg = tr('contribute.authoring.submit_error_rate_limited', 'You are sending requests faster than the server can process them. Wait a moment and try again.');
       } else if (errCode === 'injection_rejected') {
-        msg = tr('contribute.authoring.submit_error_injection_rejected', "We didn't interpret this as a sign description. Please describe only the sign itself.");
+        msg = tr('contribute.authoring.submit_error_injection_rejected', 'This text was not read as a description of a sign. Describe only the sign itself.');
       } else if (err && err.status === 422) {
-        msg = tr('contribute.authoring.submit_error_language_unsupported', 'This language is not yet enabled on the server. Please pick another.');
+        msg = tr('contribute.authoring.submit_error_language_unsupported', 'This language is not yet enabled on the server. Pick another language.');
       }
       showInlineError(els.submitError, msg);
       if (window.console) console.error('[contribute] createSession failed:', err);
@@ -1108,8 +1108,8 @@
     var langLabel = lang ? lang.toUpperCase() : '';
     var shortId = stashed.sessionId.slice(0, 8);
     els.resumeBannerBody.textContent = glossLabel
-      ? 'You have an unfinished draft for "' + glossLabel + '" in ' + langLabel + '. Resume it, or start fresh?'
-      : 'You have an unfinished session (' + shortId + ') from earlier. Resume it, or start fresh?';
+      ? 'You have an unfinished draft for "' + glossLabel + '" in ' + langLabel + '. You can resume it or start a new one.'
+      : 'You have an unfinished session (' + shortId + ') from earlier. You can resume it or start a new one.';
     els.resumeBanner.hidden = false;
   }
 
@@ -1184,7 +1184,7 @@
         var emailEl = document.getElementById('contributePausedEmail');
         var reason = typeof data.pause_reason === 'string' && data.pause_reason
           ? data.pause_reason
-          : tr('contribute.paused.body', 'Contributions are paused while we seat reviewers. Email the governance address below to be notified when the queue opens.');
+          : tr('contribute.paused.body', 'Contributions are paused while reviewers are being appointed. Email the governance address below to be told when the queue opens.');
         if (bodyEl) bodyEl.textContent = reason;
         if (emailEl && typeof data.governance_email === 'string' && data.governance_email) {
           emailEl.textContent = data.governance_email;

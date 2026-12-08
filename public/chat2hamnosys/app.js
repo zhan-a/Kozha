@@ -218,6 +218,10 @@
 
   function setStatus(text) {
     dom.statusText().textContent = text;
+    // The spinner means work is in progress, and those messages end in
+    // an ellipsis. A message that reports a result (a failure, a missing
+    // field) is shown without it.
+    dom.statusBanner.classList.toggle('is-static', !/(…|\.\.\.)$/.test(String(text)));
     dom.statusBanner.hidden = false;
   }
   function clearStatus() { dom.statusBanner.hidden = true; }
@@ -280,7 +284,7 @@
       const groupLabels = {
         primary:     'Established',
         established: 'Established',
-        rare:        'Rare / emerging — first contributors welcome',
+        rare:        'Rare or emerging, first contributors welcome',
       };
       const seen = new Set();
       Object.keys(buckets).forEach((groupKey) => {
@@ -318,7 +322,7 @@
     opt.value = lang.code;
     const label = (lang.english_name || lang.name || lang.code);
     const tag = lang.data_completeness === 'seed' ? ' (seed)' : '';
-    opt.textContent = lang.code.toUpperCase() + ' — ' + label + tag;
+    opt.textContent = lang.code.toUpperCase() + ': ' + label + tag;
     if (lang.data_completeness) opt.dataset.completeness = lang.data_completeness;
     return opt;
   }
@@ -327,7 +331,7 @@
     if (!dom.languageHint || !dom.languageSelect) return;
     const opt = dom.languageSelect.options[dom.languageSelect.selectedIndex];
     if (opt && opt.dataset.completeness === 'seed') {
-      dom.languageHint.textContent = 'Seed language — no Deaf reviewers assigned yet. Drafts are saved but cannot be exported until a qualified reviewer is onboarded.';
+      dom.languageHint.textContent = 'Seed language. No Deaf reviewers are assigned yet. Drafts are saved but cannot be exported until a qualified reviewer is onboarded.';
     } else {
       dom.languageHint.textContent = '';
     }
@@ -392,7 +396,7 @@
   function applyEnvelope(env) {
     state.envelope = env;
     dom.sessionMeta.textContent =
-      `Session ${env.session_id.slice(0, 8)} · ${env.sign_language.toUpperCase()} · state: ${env.state}`;
+      `Session ${env.session_id.slice(0, 8)}, ${env.sign_language.toUpperCase()}, state: ${env.state}`;
     renderChat();
     renderInspector();
     renderPreview();
@@ -418,7 +422,7 @@
     if (env.state === 'awaiting_description') {
       dom.chatLabel.textContent = 'Describe the sign';
       dom.chatHint.textContent =
-        'Plain English. Mention handshape, location, palm orientation, and movement.';
+        'Write in plain English. Mention the handshape, location, palm orientation and movement.';
       dom.chatInput.placeholder = "It's signed near the temple, flat hand, moves down to the chest…";
     } else if (env.state === 'clarifying') {
       dom.chatLabel.textContent = 'Answer a clarification or refine the description';
@@ -435,7 +439,7 @@
       dom.chatLabel.textContent = 'Session ended';
       dom.chatHint.textContent =
         env.state === 'finalized'
-          ? 'Sign saved as a draft entry. Awaiting Deaf review.'
+          ? 'Sign saved as a draft entry. It is awaiting Deaf review.'
           : 'Session abandoned.';
       dom.chatInput.placeholder = '';
     }
@@ -460,7 +464,7 @@
     }
 
     if (env.state === 'finalized') {
-      appendSystem('Sign accepted as draft entry — awaiting Deaf review.');
+      appendSystem('Sign accepted as a draft entry. It is awaiting Deaf review.');
     }
 
     dom.chatLog.scrollTop = dom.chatLog.scrollHeight;
@@ -491,7 +495,7 @@
       case 'described':
         appendMessage({ role: 'user', author: 'You', time: t, body: event.prose });
         if (event.gaps_found > 0) {
-          appendSystem(`Parsed — ${event.gaps_found} clarification${event.gaps_found === 1 ? '' : 's'} needed.`);
+          appendSystem(`Description parsed. ${event.gaps_found} clarification${event.gaps_found === 1 ? '' : 's'} needed.`);
         }
         break;
       case 'clarification_asked':
@@ -525,15 +529,18 @@
           });
         }
         break;
-      case 'correction_requested':
+      case 'correction_requested': {
+        const target = [];
+        if (event.target_region) target.push(`region: ${event.target_region}`);
+        if (event.target_time_ms != null) target.push(`${event.target_time_ms} ms`);
         appendMessage({
           role: 'user',
           author: 'You',
           time: t,
-          body: event.raw_text + (event.target_region ? ` — region: ${event.target_region}` : '')
-                              + (event.target_time_ms != null ? ` — ${event.target_time_ms} ms` : ''),
+          body: event.raw_text + (target.length ? ` (${target.join(', ')})` : ''),
         });
         break;
+      }
       case 'correction_applied':
         appendMessage({
           role: 'assistant',
@@ -566,7 +573,7 @@
     if (q.allow_freeform) {
       const note = document.createElement('span');
       note.className = 'msg-opt freeform';
-      note.textContent = 'or type your own answer below';
+      note.textContent = 'Or type your own answer below.';
       note.setAttribute('aria-hidden', 'true');
       actions.push(note);
     }
@@ -606,17 +613,17 @@
       const isPending = pendingFor(field) != null;
 
       let badgeClass, badgeText;
-      if (isGap || isPending) { badgeClass = 'gap'; badgeText = 'gap'; }
-      else if (filled && isClarified) { badgeClass = 'confirmed'; badgeText = 'confirmed'; }
-      else if (filled) { badgeClass = 'inferred'; badgeText = 'inferred'; }
-      else { badgeClass = 'gap'; badgeText = 'empty'; }
+      if (isGap || isPending) { badgeClass = 'gap'; badgeText = 'Gap'; }
+      else if (filled && isClarified) { badgeClass = 'confirmed'; badgeText = 'Confirmed'; }
+      else if (filled) { badgeClass = 'inferred'; badgeText = 'Inferred'; }
+      else { badgeClass = 'gap'; badgeText = 'Empty'; }
 
       const row = dom.tplInspectorRow.content.firstElementChild.cloneNode(true);
       const btn = row.querySelector('.ip-row-btn');
       btn.querySelector('.ip-name').textContent = label;
       const valueEl = btn.querySelector('.ip-value');
       const displayValue = formatSlotValue(value, isMovement);
-      valueEl.textContent = displayValue || '—';
+      valueEl.textContent = displayValue || 'Not set';
       if (!displayValue) valueEl.classList.add('empty');
       const badge = btn.querySelector('.ip-badge');
       badge.classList.add(badgeClass);
@@ -640,8 +647,8 @@
       if (!Array.isArray(value) || !value.length) return '';
       return value.map((seg) => {
         const parts = [seg.path, seg.size_mod, seg.speed_mod, seg.repeat].filter(Boolean);
-        return parts.join(' · ');
-      }).join(' → ');
+        return parts.join(', ');
+      }).join('; then ');
     }
     return value || '';
   }
@@ -701,7 +708,7 @@
       enablePlaybackControls(true, /* timelineDisabled */ true);
       if (state.cwasaFailed) {
         renderSnapshotFallback();
-        setPreviewStatus({ state: 'unavailable', text: 'Avatar unavailable — showing snapshot' });
+        setPreviewStatus({ state: 'unavailable', text: 'Avatar unavailable, showing snapshot' });
       } else {
         if (dom.snapshotFallback) dom.snapshotFallback.hidden = true;
         dom.cwasaMount.hidden = false;
@@ -720,7 +727,7 @@
           }
         });
       }
-      dom.timelineLabel.textContent = preview.message || 'no timeline (server-side render unavailable)';
+      dom.timelineLabel.textContent = preview.message || 'No timeline (server-side render unavailable)';
     } else {
       dom.previewVideo.hidden = true;
       dom.cwasaMount.hidden = true;
@@ -816,7 +823,7 @@
         markCWASAReady();
         return;
       }
-      console.warn('[chat2hamnosys] CWASA did not become visible within ' + CWASA_FALLBACK_MS + 'ms — falling back to snapshot card.');
+      console.warn('[chat2hamnosys] CWASA did not become visible within ' + CWASA_FALLBACK_MS + 'ms. Falling back to snapshot card.');
       swapToSnapshotFallback();
     }, CWASA_FALLBACK_MS);
   }
@@ -849,7 +856,7 @@
     return new Promise((resolve) => {
       awaitCWASAGlobal((ok) => {
         if (!ok) {
-          console.warn('[chat2hamnosys] CWASA bundle never resolved — falling back.');
+          console.warn('[chat2hamnosys] CWASA bundle never resolved. Falling back.');
           swapToSnapshotFallback();
           resolve();
           return;
@@ -920,7 +927,7 @@
     }
     if (dom.cwasaMount) dom.cwasaMount.hidden = true;
     renderSnapshotFallback();
-    setPreviewStatus({ state: 'unavailable', text: 'Avatar unavailable — showing snapshot' });
+    setPreviewStatus({ state: 'unavailable', text: 'Avatar unavailable, showing snapshot' });
   }
 
   function renderSnapshotFallback() {
@@ -938,7 +945,7 @@
     if (dom.snapshotFallbackGloss) {
       const lang = (env && env.sign_language) ? env.sign_language.toUpperCase() : '';
       const gloss = (env && env.gloss) ? env.gloss : '';
-      dom.snapshotFallbackGloss.textContent = lang && gloss ? `${lang} · ${gloss}` : gloss || lang;
+      dom.snapshotFallbackGloss.textContent = lang && gloss ? `${gloss} (${lang})` : gloss || lang;
     }
     if (dom.snapshotFallbackGlyphs) {
       dom.snapshotFallbackGlyphs.textContent = extractHamGlyphs(sigml);
@@ -1027,10 +1034,10 @@
     }
     if (dom.previewVideo.paused) {
       dom.previewVideo.play();
-      dom.playBtn.textContent = '⏸ Pause';
+      dom.playBtn.textContent = 'Pause';
     } else {
       dom.previewVideo.pause();
-      dom.playBtn.textContent = '▶ Play';
+      dom.playBtn.textContent = 'Play';
     }
   }
 
@@ -1038,7 +1045,7 @@
     state.isLooping = !state.isLooping;
     dom.previewVideo.loop = state.isLooping;
     dom.loopBtn.setAttribute('aria-pressed', String(state.isLooping));
-    dom.loopBtn.textContent = state.isLooping ? '↻ Looping' : '↻ Loop';
+    dom.loopBtn.textContent = state.isLooping ? 'Looping' : 'Loop';
   }
 
   function onTimelineInput() {
@@ -1087,7 +1094,7 @@
       poly.setAttribute('points', api.polygonAttr(region.points));
       poly.setAttribute('tabindex', '0');
       poly.setAttribute('role', 'button');
-      poly.setAttribute('aria-label', `${region.label} — click to target a correction`);
+      poly.setAttribute('aria-label', `${region.label}. Click to target a correction.`);
       dom.regionOverlay.appendChild(poly);
 
       if (DEBUG_MODE) {
@@ -1111,7 +1118,7 @@
     dom.regionSelect.innerHTML = '';
     const blank = document.createElement('option');
     blank.value = '';
-    blank.textContent = '—';
+    blank.textContent = 'Choose a region';
     dom.regionSelect.appendChild(blank);
     for (const region of api.REGIONS) {
       const opt = document.createElement('option');
@@ -1300,16 +1307,16 @@
       return;
     }
     const parts = [];
-    if (state.selectedRegion) parts.push(`region: ${state.selectedRegion.regionId}`);
-    if (state.selectedTimeMs != null) parts.push(`@ ${state.selectedTimeMs} ms`);
+    if (state.selectedRegion) parts.push(`region ${state.selectedRegion.regionId}`);
+    if (state.selectedTimeMs != null) parts.push(`at ${state.selectedTimeMs} ms`);
     dom.correctionCtx.hidden = false;
     dom.correctionCtx.innerHTML = '';
     const span = document.createElement('span');
-    span.textContent = `Correction target — ${parts.join(', ')}`;
+    span.textContent = `Correction target: ${parts.join(', ')}`;
     const clear = document.createElement('button');
     clear.type = 'button';
     clear.className = 'clear';
-    clear.textContent = 'clear';
+    clear.textContent = 'Clear';
     clear.setAttribute('aria-label', 'Clear correction target');
     clear.addEventListener('click', () => {
       state.selectedRegion = null;
@@ -1335,7 +1342,7 @@
       const gloss = (dom.glossInput.value || '').trim().toUpperCase();
       if (!gloss) {
         dom.glossInput.focus();
-        setStatus('Sign name (gloss) is required before describing.');
+        setStatus('Enter a sign name (gloss) before you describe the sign.');
         return;
       }
       await sendDescribe(text, gloss);

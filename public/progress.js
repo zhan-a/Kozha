@@ -1,39 +1,38 @@
 /* ---------------------------------------------------------------------
- * /progress page — renders the precomputed snapshot.
+ * /progress page: renders the precomputed snapshot.
  *
  * Loads /progress_snapshot.json (produced by server/progress_snapshot.py
  * in the deploy step) and renders:
  *
- *   1. Top-line stat cards (with reviewed-share meter on the
- *      "Deaf-native-reviewed signs" card)
- *   2. "Help wanted" coverage-gap chips that deep-link into
+ *   1. The totals table, with the reviewed share under the reviewed
+ *      count
+ *   2. "Help wanted" word links to
  *      /contribute.html?lang=<code>&gloss=<word>
- *   3. Sortable + filterable per-language table (desktop) /
- *      card list (mobile), with an inline reviewed-share bar
+ *   3. The sortable and filterable per-language table (wide screens)
+ *      and the per-language list (narrow screens), with a reviewed
+ *      share bar
  *
- * Honest-reporting contract: when a field is null in the snapshot, the
- * UI renders the em-dash ("—"). We never fabricate a zero for a
- * genuinely unknown value.
+ * When a field is null in the snapshot, the UI shows the DASH
+ * placeholder below (the usual mark for a missing value in a table).
+ * An unknown value is never shown as zero.
  *
- * Removed (2026-04-24): "Growth over time" SVG chart and
- * "Recent validations" feed. Both produced low signal-per-pixel and
- * pulled the eye away from the actionable Help-wanted + per-language
- * tables. The snapshot still ships ``progress_series`` and
- * ``recent_activity`` for tooling that wants them.
+ * Removed (2026-04-24): the "Growth over time" SVG chart and the
+ * "Recent validations" feed. The snapshot still ships
+ * ``progress_series`` and ``recent_activity`` for tooling that wants
+ * them.
  * ------------------------------------------------------------------ */
 (function () {
   'use strict';
 
   var SNAPSHOT_URL = '/progress_snapshot.json';
-  var DASH = '—';
+  var DASH = 'n/a';
   var state = {
     snapshot: null,
     sort: { key: 'total', direction: 'desc' },
     filter: '',
   };
 
-  // Keep the DOM targets in one lookup — cleaner than scattering
-  // document.getElementById calls throughout the render functions.
+  // All DOM targets in one lookup.
   var els = {
     generated:       document.getElementById('progressGenerated'),
     statSigns:       document.querySelector('[data-field="signs"]'),
@@ -100,17 +99,15 @@
       el.classList.toggle('is-empty', value === null || value === undefined);
     });
 
-    // Reviewed-share meter on the "Deaf-native-reviewed signs" card.
-    // Shows reviewed / total as a horizontal bar so a glance reads
-    // "we're at X% of the corpus reviewed" — far more useful than
-    // two raw counts the reader has to mentally divide.
+    // Reviewed share under the reviewed count: reviewed / total as a
+    // bar, with the percentage written out next to it.
     if (els.reviewedMeter && els.reviewedMeterBar && els.reviewedMeterPct) {
       var reviewed = totals && totals.reviewed;
       var total = totals && totals.signs;
       if (typeof reviewed === 'number' && typeof total === 'number' && total > 0) {
         var pct = Math.max(0, Math.min(100, (reviewed / total) * 100));
         els.reviewedMeterBar.style.width = pct.toFixed(1) + '%';
-        els.reviewedMeterPct.textContent = pct.toFixed(1) + '% of corpus';
+        els.reviewedMeterPct.textContent = pct.toFixed(1) + '% of all signs';
         els.reviewedMeter.hidden = false;
       } else {
         els.reviewedMeter.hidden = true;
@@ -122,8 +119,7 @@
 
   // Each per-language row links into the /credits page via an anchor.
   // The anchor ids on /credits mirror the language code (e.g. #pjm, #dgs),
-  // so the progress dashboard can deep-link the reader straight to the
-  // full citation rather than forcing a scroll-hunt through the page.
+  // so the progress dashboard can link straight to the full citation.
   // 'alphabet' and any unknown kind route to the top of /credits rather
   // than inventing a missing anchor.
   var CREDITS_ANCHORS = {
@@ -155,12 +151,11 @@
   function renderReviewedCell(lang) {
     if (lang.partial_data) {
       return '<span class="progress-partial" title="'
-        + escapeHtml('Review metadata is incomplete for this language; the reviewed count cannot be computed reliably.')
-        + '">partial data</span>';
+        + escapeHtml('Review metadata is incomplete for this language. The reviewed count cannot be computed reliably.')
+        + '">Partial data</span>';
     }
-    // Number + inline share bar so a glance answers "how complete is
-    // the review pass?" without the reader doing arithmetic. Falls
-    // back to bare number when total is unknown or zero.
+    // Number, share and a bar. Falls back to the bare number when the
+    // total is unknown or zero.
     var reviewed = lang.reviewed;
     var total = lang.total;
     var num = fmtNum(reviewed);
@@ -190,10 +185,6 @@
     var status = lang.alphabet || 'unknown';
     var present = lang.alphabet_present;
     var expected = lang.alphabet_expected;
-    var glyph = status === 'full' ? '✓'
-              : status === 'partial' ? '—'
-              : status === 'none' ? '✗'
-              : DASH;
     var label = status === 'full' ? 'Complete'
               : status === 'partial' ? 'Partial'
               : status === 'none' ? 'None'
@@ -204,7 +195,6 @@
         + present + '/' + expected + ')</span>';
     }
     return '<span class="progress-alphabet-badge is-' + escapeHtml(status) + '">'
-      + '<span aria-hidden="true">' + glyph + '</span>'
       + escapeHtml(label) + extra
       + '</span>';
   }
@@ -308,7 +298,7 @@
       return;
     }
     els.cards.innerHTML = langs.map(function (lang) {
-      return '<article class="progress-card kz-card" aria-label="' + escapeHtml(lang.name) + ' coverage">'
+      return '<article class="progress-card" aria-label="' + escapeHtml(lang.name) + ' coverage">'
         + '<div class="progress-card-head">'
           + '<h3 class="progress-card-title">' + escapeHtml(lang.name) + '</h3>'
           + '<span class="progress-card-code">' + escapeHtml(lang.code) + '</span>'
@@ -318,7 +308,7 @@
           + '<div class="progress-card-row"><span class="progress-card-row-label">Reviewed</span><span class="progress-card-row-value">' + renderReviewedCell(lang) + '</span></div>'
           + '<div class="progress-card-row"><span class="progress-card-row-label">Community pending</span><span class="progress-card-row-value">' + renderCommunityCell(lang) + '</span></div>'
           + '<div class="progress-card-row"><span class="progress-card-row-label">Alphabet</span><span class="progress-card-row-value">' + renderAlphabetCell(lang) + '</span></div>'
-          + '<div class="progress-card-row"><span class="progress-card-row-label">Top-500 English</span><span class="progress-card-row-value">' + renderTop500Cell(lang) + '</span></div>'
+          + '<div class="progress-card-row"><span class="progress-card-row-label">Top-500 English words</span><span class="progress-card-row-value">' + renderTop500Cell(lang) + '</span></div>'
           + '<div class="progress-card-row"><span class="progress-card-row-label">Last updated</span><span class="progress-card-row-value">' + escapeHtml(fmtDate(lang.last_updated)) + '</span></div>'
           + '<div class="progress-card-source">' + renderSourceCell(lang) + '</div>'
         + '</div>'
@@ -353,8 +343,8 @@
           state.sort.direction = state.sort.direction === 'asc' ? 'desc' : 'asc';
         } else {
           state.sort.key = key;
-          // Numeric columns default descending (show "the most" first);
-          // alphabetical columns default ascending (A→Z).
+          // Numeric columns default to descending (largest first).
+          // Text columns default to ascending (A to Z).
           state.sort.direction = (key === 'name' || key === 'source' || key === 'updated') ? 'asc' : 'desc';
         }
         updateSortIndicators();
@@ -394,7 +384,7 @@
   function renderHelp(list, words, targetLang) {
     if (!list) return;
     if (!Array.isArray(words) || words.length === 0) {
-      list.innerHTML = '<li class="progress-help-done">All caught up. Every common word has coverage here.</li>';
+      list.innerHTML = '<li class="progress-help-done">Every common word has coverage in this language.</li>';
       return;
     }
     list.innerHTML = words.map(function (word) {

@@ -200,12 +200,8 @@
 
     var whenStr = formatDate(entry.addedAt);
     if (whenStr) {
-      var sep = document.createElement('span');
-      sep.setAttribute('aria-hidden', 'true');
-      sep.textContent = ' · ';
-      meta.appendChild(sep);
       var whenEl = document.createElement('span');
-      whenEl.textContent = tr('me.row_submitted_prefix', 'submitted {{date}}', { date: whenStr });
+      whenEl.textContent = tr('me.row_submitted_prefix', 'Submitted {{date}}', { date: whenStr });
       meta.appendChild(whenEl);
     }
 
@@ -245,7 +241,7 @@
   function onClear() {
     var confirmed = window.confirm(tr(
       'me.clear_confirm',
-      'Clear the list of submissions in this browser? The submissions themselves are not deleted; each permanent status URL continues to work.'
+      'Clear the list of submissions in this browser? The submissions are not deleted. Each permanent status URL still works.'
     ));
     if (!confirmed) return;
     writeHistory([]);

@@ -4,15 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light" />
-  <title>Kozha — Sign Authoring</title>
+  <title>Sign authoring | Kozha</title>
   <meta name="description" content="Authoring tool for Deaf signers and SL linguists to draft new HamNoSys sign entries via guided conversation." />
   <link rel="icon" href="/favicon.ico" sizes="any" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="/chat2hamnosys/styles.css" />
+  <link rel="stylesheet" href="/styles/tokens.css?v=20261207" />
+  <link rel="stylesheet" href="/styles/components.css?v=20261207" />
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/chat2hamnosys/styles.css?v=20261207" />
   <link rel="stylesheet" href="/cwa/cwasa.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Snapshot the browser's native WebAssembly object BEFORE allcsa.js
@@ -29,8 +28,8 @@
 
   <!-- CWASA avatar bundle is ~4.6 MB. Inject only on first user intent
        so cold loads don't block first paint. The chat2hamnosys boot
-       fires `bridgn:cwasa-warmup` once the session is created — see
-       app.js — so the user does not have to interact twice (chat to
+       fires `bridgn:cwasa-warmup` once the session is created (see
+       app.js), so the user does not have to interact twice (chat to
        create the session, then click the page to wake the avatar). -->
   <script>
     (function () {
@@ -57,21 +56,20 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#chat-input">Skip to chat input</a>
+  <a class="skip-link" href="#chatInput">Skip to chat input</a>
 
   <header class="topbar" role="banner">
-    <a class="brand" href="/">Kozha<span class="brand-tag">authoring</span></a>
+    <a class="brand" href="/">Kozha <span class="brand-tag">Sign authoring</span></a>
 
     <nav class="topbar-controls" aria-label="Display options">
       <button id="hcToggle" type="button" class="ctl" aria-pressed="false">
-        <span aria-hidden="true">◐</span>
         <span class="ctl-label">High contrast</span>
       </button>
       <div class="ctl-group" role="group" aria-label="Font size">
         <button id="fontDown" type="button" class="ctl" aria-label="Decrease font size">A−</button>
         <button id="fontUp" type="button" class="ctl" aria-label="Increase font size">A+</button>
       </div>
-      <a class="ctl ctl-link" href="/app.html">← Translator</a>
+      <a class="ctl ctl-link" href="/app.html">Translator</a>
     </nav>
   </header>
 
@@ -88,11 +86,11 @@
         <p class="panel-sub" id="sessionMeta">No session yet</p>
         <!-- Sign-language picker. Populated from /contribute-languages.json
              on boot so adding a new language only requires a JSON edit.
-             Locked once a session is created — change-language ⇒ new session. -->
+             Locked once a session is created. A new language needs a new session. -->
         <div class="lang-select-row">
           <label for="signLanguageSelect" class="lang-select-label">Sign language</label>
           <select id="signLanguageSelect" class="lang-select" aria-describedby="signLanguageHint">
-            <option value="bsl">BSL — British Sign Language</option>
+            <option value="bsl">BSL: British Sign Language</option>
           </select>
           <p id="signLanguageHint" class="lang-select-hint" aria-live="polite"></p>
         </div>
@@ -113,7 +111,7 @@
             aria-describedby="glossHint"
             required
           />
-          <p id="glossHint" class="chat-hint">Short uppercase token. Used as the lookup key for the finalized sign entry.</p>
+          <p id="glossHint" class="chat-hint">A short gloss in capital letters. It is the lookup key for the finalized sign entry.</p>
         </div>
 
         <label for="chatInput" id="chatInputLabel" class="chat-form-label">
@@ -129,7 +127,7 @@
         ></textarea>
         <div class="chat-form-row">
           <p id="chatHint" class="chat-hint">
-            Plain English. Mention handshape, location, palm orientation, and movement.
+            Write in plain English. Mention the handshape, location, palm orientation and movement.
           </p>
           <div class="chat-form-actions">
             <button type="button" id="rejectBtn" class="btn btn-ghost" hidden>Reject</button>
@@ -150,9 +148,9 @@
         </p>
       </header>
 
-      <div class="preview-stage">
-        <!-- Status chip mirrors session/avatar state — Idle / Loading
-             avatar… / Playing <gloss> / Awaiting reviewer / Avatar
+      <div class="preview-stage" tabindex="0" role="region" aria-label="Avatar preview stage">
+        <!-- Status chip mirrors session/avatar state: Idle, Loading
+             avatar, Playing <gloss>, Awaiting reviewer, Avatar
              unavailable. Owned by app.js setPreviewStatus(). -->
         <div id="previewStatus" class="preview-status" data-state="idle" role="status" aria-live="polite">
           <span class="preview-status-dot" aria-hidden="true"></span>
@@ -178,7 +176,7 @@
             <div class="CWASAGUI av0" style="display:none"></div>
           </div>
 
-          <!-- Pattern B (prompt 03) snapshot fallback — shown when CWASA
+          <!-- Pattern B (prompt 03) snapshot fallback, shown when CWASA
                doesn't reach ready within the 6 s deadline. Owned by
                app.js renderSnapshotFallback(). -->
           <div id="snapshotFallback" class="snapshot-fallback preview-slot" hidden>
@@ -207,11 +205,11 @@
             viewBox="0 0 100 120"
             preserveAspectRatio="none"
             role="group"
-            aria-label="Body regions — click to target a correction"
+            aria-label="Body regions. Click one to target a correction."
             hidden
           ></svg>
 
-          <!-- Correction popover — anchored to the last click. Hidden
+          <!-- Correction popover, anchored to the last click. Hidden
                until a region is picked (by click or keyboard). -->
           <div
             id="regionPopover"
@@ -227,7 +225,7 @@
                 id="regionPopoverClose"
                 class="region-popover-close"
                 aria-label="Close popover"
-              >×</button>
+              >Close</button>
             </header>
             <label for="regionPopoverInput" class="region-popover-label">
               What should change here?
@@ -253,7 +251,7 @@
             type="button"
             class="btn btn-ghost btn-tiny"
             disabled
-            title="Sign-language video of this caption — coming soon"
+            title="Sign language video of this caption (coming soon)"
             aria-label="View caption in sign language (coming soon)"
           >
             View in sign language
@@ -261,8 +259,8 @@
         </div>
 
         <div class="preview-controls" role="group" aria-label="Playback controls">
-          <button id="playBtn" type="button" class="btn" aria-label="Play or pause" disabled>▶ Play</button>
-          <button id="loopBtn" type="button" class="btn" aria-pressed="false" aria-label="Toggle loop" disabled>↻ Loop</button>
+          <button id="playBtn" type="button" class="btn" aria-label="Play or pause" disabled>Play</button>
+          <button id="loopBtn" type="button" class="btn" aria-pressed="false" aria-label="Toggle loop" disabled>Loop</button>
 
           <label class="timeline-wrap" for="timeline">
             <span class="visually-hidden">Timeline</span>
@@ -287,7 +285,7 @@
         <div class="region-select-row" role="group" aria-label="Keyboard region picker">
           <label for="regionSelect" class="region-select-label">Select region</label>
           <select id="regionSelect" class="region-select" disabled>
-            <option value="">—</option>
+            <option value="">Choose a region</option>
           </select>
           <button
             type="button"
@@ -304,7 +302,7 @@
     </section>
 
     <!-- RIGHT (desktop) / TOP (mobile): parameters / status column.
-         On screens ≥ 1024 px this is the third column. On tablet and
+         On screens 1024 px and wider this is the third column. On tablet and
          mobile it folds into a collapsible disclosure so the chat and
          avatar get the available real estate. -->
     <section class="panel panel-inspect" data-panel="inspect" aria-labelledby="inspectHead">
@@ -324,9 +322,9 @@
         <ul class="inspector-list" id="inspectorList" hidden></ul>
 
         <div class="inspector-legend" aria-hidden="true">
-          <span class="badge confirmed">confirmed</span>
-          <span class="badge inferred">inferred</span>
-          <span class="badge gap">gap</span>
+          <span class="badge confirmed">Confirmed</span>
+          <span class="badge inferred">Inferred</span>
+          <span class="badge gap">Gap</span>
         </div>
       </div>
     </section>
@@ -360,7 +358,7 @@
     </li>
   </template>
 
-  <script src="/chat2hamnosys/avatar/region_map.js" defer></script>
-  <script src="/chat2hamnosys/app.js" defer></script>
+  <script src="/chat2hamnosys/avatar/region_map.js?v=20261207" defer></script>
+  <script src="/chat2hamnosys/app.js?v=20261207" defer></script>
 </body>
 </html>

@@ -185,11 +185,11 @@
 
     setItem('gloss',
       !!snap.gloss,
-      hasSession && !snap.gloss ? 'gloss not set yet' : '');
+      hasSession && !snap.gloss ? 'Gloss not set yet' : '');
 
     setItem('language',
       !!snap.language,
-      hasSession && !snap.language ? 'language not set' : '');
+      hasSession && !snap.language ? 'Language not set' : '');
 
     setItem('description',
       hasSession && !!DESCRIPTION_DONE_STATES[snap.sessionState]);
@@ -361,13 +361,13 @@
     if (status === STATUS_PENDING) {
       els.confirmBody.textContent = tr(
         'contribute.confirmation.body_pending',
-        'Your draft is now in the review queue for {{language}}. The typical review time is 3 days. You can return to this URL any time to check status.',
+        'Your draft is now in the review queue for {{language}}. Review usually takes 3 days. You can come back to this URL at any time to check the status.',
         { language: lang }
       );
     } else {
       els.confirmBody.textContent = tr(
         'contribute.confirmation.body_draft',
-        'Your draft is saved. {{language}} does not yet have Deaf reviewers assigned, so review is on hold. If a reviewer is added, we will update the status here. You can return to this URL any time.',
+        'Your draft is saved. {{language}} has no Deaf reviewers assigned yet, so review is on hold. If a reviewer is added, we will update the status here. You can come back to this URL at any time.',
         { language: lang }
       );
     }

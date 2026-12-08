@@ -1,34 +1,37 @@
 /* ---------------------------------------------------------------------
  * /progress page styles
  *
- * Uses the shared --kozha-* tokens and .kz-* components from
- * styles/tokens.css + styles/components.css. Nothing here reaches
- * outside the token set — if a value feels off, it should be fixed in
- * the token first.
+ * Built on the --kozha-* tokens and .kz-* classes in styles/tokens.css
+ * and styles/components.css (see docs/polish/02-design-system.md).
+ * Every value here is a token.
  *
- * Layout strategy: table on desktop, card-per-language list below 768px
- * (the table is visible=false, cards visible=true). JS flips the
- * `hidden` attribute + `aria-hidden` so assistive tech sees exactly
- * one representation at a time.
+ * The page is data, so it is set like a paper: tables with a rule above
+ * the header, a rule below it and one at the foot, hairlines between
+ * rows, tabular numbers, and flat bars (accent value on a paper-3
+ * track).
+ *
+ * Layout: the language table on wide screens, a list with one entry per
+ * language below 769px. CSS decides which of the two is shown.
  * ------------------------------------------------------------------ */
 
-/* Box-sizing reset only — universal "padding: 0" wiped the unified
+/* Box-sizing reset only. A universal "padding: 0" would wipe the
    .kz-header padding (components.css uses :where() for zero
-   specificity). Element-typed resets keep the design-system rules
-   intact across every sub-page. */
+   specificity). */
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote {
   margin: 0;
 }
 ul, ol { padding-left: 0; list-style: none; }
-
-html { scroll-behavior: smooth; }
+/* The element reset above zeroes these margins; restore the values that
+   components.css gives on every page. */
+.progress-main .kz-breadcrumbs { margin-bottom: var(--kozha-space-4); }
+.kz-footer__col-title { margin-bottom: var(--kozha-space-3); }
 
 body.progress-body {
   font-family: var(--kozha-font-sans);
   background: var(--kozha-color-paper);
   color: var(--kozha-color-ink);
-  line-height: 1.5;
+  line-height: var(--kozha-leading-normal);
   min-height: 100vh;
 }
 
@@ -37,92 +40,33 @@ body.progress-body {
 .skip-link {
   position: absolute;
   top: -100%;
-  left: 16px;
-  background: var(--kozha-color-accent);
-  color: var(--kozha-color-white);
-  padding: 8px 16px;
+  left: var(--kozha-space-4);
+  background: var(--kozha-color-ink);
+  color: var(--kozha-color-on-accent);
+  padding: var(--kozha-space-2) var(--kozha-space-4);
   border-radius: var(--kozha-radius-sm);
   font-size: var(--kozha-text-body);
-  font-weight: var(--kozha-weight-semibold);
+  font-weight: var(--kozha-weight-medium);
   z-index: var(--kozha-z-skip);
   text-decoration: none;
 }
-.skip-link:focus { top: 8px; }
-
-/* ===== Nav (mirrors index.html shape; the .kz-header token-driven
- *       base handles positioning, backdrop, and hairline border) ===== */
-
-.kz-header .nav-logo {
-  font-family: var(--kozha-font-serif);
-  font-size: var(--kozha-text-step-title);
-  color: var(--kozha-color-ink);
-  text-decoration: none;
-  letter-spacing: var(--kozha-tracking-tight);
-}
-.kz-header .nav-logo span { color: var(--kozha-color-accent); }
-
-.kz-header .nav-links {
-  display: flex;
-  gap: var(--kozha-space-8);
-  list-style: none;
-}
-
-.kz-header .nav-links .is-active {
-  color: var(--kozha-color-accent);
-}
-
-.kz-header .nav-cta { display: flex; gap: var(--kozha-space-2); align-items: center; }
-.kz-header .btn-primary {
-  font-family: var(--kozha-font-sans);
-  font-size: var(--kozha-text-body);
-  font-weight: var(--kozha-weight-semibold);
-  color: var(--kozha-color-white);
-  background: var(--kozha-color-accent);
-  border: none;
-  border-radius: var(--kozha-radius-sm);
-  padding: 10px 18px;
-  cursor: pointer;
-  text-decoration: none;
-  transition: background var(--kozha-duration-slow),
-              box-shadow var(--kozha-duration-slow),
-              transform var(--kozha-duration-slow);
-}
-.kz-header .btn-primary:hover {
-  background: var(--kozha-color-accent-hover);
-  transform: translateY(-1px);
-  box-shadow: var(--kozha-shadow-btn-hover-sm);
-}
-.kz-header .nav-hamburger {
-  display: none;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: var(--kozha-space-2);
-  margin-right: calc(-1 * var(--kozha-space-2));
-  color: var(--kozha-color-ink-2);
-}
+.skip-link:focus { top: var(--kozha-space-2); }
 
 /* ===== Main layout ===== */
 
 .progress-main {
   max-width: var(--kozha-layout-page-max);
   margin: 0 auto;
-  /* Match governance / whats-new / credits padding: clears the
-     fixed .kz-header and gives the breadcrumb the same top breathing
-     room as the other sub-pages. */
+  /* Clears the fixed .kz-header, same as the other sub-pages. */
   padding: calc(var(--kozha-layout-nav-h) + var(--kozha-space-8))
            var(--kozha-space-8)
            var(--kozha-space-16);
 }
 
-/* Top panel now mirrors the sub-page pattern: breadcrumb → left-
-   aligned serif h1 → lede → timestamp. The prior centered "hero"
-   with an accent-pill eyebrow and a hero-sized H1 didn't sit next
-   to the rest of the site — it read as a separate brand. */
 .progress-h1 {
-  font-family: var(--kozha-font-serif);
+  font-family: var(--kozha-font-sans);
   font-size: var(--kozha-text-hero-h1);
-  font-weight: var(--kozha-weight-regular);
+  font-weight: var(--kozha-weight-semibold);
   letter-spacing: var(--kozha-tracking-tightest);
   line-height: var(--kozha-leading-tight);
   color: var(--kozha-color-ink);
@@ -130,12 +74,12 @@ body.progress-body {
 }
 .progress-lede {
   font-size: var(--kozha-text-hero-sub);
-  line-height: var(--kozha-leading-loose);
+  line-height: var(--kozha-leading-relaxed);
   color: var(--kozha-color-ink-2);
-  max-width: 62ch;
+  max-width: var(--kozha-measure);
   margin: 0 0 var(--kozha-space-3);
 }
-.progress-dash { color: var(--kozha-color-accent); font-weight: var(--kozha-weight-semibold); }
+.progress-dash { color: inherit; }
 .progress-generated {
   font-size: var(--kozha-text-caption-lg);
   color: var(--kozha-color-ink-3);
@@ -143,118 +87,303 @@ body.progress-body {
   margin: 0 0 var(--kozha-space-8);
 }
 
-/* ===== Section scaffold ===== */
+/* ===== Sections ===== */
 
-.progress-section { margin-top: var(--kozha-space-16); }
+.progress-section {
+  margin-top: var(--kozha-space-12);
+}
 .progress-section-head {
-  margin-bottom: var(--kozha-space-6);
+  margin-bottom: var(--kozha-space-4);
 }
 .progress-section-title {
-  font-family: var(--kozha-font-serif);
-  font-size: var(--kozha-text-contribute-h2);
-  font-weight: var(--kozha-weight-regular);
-  letter-spacing: var(--kozha-tracking-tight);
+  font-family: var(--kozha-font-sans);
+  font-size: var(--kozha-text-section-title);
+  font-weight: var(--kozha-weight-semibold);
+  line-height: var(--kozha-leading-snug);
   color: var(--kozha-color-ink);
   margin-bottom: var(--kozha-space-2);
 }
 .progress-section-note {
-  font-size: var(--kozha-text-body);
-  color: var(--kozha-color-ink-3);
-  max-width: 640px;
+  font-size: var(--kozha-text-body-lg);
+  line-height: var(--kozha-leading-relaxed);
+  color: var(--kozha-color-ink-2);
+  max-width: var(--kozha-measure);
 }
 
-/* ===== Top-line stats ===== */
+/* ===== Totals table ===== */
 
-.progress-stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--kozha-space-6);
+.progress-summary {
+  max-width: 560px;
 }
-.progress-stat {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--kozha-space-2);
-  padding: var(--kozha-space-8) var(--kozha-space-6);
-}
-.progress-stat-num {
-  font-family: var(--kozha-font-serif);
-  font-size: var(--kozha-text-step-num);
+.progress-summary .progress-stat-label {
   font-weight: var(--kozha-weight-regular);
-  letter-spacing: var(--kozha-tracking-tight);
   color: var(--kozha-color-ink);
-  line-height: 1;
+  vertical-align: top;
+  /* .kz-table th draws an ink rule; a row header takes the hairline. */
+  border-bottom: 1px solid var(--kozha-color-border);
+}
+.progress-summary tbody tr:last-child .progress-stat-label { border-bottom: none; }
+.progress-summary th.is-num { text-align: right; }
+.progress-stat-num {
+  font-weight: var(--kozha-weight-medium);
+  color: var(--kozha-color-ink);
   font-variant-numeric: tabular-nums;
 }
 .progress-stat-num.is-partial,
 .progress-stat-num.is-empty { color: var(--kozha-color-ink-3); }
-.progress-stat-label {
+
+/* Reviewed share under the reviewed count: a flat bar and the
+   percentage as text, so the number is never carried by the bar
+   alone. */
+.progress-stat-meter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--kozha-space-1);
+  margin-top: var(--kozha-space-2);
+}
+.progress-stat-meter[hidden] { display: none; }
+.progress-stat-meter-track {
+  width: 160px;
+  height: 6px;
+  background: var(--kozha-color-paper-3);
+}
+.progress-stat-meter-bar {
+  height: 100%;
+  background: var(--kozha-color-accent);
+}
+.progress-stat-meter-pct {
   font-size: var(--kozha-text-caption-lg);
   color: var(--kozha-color-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-glance-actions {
+  margin-top: var(--kozha-space-6);
+}
+.progress-glance-cta { white-space: nowrap; }
+
+/* ===== Help wanted ===== */
+
+.progress-help-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--kozha-space-10);
+}
+.progress-help-card {
+  border-top: 1px solid var(--kozha-color-border);
+  padding-top: var(--kozha-space-4);
+}
+.progress-help-h3 {
+  font-family: var(--kozha-font-sans);
+  font-size: var(--kozha-text-card-title);
+  font-weight: var(--kozha-weight-semibold);
+  color: var(--kozha-color-ink);
+  margin-bottom: var(--kozha-space-1);
+}
+.progress-help-body {
+  font-size: var(--kozha-text-body);
+  color: var(--kozha-color-ink-3);
+  margin-bottom: var(--kozha-space-3);
+}
+/* The words are an index of links in columns. */
+.progress-help-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0 var(--kozha-space-4);
+  list-style: none;
+}
+.progress-help-list .progress-help-empty,
+.progress-help-list .progress-help-done {
+  grid-column: 1 / -1;
+  font-size: var(--kozha-text-body);
+  color: var(--kozha-color-ink-3);
+}
+.progress-help-list .progress-help-done {
+  color: var(--kozha-color-success);
+}
+.progress-help-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--kozha-color-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  font-size: var(--kozha-text-body);
+  transition: color var(--kozha-duration-fast) var(--kozha-ease-standard);
+}
+.progress-help-list a:hover {
+  color: var(--kozha-color-accent-hover);
+}
+
+/* ===== Language table ===== */
+
+/* What each column measures. A plain definition list, shown above both
+   the table and the narrow-screen list. */
+.progress-defs {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--kozha-space-1) var(--kozha-space-4);
+  max-width: var(--kozha-measure);
+  margin: 0 0 var(--kozha-space-6);
+  font-size: var(--kozha-text-caption-lg);
+  line-height: var(--kozha-leading-normal);
+  color: var(--kozha-color-ink-3);
+}
+.progress-defs > div { display: contents; }
+.progress-defs dt {
   font-weight: var(--kozha-weight-medium);
-  letter-spacing: var(--kozha-tracking-wide);
-  text-transform: uppercase;
+  color: var(--kozha-color-ink-2);
 }
 
-/* ===== Table ===== */
+.progress-table-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--kozha-space-3);
+  margin: 0 0 var(--kozha-space-6);
+  flex-wrap: wrap;
+}
+.progress-search-label {
+  font-family: var(--kozha-font-sans);
+  font-size: var(--kozha-text-body);
+  font-weight: var(--kozha-weight-medium);
+  color: var(--kozha-color-ink);
+}
+.progress-search {
+  flex: 1 1 280px;
+  max-width: 360px;
+  min-height: 44px;
+  font-family: var(--kozha-font-sans);
+  font-size: var(--kozha-text-body-lg);
+  padding: var(--kozha-space-2) var(--kozha-space-3);
+  border: 1px solid var(--kozha-color-border-strong);
+  border-radius: var(--kozha-radius-sm);
+  background: var(--kozha-color-paper);
+  color: var(--kozha-color-ink);
+  transition: border-color var(--kozha-duration-fast) var(--kozha-ease-standard);
+}
+.progress-search::placeholder { color: var(--kozha-color-ink-3); opacity: 1; }
+.progress-search:hover { border-color: var(--kozha-color-ink-2); }
+.progress-search:focus {
+  border-color: var(--kozha-color-accent);
+  outline: 2px solid var(--kozha-color-accent);
+  outline-offset: -2px;
+}
+.progress-search-count {
+  font-size: var(--kozha-text-caption-lg);
+  color: var(--kozha-color-ink-3);
+  font-variant-numeric: tabular-nums;
+}
 
+/* Wide tables scroll inside their region instead of the page. */
 .progress-table-wrap {
-  padding: 0;
-  overflow: hidden;
+  overflow-x: auto;
 }
+
+/* Mirrors .kz-table: 2px ink rule above the header, 1px ink rule
+   below it and at the foot, hairlines between rows, no vertical
+   lines, numbers right aligned. */
 .progress-table {
   width: 100%;
   border-collapse: collapse;
   font-size: var(--kozha-text-body);
+  font-variant-numeric: tabular-nums;
+  border-bottom: 1px solid var(--kozha-color-ink);
+}
+.progress-table caption {
+  caption-side: top;
+  text-align: left;
+  font-size: var(--kozha-text-caption-lg);
+  line-height: var(--kozha-leading-normal);
+  color: var(--kozha-color-ink-3);
+  padding-bottom: var(--kozha-space-2);
 }
 .progress-table thead th {
   text-align: left;
   padding: 0;
-  background: var(--kozha-color-paper-2);
-  color: var(--kozha-color-ink-2);
+  color: var(--kozha-color-ink);
   font-weight: var(--kozha-weight-semibold);
-  font-size: var(--kozha-text-caption-lg);
-  letter-spacing: var(--kozha-tracking-wide);
-  text-transform: uppercase;
-  border-bottom: 1px solid var(--kozha-color-border);
+  font-size: var(--kozha-text-body);
+  border-top: 2px solid var(--kozha-color-ink);
+  border-bottom: 1px solid var(--kozha-color-ink);
+  vertical-align: bottom;
 }
 .progress-table th.progress-col-num { text-align: right; }
+
 .progress-sort {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--kozha-space-1);
   width: 100%;
-  padding: 14px 18px;
+  min-height: 44px;
+  padding: var(--kozha-space-2) var(--kozha-space-3);
   background: none;
   border: none;
   font: inherit;
   color: inherit;
   text-align: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
   cursor: pointer;
-  transition: background var(--kozha-duration-fast), color var(--kozha-duration-fast);
+  transition: color var(--kozha-duration-fast) var(--kozha-ease-standard),
+              background var(--kozha-duration-fast) var(--kozha-ease-standard);
 }
+.progress-table thead th:first-child .progress-sort { padding-left: 0; }
 .progress-table th.progress-col-num .progress-sort { justify-content: flex-end; }
-.progress-sort:hover { background: var(--kozha-color-paper-3); color: var(--kozha-color-ink); }
+/* In a right-aligned column the chevron sits before the label, so the
+   label ends on the same edge as the numbers under it. */
+.progress-table th.progress-col-num .progress-sort-icon { order: -1; }
+.progress-table thead th:last-child .progress-sort { padding-right: 0; }
+.progress-nowrap { white-space: nowrap; }
+.progress-sort:hover { color: var(--kozha-color-accent); }
 .progress-sort:focus-visible {
-  outline: 2px solid var(--kozha-color-accent);
+  outline: 2px solid var(--kozha-color-focus);
   outline-offset: -2px;
-  background: var(--kozha-color-paper-3);
 }
-.progress-sort-icon { width: 10px; display: inline-block; opacity: 0.4; font-size: 11px; }
-.progress-sort.is-active .progress-sort-icon { opacity: 1; color: var(--kozha-color-accent); }
-.progress-sort.is-active[data-direction="asc"]  .progress-sort-icon::before { content: '\25B2'; }
-.progress-sort.is-active[data-direction="desc"] .progress-sort-icon::before { content: '\25BC'; }
+.progress-sort.is-active { color: var(--kozha-color-accent); }
+
+/* Sort direction: a small chevron drawn with two borders, pointing up
+   for ascending and down for descending. aria-sort on the <th> carries
+   the same state for assistive technology. */
+.progress-sort-icon {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+}
+.progress-sort.is-active .progress-sort-icon::before {
+  content: '';
+  display: block;
+  width: 6px;
+  height: 6px;
+  margin: 2px auto 0;
+  border-left: 1.5px solid currentColor;
+  border-top: 1.5px solid currentColor;
+}
+.progress-sort.is-active[data-direction="asc"] .progress-sort-icon::before {
+  transform: translateY(2px) rotate(45deg);
+}
+.progress-sort.is-active[data-direction="desc"] .progress-sort-icon::before {
+  transform: translateY(-1px) rotate(225deg);
+}
+
+.progress-table tbody th,
 .progress-table tbody td {
-  padding: 14px 18px;
+  padding: var(--kozha-space-2) var(--kozha-space-3);
   border-bottom: 1px solid var(--kozha-color-border);
-  vertical-align: middle;
+  vertical-align: top;
+  text-align: left;
+  font-weight: var(--kozha-weight-regular);
   color: var(--kozha-color-ink-2);
 }
+.progress-table tbody th:first-child { padding-left: 0; }
+.progress-table tbody td:last-child { padding-right: 0; white-space: nowrap; }
+.progress-table tbody tr:last-child th,
 .progress-table tbody tr:last-child td { border-bottom: none; }
-.progress-table tbody tr:hover td { background: var(--kozha-color-paper-2); }
-.progress-table td.progress-col-num { text-align: right; font-variant-numeric: tabular-nums; }
+.progress-table td.progress-col-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 
 .progress-lang-cell {
   display: flex;
@@ -264,8 +393,6 @@ body.progress-body {
 .progress-lang-code {
   font-family: var(--kozha-font-mono);
   font-size: var(--kozha-text-caption);
-  text-transform: uppercase;
-  letter-spacing: var(--kozha-tracking-wide);
   color: var(--kozha-color-ink-3);
 }
 .progress-lang-name {
@@ -278,56 +405,60 @@ body.progress-body {
   font-size: var(--kozha-text-body-sm);
   color: var(--kozha-color-ink-3);
 }
+/* Source kind ("Corpus", "Community", "Alphabet"), set like .kz-tag. */
 .progress-source-kind {
   display: inline-block;
-  font-size: 10px;
-  font-weight: var(--kozha-weight-semibold);
-  letter-spacing: var(--kozha-tracking-wider);
-  text-transform: uppercase;
-  padding: 2px 8px;
-  margin-right: 6px;
-  border-radius: var(--kozha-radius-pill);
-  vertical-align: 1px;
+  font-size: var(--kozha-text-caption);
+  font-weight: var(--kozha-weight-medium);
+  line-height: 1.3;
+  padding: 1px 6px;
+  margin-right: var(--kozha-space-2);
+  border-radius: var(--kozha-radius-tag);
   background: var(--kozha-color-paper-2);
-  color: var(--kozha-color-ink-3);
+  color: var(--kozha-color-ink-2);
   border: 1px solid var(--kozha-color-border);
 }
-.progress-source-kind.is-corpus { background: var(--kozha-badge-reviewed-bg); color: var(--kozha-badge-reviewed-fg); border-color: var(--kozha-badge-reviewed-border); }
-/* Deep-link to /credits — the source label becomes a citation pointer
-   for the reader who wants the full license terms and author credit. */
-.progress-source-link {
-  color: inherit;
-  text-decoration: underline dotted;
-  text-underline-offset: 3px;
-  text-decoration-color: var(--kozha-color-border);
-  transition: color var(--kozha-duration-base), text-decoration-color var(--kozha-duration-base);
+.progress-source-kind.is-corpus {
+  background: var(--kozha-badge-reviewed-bg);
+  color: var(--kozha-badge-reviewed-fg);
+  border-color: var(--kozha-badge-reviewed-border);
 }
-.progress-source-link:hover,
-.progress-source-link:focus-visible {
+/* The source name links to its full citation on /credits. */
+.progress-source-link {
+  color: var(--kozha-color-ink-2);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--kozha-color-border-strong);
+  transition: color var(--kozha-duration-fast) var(--kozha-ease-standard),
+              text-decoration-color var(--kozha-duration-fast) var(--kozha-ease-standard);
+}
+.progress-source-link:hover {
   color: var(--kozha-color-accent);
   text-decoration-color: var(--kozha-color-accent);
-  outline: none;
 }
 
 .progress-partial {
-  font-size: var(--kozha-text-caption);
+  font-size: var(--kozha-text-caption-lg);
   color: var(--kozha-color-ink-3);
-  font-style: italic;
   cursor: help;
-  border-bottom: 1px dotted var(--kozha-color-ink-3);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
 }
 
+/* Alphabet coverage: a tag with the word ("Complete", "Partial",
+   "None") and the letter count. */
 .progress-alphabet-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--kozha-space-1);
   font-size: var(--kozha-text-caption);
-  font-weight: var(--kozha-weight-semibold);
-  padding: 3px 10px;
-  border-radius: var(--kozha-radius-pill);
-  letter-spacing: var(--kozha-tracking-wide);
-  text-transform: uppercase;
-  border: 1px solid transparent;
+  font-weight: var(--kozha-weight-medium);
+  line-height: 1.3;
+  padding: 1px 6px;
+  border-radius: var(--kozha-radius-tag);
+  border: 1px solid var(--kozha-color-border);
+  white-space: nowrap;
 }
 .progress-alphabet-badge.is-full {
   color: var(--kozha-badge-reviewed-fg);
@@ -337,171 +468,20 @@ body.progress-body {
 .progress-alphabet-badge.is-partial {
   color: var(--kozha-color-ink-2);
   background: var(--kozha-color-paper-2);
-  border-color: var(--kozha-color-border);
 }
-.progress-alphabet-badge.is-none {
+.progress-alphabet-badge.is-none,
+.progress-alphabet-badge.is-unknown {
   color: var(--kozha-color-ink-3);
   background: var(--kozha-color-paper-2);
-  border-color: var(--kozha-color-border);
 }
 
-.progress-table-empty td {
-  padding: var(--kozha-space-10) var(--kozha-space-6);
-  text-align: center;
-  color: var(--kozha-color-ink-3);
-}
-
-/* ===== Card list (mobile only) =====
- *
- * Cards are hidden on desktop — the table above carries the same
- * information. The media query below flips the table off and the
- * cards on at narrow viewports. The `hidden` attribute on the
- * container (set in markup) provides graceful no-CSS behavior but CSS
- * owns the visibility at runtime. */
-
-.progress-cards {
-  display: none;
-  gap: var(--kozha-space-4);
-}
-.progress-card {
-  padding: var(--kozha-space-6);
-}
-.progress-card-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--kozha-space-4);
-  margin-bottom: var(--kozha-space-4);
-}
-.progress-card-title {
-  font-family: var(--kozha-font-serif);
-  font-size: var(--kozha-text-feature-title);
-  color: var(--kozha-color-ink);
-  line-height: 1.2;
-}
-.progress-card-code {
-  font-family: var(--kozha-font-mono);
-  font-size: var(--kozha-text-caption);
-  text-transform: uppercase;
-  color: var(--kozha-color-ink-3);
-}
-.progress-card-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--kozha-space-4) var(--kozha-space-6);
-}
-.progress-card-row { display: flex; flex-direction: column; gap: 2px; }
-.progress-card-row-label {
-  font-size: var(--kozha-text-caption);
-  color: var(--kozha-color-ink-3);
-  text-transform: uppercase;
-  letter-spacing: var(--kozha-tracking-wide);
-}
-.progress-card-row-value {
-  font-size: var(--kozha-text-body);
-  color: var(--kozha-color-ink);
-  font-variant-numeric: tabular-nums;
-}
-.progress-card-source {
-  grid-column: 1 / -1;
-  font-size: var(--kozha-text-body-sm);
-  color: var(--kozha-color-ink-3);
-  padding-top: var(--kozha-space-3);
-  border-top: 1px solid var(--kozha-color-border);
-}
-
-/* ===== At-a-glance hero CTA + reviewed meter ===== */
-
-.progress-glance .progress-section-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--kozha-space-4);
-  flex-wrap: wrap;
-}
-.progress-glance-cta {
-  white-space: nowrap;
-}
-
-/* Reviewed-share meter on the third stat card. The bar is the
-   coverage percentage; the trailing label spells out "X% of corpus"
-   so screen readers and quick-glance users both get the meaning. */
-.progress-stat-meter {
-  margin-top: var(--kozha-space-3);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.progress-stat-meter-bar {
-  height: 6px;
-  border-radius: 999px;
-  background: var(--kozha-color-accent);
-  transition: width var(--kozha-duration-base, 200ms) var(--kozha-ease-standard);
-}
-.progress-stat-meter[hidden] { display: none; }
-.progress-stat[data-stat="reviewed"] {
-  position: relative;
-}
-.progress-stat[data-stat="reviewed"] > .progress-stat-meter {
-  background: var(--kozha-color-paper-2);
-  border-radius: 999px;
-  padding: 0;
-  position: relative;
-  height: 6px;
-}
-.progress-stat-meter-pct {
-  font-size: var(--kozha-text-caption-lg);
-  color: var(--kozha-color-ink-3);
-  font-variant-numeric: tabular-nums;
-  margin-top: var(--kozha-space-2);
-}
-
-/* ===== Per-language table — search toolbar + inline reviewed bar ===== */
-
-.progress-table-toolbar {
-  display: flex;
-  align-items: baseline;
-  gap: var(--kozha-space-3);
-  margin: 0 0 var(--kozha-space-3);
-  flex-wrap: wrap;
-}
-.progress-search-label {
-  font-family: var(--kozha-font-sans);
-  font-size: var(--kozha-text-caption-lg);
-  font-weight: var(--kozha-weight-semibold);
-  letter-spacing: var(--kozha-tracking-wide);
-  text-transform: uppercase;
-  color: var(--kozha-color-ink-3);
-}
-.progress-search {
-  flex: 1 1 280px;
-  max-width: 360px;
-  font-family: var(--kozha-font-sans);
-  font-size: var(--kozha-text-body);
-  padding: var(--kozha-space-2) var(--kozha-space-3);
-  border: 1px solid var(--kozha-color-border);
-  border-radius: var(--kozha-radius-sm);
-  background: var(--kozha-color-white);
-  color: var(--kozha-color-ink);
-}
-.progress-search:focus {
-  outline: 2px solid var(--kozha-color-accent);
-  outline-offset: 1px;
-}
-.progress-search-count {
-  font-size: var(--kozha-text-caption-lg);
-  color: var(--kozha-color-ink-3);
-  font-variant-numeric: tabular-nums;
-}
-
-/* Inline reviewed-share bar inside each per-language table row. The
-   number stays scan-able on the left; the share % and bar sit
-   underneath so the eye reads number → share at-a-glance. */
+/* Reviewed count with its share and a flat bar under it. */
 .progress-reviewed-cell {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  min-width: 90px;
+  align-items: stretch;
+  gap: var(--kozha-space-1);
+  min-width: 110px;
 }
 .progress-reviewed-row {
   display: flex;
@@ -511,169 +491,128 @@ body.progress-body {
 }
 .progress-reviewed-num {
   font-variant-numeric: tabular-nums;
-  font-weight: var(--kozha-weight-medium);
   color: var(--kozha-color-ink);
 }
 .progress-reviewed-pct {
   font-size: var(--kozha-text-caption-lg);
   color: var(--kozha-color-ink-3);
   font-variant-numeric: tabular-nums;
+  min-width: 44px;
+  text-align: right;
 }
 .progress-reviewed-bar {
   height: 4px;
   width: 100%;
-  background: var(--kozha-color-paper-2);
-  border-radius: 999px;
+  background: var(--kozha-color-paper-3);
   overflow: hidden;
 }
 .progress-reviewed-bar-fill {
   height: 100%;
   background: var(--kozha-color-accent);
-  transition: width var(--kozha-duration-base, 200ms) var(--kozha-ease-standard);
 }
 
-/* ===== Help wanted ===== */
-
-.progress-help-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--kozha-space-6);
-}
-.progress-help-card { padding: var(--kozha-space-8); }
-.progress-help-h3 {
-  font-family: var(--kozha-font-serif);
-  font-size: var(--kozha-text-feature-title);
-  color: var(--kozha-color-ink);
-  margin-bottom: var(--kozha-space-2);
-}
-.progress-help-body {
-  font-size: var(--kozha-text-body);
+.progress-table-empty td {
+  padding: var(--kozha-space-8) 0;
   color: var(--kozha-color-ink-3);
-  margin-bottom: var(--kozha-space-4);
 }
-.progress-help-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--kozha-space-2);
-  list-style: none;
+
+/* ===== Language list (narrow screens only) =====
+ *
+ * Hidden on wide screens, where the table carries the same data. One
+ * entry per language, separated by hairlines. */
+
+.progress-cards {
+  display: none;
+  border-top: 2px solid var(--kozha-color-ink);
+  border-bottom: 1px solid var(--kozha-color-ink);
 }
-.progress-help-list .progress-help-empty {
+.progress-cards-empty {
+  padding: var(--kozha-space-6) 0;
   color: var(--kozha-color-ink-3);
-  font-style: italic;
 }
-.progress-help-list .progress-help-done {
-  color: var(--kozha-color-success);
+.progress-card {
+  padding: var(--kozha-space-4) 0;
+  border-bottom: 1px solid var(--kozha-color-border);
 }
-.progress-help-list a {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 14px;
-  background: var(--kozha-color-paper-2);
-  border: 1px solid var(--kozha-color-border);
-  border-radius: var(--kozha-radius-pill);
-  color: var(--kozha-color-ink);
-  text-decoration: none;
-  font-size: var(--kozha-text-body-sm);
-  font-weight: var(--kozha-weight-medium);
-  transition: background var(--kozha-duration-fast),
-              border-color var(--kozha-duration-fast),
-              color var(--kozha-duration-fast);
-}
-.progress-help-list a:hover,
-.progress-help-list a:focus-visible {
-  background: var(--kozha-color-accent-light);
-  border-color: var(--kozha-color-border-accent);
-  color: var(--kozha-color-accent);
-  outline: none;
-}
-
-/* ===== Footer ===== */
-
-.kz-footer .footer-inner {
-  max-width: var(--kozha-layout-page-max);
-  margin: 0 auto;
+.progress-card:last-child { border-bottom: none; }
+.progress-card-head {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: var(--kozha-space-6);
-  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--kozha-space-4);
+  margin-bottom: var(--kozha-space-3);
 }
-.kz-footer .footer-logo {
-  font-family: var(--kozha-font-serif);
-  font-size: var(--kozha-text-hero-sub);
+.progress-card-title {
+  font-family: var(--kozha-font-sans);
+  font-size: var(--kozha-text-card-title);
+  font-weight: var(--kozha-weight-semibold);
   color: var(--kozha-color-ink);
+  line-height: var(--kozha-leading-snug);
 }
-.kz-footer .footer-logo span { color: var(--kozha-color-accent); }
-.kz-footer .footer-links {
-  display: flex;
-  gap: var(--kozha-space-6);
-  list-style: none;
-  flex-wrap: wrap;
+.progress-card-code {
+  font-family: var(--kozha-font-mono);
+  font-size: var(--kozha-text-caption);
+  color: var(--kozha-color-ink-3);
 }
-.kz-footer .footer-links a {
+.progress-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--kozha-space-3) var(--kozha-space-6);
+}
+.progress-card-row { display: flex; flex-direction: column; gap: 2px; }
+.progress-card-row-label {
+  font-size: var(--kozha-text-caption);
+  font-weight: var(--kozha-weight-medium);
+  color: var(--kozha-color-ink-3);
+}
+.progress-card-row-value {
+  font-size: var(--kozha-text-body);
+  color: var(--kozha-color-ink);
+  font-variant-numeric: tabular-nums;
+}
+.progress-card-row-value .progress-reviewed-row { justify-content: flex-start; }
+.progress-card-row-value .progress-reviewed-pct { text-align: left; min-width: 0; }
+.progress-card-source {
+  grid-column: 1 / -1;
   font-size: var(--kozha-text-body-sm);
   color: var(--kozha-color-ink-3);
-  text-decoration: none;
-  transition: color var(--kozha-duration-base);
-}
-.kz-footer .footer-links a:hover { color: var(--kozha-color-accent); }
-.kz-footer .footer-copy {
-  font-size: var(--kozha-text-caption-lg);
-  color: var(--kozha-color-ink-3);
+  padding-top: var(--kozha-space-3);
+  border-top: 1px solid var(--kozha-color-border);
 }
 
 /* ===== Responsive ===== */
 
 @media (max-width: 960px) {
-  .progress-stats { grid-template-columns: repeat(2, 1fr); }
-  .progress-help-grid { grid-template-columns: 1fr; }
+  .progress-help-grid { grid-template-columns: 1fr; gap: var(--kozha-space-8); }
 }
 
 @media (max-width: 900px) {
-  .kz-header { padding: 0 var(--kozha-space-5); }
-  .kz-header .nav-links {
-    display: none;
-    position: absolute;
-    top: var(--kozha-layout-nav-h);
-    left: 0; right: 0;
-    flex-direction: column;
-    background: var(--kozha-color-paper-translucent-strong);
-    backdrop-filter: blur(var(--kozha-blur-nav));
-    border-bottom: 1px solid var(--kozha-color-border);
-    padding: var(--kozha-space-4) var(--kozha-space-5);
-    gap: 0;
+  .progress-main {
+    padding: calc(var(--kozha-layout-nav-h) + var(--kozha-space-8))
+             var(--kozha-space-5) var(--kozha-space-12);
   }
-  .kz-header .nav-links.open { display: flex; }
-  .kz-header .nav-links li a { display: block; padding: 12px 0; font-size: var(--kozha-text-button-lg); }
-  .kz-header .nav-hamburger { display: block; }
-  .kz-header .btn-primary { padding: 8px 14px; font-size: var(--kozha-text-body-sm); }
-  .progress-main { padding: calc(var(--kozha-layout-nav-h) + var(--kozha-space-8))
-                            var(--kozha-space-5) var(--kozha-space-12); }
-  .progress-section { margin-top: var(--kozha-space-12); }
+  .progress-section { margin-top: var(--kozha-space-10); }
 }
 
 @media (max-width: 768px) {
-  .progress-stats { grid-template-columns: repeat(2, 1fr); gap: var(--kozha-space-4); }
-  .progress-stat { padding: var(--kozha-space-6); }
-  .progress-stat-num { font-size: 40px; }
   .progress-table-wrap { display: none; }
-  .progress-cards { display: grid; }
+  .progress-cards { display: block; }
+  /* No column headers on narrow screens, so no sort hint either. */
+  .progress-sort-hint { display: none; }
   .progress-h1 { font-size: var(--kozha-text-hero-h1-mobile); }
-  .progress-glance .progress-section-head {
-    flex-direction: column;
-    align-items: flex-start;
+  .progress-summary { max-width: none; }
+  .progress-help-list a { min-height: 44px; }
+  .progress-source-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 }
 
 @media (max-width: 480px) {
-  .progress-main { padding: calc(var(--kozha-layout-nav-h) + var(--kozha-space-6))
-                            var(--kozha-space-4) var(--kozha-space-10); }
-  .progress-stats { grid-template-columns: 1fr; }
-  .kz-footer { padding: var(--kozha-space-6) var(--kozha-space-4); }
-  .kz-footer .footer-inner { flex-direction: column; gap: var(--kozha-space-4); text-align: center; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .kz-header .btn-primary, .progress-sort, .progress-help-list a { transition: none; }
-  html { scroll-behavior: auto; }
+  .progress-main {
+    padding: calc(var(--kozha-layout-nav-h) + var(--kozha-space-6))
+             var(--kozha-space-4) var(--kozha-space-10);
+  }
+  .progress-search { max-width: none; }
 }

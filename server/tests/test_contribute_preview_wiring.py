@@ -71,10 +71,13 @@ def test_preview_controller_calls_chat_setter(client: TestClient) -> None:
     assert 'formatSeconds' in js
 
 
-def test_chat_pill_uses_bullet_separator(client: TestClient) -> None:
-    """Pill text format per prompt 9 §4: 'At 0.82s • hand (dominant)'."""
+def test_chat_pill_uses_comma_separator(client: TestClient) -> None:
+    """Pill text format: 'At 0.82s, hand (dominant)'. The bullet
+    separator from prompt 9 §4 was replaced by a comma in the December
+    2026 redesign (no dot-joined meta strings)."""
     js = client.get("/contribute-chat.js").text
-    assert '•' in js
+    assert "'contribute.chat.target_pill_separator', ', '" in js
+    assert '•' not in js
 
 
 def test_preview_controller_probes_webgl_and_cwasa(client: TestClient) -> None:
